@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Fri, 27 Nov 2026 23:03:51 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 21:17:11 +0800</lastBuildDate>
+  <item>
+    <title><![CDATA[加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？]]></title>
+    <link>https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html</link>
+    <guid isPermaLink="true">https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html</guid>
+    <pubDate>Tue, 01 Dec 2026 21:17:11 +0800</pubDate>
+    <description><![CDATA[给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。]]></description>
+  </item>
   <item>
     <title><![CDATA[接入多个 MCP 服务后，为什么一句“你好”就能烧掉 5 万 Token？]]></title>
     <link>https://ponr.org/articles/overseas-ai-mcp-server-tool-context-bloat.html</link>

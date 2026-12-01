@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？</title>
+  <meta name="description" content="给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ipfsWeb">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-guardrail-judge-shadow-billing.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="og:title" content="加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？">
+  <meta property="og:description" content="给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html">
+  <meta property="article:published_time" content="2026-12-01T21:17:11+08:00">
+  <meta property="article:modified_time" content="2026-12-01T21:17:11+08:00">
+  <meta property="article:author" content="ipfsWeb">
+  <meta property="article:section" content="护栏计费">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？">
+  <meta name="twitter:description" content="给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。">
+  <link rel="icon" href="/favicon.ico?v=9f62a23392" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9f62a23392">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=9f62a23392">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9f62a23392">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-guardrail-judge-shadow-billing.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-guardrail-judge-shadow-billing.png">
+  <link rel="stylesheet" href="/styles.min.css?v=a50dc62ab5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html#article",
+        "isPartOf": {
+          "@type": "WebPage",
+          "@id": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html",
+          "url": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html",
+          "name": "加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？",
+          "description": "给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。",
+          "breadcrumb": {
+            "@id": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html#breadcrumb"
+          },
+          "inLanguage": "zh-CN"
+        },
+        "headline": "加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？",
+        "description": "给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。",
+        "mainEntityOfPage": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html",
+        "datePublished": "2026-12-01T21:17:11+08:00",
+        "dateModified": "2026-12-01T21:17:11+08:00",
+        "author": {
+          "@type": "Person",
+          "name": "ipfsWeb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI服务指南",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ponr.org/logo.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ponr.org/img/cover-domestic-ai-guardrail-judge-shadow-billing.png",
+          "width": 800,
+          "height": 400
+        },
+        "articleSection": "护栏计费",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://ponr.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "全部文章",
+            "item": "https://ponr.org/articles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？",
+            "item": "https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="AI服务指南 Logo" class="brand-logo" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">AI服务指南</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">首页</a>
+        <a href="/articles.html" class="active">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">评测方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a href="/en/articles/ai-guardrail-judge-shadow-billing.html" class="lang-switch" aria-label="Switch to English" title="Switch to English">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="切换浅色模式" title="切换浅色模式">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--article">
+    <div class="main">
+      <article class="article-shell">
+        <header class="article-head">
+          <div class="post-card-tags">
+            <span class="archive-tag archive-tag--crimson">护栏计费</span>
+          </div>
+          <h1>加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？</h1>
+          <div class="article-meta">
+            <time datetime="2026-12-01T21:17:11+08:00">2026-12-01 21:17:11</time> · 预计阅读时间 8 分钟
+          </div>
+          <p class="article-summary">给AI应用接入安全护栏、合规审核与在线质检模型后，为何主模型单价很低，月度账单却翻了三到四倍？本文拆解输入风控、主生成、输出幻觉核验与LLM-as-a-Judge四重链路叠加计费，对比OpenAI免费审核、Bedrock按文本单元累加与国内云内容安全口径，给出异步抽样评估与三层漏斗护栏实战降本控费架构。</p>
+        </header>
+
+        <img class="article-cover" src="/img/cover-domestic-ai-guardrail-judge-shadow-billing.svg" alt="安全护栏与在线质检模型四重后台计费透视图" width="800" height="400">
+
+        <div class="article-verify-panel">
+          <div class="article-verify-title">核验清单（上线安全护栏与质检前必查 4 项）</div>
+          <ul class="article-verify-list">
+            <li><span class="article-verify-check">✓</span><strong>按 <code>trace_id</code> 统计单次用户问答触发的模型总调用次数</strong>：在网关日志里抽查 20 条普通用户请求，把前风控、主生成、输出核验与异步质检的 Token 全部加总，算清真实的“单次问答成本倍率”。</li>
+            <li><span class="article-verify-check">✓</span><strong>检查是否把免费专用审核接口错换成了付费对话模型</strong>：能用 OpenAI 免费 <code>omni-moderation-latest</code> 或本地正则/小分类器拦截的常规合规检查，绝不要拿按 Token 计费的通用大模型去写 Prompt 兜底。</li>
+            <li><span class="article-verify-check">✓</span><strong>核对云平台托管护栏是否开启了多项叠加计费策略</strong>：如 Amazon Bedrock Guardrails 按 1,000 字符（Text Unit）且按开启的防护项逐项叠加计费，检查是否误开了不需要的 PII 脱敏或上下文核验开关。</li>
+            <li><span class="article-verify-check">✓</span><strong>确认在线 LLM-as-a-Judge 质检的采样率与模型档位</strong>：检查是否对 100% 线上流量全量跑旗舰裁判模型；正常生产环境应改为 1%~5% 异步抽样，仅对低置信度或高风险订单触发全检。</li>
+          </ul>
+        </div>
+
+        <div class="article-columns">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、主模型明明降价了，为什么线上 AI 账单反倒越来越贵？</h2>
+              <p>过去一年，无论是国内的通义千问、火山豆包、DeepSeek，还是海外的轻量级主力模型，基础推理单价都在持续下探。很多团队在立项测算时，直接拿“日活 × 提问数 × 主模型单价”拍出预算，结果应用一上线、接入合规与质量保障体系后，月底账单竟然比预期高出 <strong>3 到 4 倍</strong>。</p>
+              <p>拉开网关调用链路追踪（Trace）才会发现真相：<strong>用户在前台只发了 1 次提问、只看到 1 份回答，后台却悄悄跑完了 4 笔独立的模型或护栏结算</strong>。安全护栏（Guardrails）、幻觉核验（Grounding Check）与在线裁判模型（LLM-as-a-Judge）构成的“影子计费层（Shadow Billing）”，往往才是吞噬 70% 算力预算的隐形黑洞。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、一次问答如何裂变成 4 笔扣费？全链路拆解</h2>
+              <p>在一个典型的企业级客服、知识库或金融/医疗合规问答系统中，单次请求在后台通常会穿过四道计费关卡：</p>
+              <ul>
+                <li><strong>第 1 笔：输入侧安全护栏与提示词注入检测（+0.3x ~ 0.6x）</strong>：用户提问在进入主模型前，先过一道输入风控，检测越狱攻击、敏感词、隐私信息（PII）以及意图分类。如果团队直接调用通用聊天模型来做“安全裁判”，哪怕只返回 <code>{"safe": true}</code> 几个字，也要把整段风控规则和用户历史上下文按输入 Token 全额扣一遍。</li>
+                <li><strong>第 2 笔：主模型推理生成（1.0x 基准）</strong>：这是唯一被用户感知、也是财务预算表里唯一算进去的那笔调用。</li>
+                <li><strong>第 3 笔：输出侧合规审核与 RAG 幻觉核验（+0.8x ~ 1.2x）</strong>：主模型答完还不能直接吐给前端，必须检查回答是否泄露敏感信息、是否脱离知识库瞎编（Faithfulness / Contextual Grounding）。致命之处在于：<strong>幻觉核验必须把“全部检索出来的 RAG 原文切片 + 主模型刚生成的完整答案”再打包喂给核验模型一遍</strong>，输入体积往往比主模型调用还要大！</li>
+                <li><strong>第 4 笔：在线 LLM-as-a-Judge 质量打分（+1.2x ~ 1.8x）</strong>：为了让运维看板实时展示“回答满意度”和“准确率曲线”，不少团队在后台异步挂载了裁判模型（通常还特意选最贵的旗舰模型来评判便宜的主模型）。如果忘记设置抽样比例、对 100% 线上流量全量打分，<strong>质检裁判的账单甚至会直接超过主模型本身</strong>。</li>
+              </ul>
+            </section>
+
+            <section id="section-3">
+              <h2>三、海内外主流平台护栏与审核计费口径对比</h2>
+              <p>不同云厂商的护栏计费逻辑差异极大，选错工具会让同样的安全需求付出十倍差价：</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>方案 / 平台</th>
+                      <th>核心计费单位</th>
+                      <th>隐蔽账单陷阱</th>
+                      <th>适用场景建议</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>OpenAI Moderation API</strong><br>（<code>omni-moderation-latest</code>）</td>
+                      <td><strong>官方免费</strong>（不计入月度配额）</td>
+                      <td>仅覆盖通用安全合规，不包含自定义业务禁区与 RAG 幻觉校验</td>
+                      <td>首选作为海外流量的第一道零成本通用安全闸门</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Amazon Bedrock Guardrails</strong></td>
+                      <td>按 <strong>Text Unit（每 1,000 字符向上取整）</strong>计费</td>
+                      <td><strong>按开启的防护策略逐项累加</strong>：同时开内容过滤、禁区话题、PII 和上下文核验会拆成多笔独立计费，且输入输出双向计量</td>
+                      <td>仅按业务必需勾选策略项，切忌把所有开关全部拉满</td>
+                    </tr>
+                    <tr>
+                      <td><strong>国内云内容安全</strong><br>（阿里云绿网 / 火山内容审核）</td>
+                      <td>按调用次数 / 资源包阶梯计费，与大模型 Token 独立出账</td>
+                      <td>若同时在流式输出阶段“每吐 50 字扫一次窗”，单次长回答会被切成 15~20 次审核调用</td>
+                      <td>按段落或句子边界滑动窗口审核，避免逐 Token 高频重复扫窗</td>
+                    </tr>
+                    <tr>
+                      <td><strong>自建 Prompt 护栏 / LLM-as-a-Judge</strong></td>
+                      <td>按通用大模型输入 + 输出 Token 计费</td>
+                      <td>全量同步调用不仅翻倍计费，还会叠加 1~3 秒额外延迟</td>
+                      <td>严禁全量同步跑旗舰裁判；改为异步低比例抽样 + 轻量专用小模型</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-4">
+              <h2>四、生产级治理方案：三层漏斗把影子账单砍掉 75%</h2>
+
+              <h3>1. 第一层用“本地规则 + 免费/专用小模型”挡掉 90% 常规流量</h3>
+              <p>不要用大模型去干正则表达式和词典能干的活。把手机号/身份证号脱敏、明确违禁词、长度超限拦截全部放在本地内存毫秒级完成；海外通用安全审核直接走免费的 OpenAI Moderation API，国内业务走独立内容安全接口，只有极少数边界模糊的灰区请求才升级到 LLM 复核。</p>
+
+              <h3>2. 在线 LLM-as-a-Judge 强制改为“分层异步抽样”</h3>
+              <p>生产环境根本不需要对每一条常规问答都跑一遍旗舰模型打分。正确做法是：<strong>普通流量按 2%~5% 随机异步抽样</strong>，只对触发了“用户点踩、工具报错、检索相似度低于阈值、或涉及交易/医疗高敏意图”的请求执行 100% 强制质检，并把离线回放任务丢进半价 Batch 批量接口处理。</p>
+
+              <pre><code>// 生产级异步质检与分层抽样路由（伪代码）
+function shouldRunJudge({ isHighRisk, ragTopScore, userThumbsDown }) {
+  // 1. 高风险场景、低检索置信度或用户点踩：100% 强制质检
+  if (isHighRisk || ragTopScore &lt; 0.65 || userThumbsDown) {
+    return { run: true, mode: 'async_priority' };
+  }
+  // 2. 其余 95% 常规流量：仅保留 3% 抽样进入离线 Batch 评估队列（半价）
+  if (Math.random() &lt; 0.03) {
+    return { run: true, mode: 'offline_batch_50pct' };
+  }
+  return { run: false };
+}</code></pre>
+
+              <h3>3. 流式输出审核采用“增量分块”，绝不重复全量回传</h3>
+              <p>国内合规要求对流式输出实时风控时，切忌每收到新 Chunk 就把从第 1 个字到当前的全部历史拼起来重审（否则 2,000 字回答会被重复计费几十万字符）。应采用“句子边界增量送审 + 少量滑动重叠窗口（如 40 字）”，在保证跨句语义不漏检的同时把审核字符量压低 80% 以上。</p>
+            </section>
+
+            <section id="section-5">
+              <h2>五、多云护栏与评估链路的算力预算隔离</h2>
+              <p>当安全护栏、主推理模型和离线 Batch 质检分别部署在不同云平台（例如国内云负责内容合规与主生成、海外旗舰模型负责抽样裁判与复杂核验）时，账单会自然裂变成多币种、多通道的复合支出。如果把研发评测、全量回放脚本与线上生产流量绑在同一张结算卡上，一次忘关抽样率的压测就可能瞬间打穿月度预算，连带触发银行风控锁卡。</p>
+              <p>成熟的工程与财务实践是将“生产推理池”与“护栏/评估专用池”在 API Key 和资金账户层面彻底隔离，并利用链上流动性工具按需动态调拨结算资金。通过 <a href="https://coingoswap.com" target="_blank" rel="noopener sponsored">CoinGoSwap</a> 这类跨链资产兑换服务，出海与多云 AI 团队可以在主流公链之间快捷完成 USDT、USDC 等稳定币的即时兑换与资金调度，免去繁琐的跨平台划转等待，按各条算力链路的真实消耗节奏精准为独立虚拟卡或海外 API 账户注资，确保核心线上业务始终稳健不中断。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：如果我用很便宜的小模型（如 Flash / Mini 系列）当安全护栏，还会有影子账单问题吗？</h3>
+                <p>A：单价虽然低很多，但要注意两点：一是 RAG 幻觉核验往往要喂入数万 Token 的检索原文，高频累加后依然可观；二是同步串联在主链路前后会直接拉高首字延迟（TTFT），建议非强拦截类评估一律改为异步执行。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：为什么关闭在线 100% 质检后，反而更容易发现真实线上问题？</h3>
+                <p>A：因为把原本浪费在 95% 重复简单问答上的质检预算集中到“低检索分 + 用户点踩 + 复杂多轮会话”这 5% 异常样本上后，你可以用更强的裁判模型和更细致的 Rubrics 维度去深挖根因，信噪比远高于漫灌式全量打分。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-mcp-server-tool-context-bloat.html">接入多个 MCP 服务后，为什么一句“你好”就能烧掉 5 万 Token？</a></li>
+                <li><a href="/articles/overseas-ai-structured-outputs-schema-tax.html">开启结构化输出（JSON Schema），为什么冷启动变慢且隐性Token翻倍？</a></li>
+                <li><a href="/articles/domestic-ai-content-moderation-truncation.html">国内大模型API触发内容审核截断，已生成的Token还会扣费吗？</a></li>
+                <li><a href="/articles/overseas-ai-batch-vs-realtime-api.html">同样的模型，为什么实时接口比批量接口贵一倍？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、主模型降价却账单翻倍的真相</a></li>
+                <li><a href="#section-2">二、一次问答裂变 4 笔扣费全链路</a></li>
+                <li><a href="#section-3">三、海内外护栏计费口径对比</a></li>
+                <li><a href="#section-4">四、三层漏斗砍掉 75% 影子账单</a></li>
+                <li><a href="#section-5">五、多云护栏与评估预算隔离</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://platform.openai.com/docs/guides/moderation" target="_blank" rel="noopener nofollow">OpenAI Moderation API Guide</a>：官方关于 <code>omni-moderation-latest</code> 免费审核接口与多模态检测能力的说明文档。</li>
+                <li><a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener nofollow">Amazon Bedrock Pricing (Guardrails)</a>：官方关于 Guardrails 按 1,000 字符 Text Unit 双向计量及各防护项累加计费的定价说明。</li>
+                <li><a href="https://platform.claude.com/docs" target="_blank" rel="noopener nofollow">Anthropic Claude Platform Docs</a>：关于安全护栏设计、分层分类器与评估最佳实践的官方开发者文档。</li>
+              </ul>
+              <p class="ref-note">声明：各云平台的内容审核、托管护栏与批量推理定价口径可能随版本更新，请以各服务商官方计费页为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot-bottom">
+      <p>&copy; 2026 AI服务指南 (ponr.org). 保留所有权利。</p>
+      <p>本站提供中立、客观的海外与本土 AI 服务订阅、API 计费分析与工程化实测指南。</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="/js/site.min.js?v=027a55b3e7" defer></script>
+</body>
+</html>

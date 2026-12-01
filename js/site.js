@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-guardrail-judge-shadow-billing.html': '2026-12-01 21:17:11',
+    '/en/articles/ai-guardrail-judge-shadow-billing.html': '2026-12-01 21:17:11',
     '/articles/overseas-ai-mcp-server-tool-context-bloat.html': '2026-11-27 23:03:51',
     '/en/articles/mcp-server-tool-bloat-token-tax.html': '2026-11-27 23:03:51',
     '/articles/overseas-ai-structured-outputs-schema-tax.html': '2026-11-25 09:58:41',

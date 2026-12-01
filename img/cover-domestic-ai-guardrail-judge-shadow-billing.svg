@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="receiptBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171f30"/>
+      <stop offset="100%" stop-color="#101623"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="150" cy="230" r="140" fill="#10b981" opacity="0.06"/>
+  <circle cx="640" cy="190" r="170" fill="#ef4444" opacity="0.06"/>
+
+  <!-- Top Badge -->
+  <rect x="40" y="24" width="146" height="24" rx="12" fill="rgba(239, 68, 68, 0.16)" stroke="rgba(248, 113, 113, 0.4)"/>
+  <text x="113" y="40" fill="#fca5a5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" font-weight="700" text-anchor="middle">SHADOW BILLING</text>
+  <text x="200" y="41" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">安全护栏与在线质检（LLM-as-a-Judge）四重计费透视图</text>
+
+  <text x="40" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="20" font-weight="800">前台只看到 1 次问答，后台实际结算 4 笔独立模型费用</text>
+
+  <!-- Left: Visible User View (1x) -->
+  <rect x="40" y="114" width="215" height="224" rx="14" fill="#111927" stroke="rgba(52,211,153,0.35)" stroke-width="1.3"/>
+  <text x="148" y="142" fill="#34d399" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" text-anchor="middle">前端用户视角</text>
+  <rect x="58" y="160" width="179" height="44" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.3)"/>
+  <text x="148" y="187" fill="#ecfdf5" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" text-anchor="middle">提问 1 次</text>
+  <path d="M 148 206 L 148 228" stroke="#34d399" stroke-width="2"/>
+  <polygon points="148,233 143,225 153,225" fill="#34d399"/>
+  <rect x="58" y="238" width="179" height="44" rx="10" fill="#182235" stroke="rgba(255,255,255,0.12)"/>
+  <text x="148" y="265" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="13" font-weight="700" text-anchor="middle">收到 1 份回答</text>
+  <text x="148" y="316" fill="#6ee7b7" font-family="-apple-system,sans-serif" font-size="16" font-weight="800" text-anchor="middle">账面预期：1.0x</text>
+
+  <!-- Connector Arrow -->
+  <path d="M 255 226 L 306 226" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="312,226 303,220 303,232" fill="#f59e0b"/>
+
+  <!-- Right: X-Ray Backend Invoice Receipt (4 items) -->
+  <rect x="316" y="104" width="444" height="252" rx="14" fill="url(#receiptBg)" stroke="rgba(248,113,113,0.35)" stroke-width="1.3"/>
+  <text x="338" y="130" fill="#fca5a5" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800">后台真实账单明细（X-RAY INVOICE）</text>
+  <text x="738" y="130" fill="#94a3b8" font-family="-apple-system,sans-serif" font-size="11" text-anchor="end">按次叠加计费</text>
+  <line x1="336" y1="142" x2="740" y2="142" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
+
+  <!-- Item 1 -->
+  <rect x="336" y="152" width="22" height="22" rx="6" fill="rgba(245,158,11,0.2)"/>
+  <text x="347" y="167" fill="#fbbf24" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">1</text>
+  <text x="368" y="167" fill="#e2e8f0" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">输入安全护栏 + 防注入分类</text>
+  <text x="738" y="167" fill="#fbbf24" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" text-anchor="end">+0.3x ~ 0.6x</text>
+
+  <!-- Item 2 -->
+  <rect x="336" y="188" width="22" height="22" rx="6" fill="rgba(16,185,129,0.2)"/>
+  <text x="347" y="203" fill="#34d399" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">2</text>
+  <text x="368" y="203" fill="#e2e8f0" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">主模型推理生成（唯一可见调用）</text>
+  <text x="738" y="203" fill="#34d399" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" text-anchor="end">1.0x 基准</text>
+
+  <!-- Item 3 -->
+  <rect x="336" y="224" width="22" height="22" rx="6" fill="rgba(249,115,22,0.2)"/>
+  <text x="347" y="239" fill="#fb923c" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">3</text>
+  <text x="368" y="239" fill="#e2e8f0" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">输出合规审核 + RAG 幻觉核验</text>
+  <text x="738" y="239" fill="#fb923c" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" text-anchor="end">+0.8x ~ 1.2x</text>
+
+  <!-- Item 4 -->
+  <rect x="336" y="260" width="22" height="22" rx="6" fill="rgba(239,68,68,0.22)"/>
+  <text x="347" y="275" fill="#f87171" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">4</text>
+  <text x="368" y="275" fill="#e2e8f0" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">在线 LLM-as-a-Judge 旗舰模型质检</text>
+  <text x="738" y="275" fill="#f87171" font-family="-apple-system,sans-serif" font-size="12" font-weight="700" text-anchor="end">+1.2x ~ 1.8x</text>
+
+  <!-- Total Footer inside Receipt -->
+  <line x1="336" y1="298" x2="740" y2="298" stroke="rgba(248,113,113,0.35)" stroke-dasharray="3 3"/>
+  <rect x="336" y="308" width="404" height="34" rx="8" fill="rgba(239, 68, 68, 0.16)"/>
+  <text x="352" y="330" fill="#fecaca" font-family="-apple-system,sans-serif" font-size="13" font-weight="800">单次问答真实总计费</text>
+  <text x="724" y="330" fill="#f87171" font-family="-apple-system,sans-serif" font-size="15" font-weight="900" text-anchor="end">3.3x ~ 4.6x</text>
+
+  <text x="40" y="382" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">ponr.org · 用免费专用审核接口 + 异步低比例抽样质检，避免安全与评估链路吞噬 70% 算力预算</text>
+</svg>
