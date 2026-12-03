@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Tue, 01 Dec 2026 21:17:11 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 03 Dec 2026 16:03:01 +0800</lastBuildDate>
+  <item>
+    <title><![CDATA[Why AI Gateway Auto-Fallbacks Multiply Bills 20x on 429s]]></title>
+    <link>https://ponr.org/en/articles/ai-gateway-fallback-billing-spike.html</link>
+    <guid isPermaLink="true">https://ponr.org/en/articles/ai-gateway-fallback-billing-spike.html</guid>
+    <pubDate>Thu, 03 Dec 2026 16:03:01 +0800</pubDate>
+    <description><![CDATA[Configuring AI gateway auto-fallbacks to higher-tier models on 429s can spike token bills 20x and wipe out prompt caches. Learn price-capped failover rules.]]></description>
+  </item>
   <item>
     <title><![CDATA[Why AI Guardrails and LLM Judges Bill 4x per User Query]]></title>
     <link>https://ponr.org/en/articles/ai-guardrail-judge-shadow-billing.html</link>

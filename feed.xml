@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Tue, 01 Dec 2026 21:17:11 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 03 Dec 2026 16:03:01 +0800</lastBuildDate>
+  <item>
+    <title><![CDATA[AI 网关配了自动容灾（Fallback），为什么一次 429 限流能让账单暴涨 20 倍？]]></title>
+    <link>https://ponr.org/articles/overseas-ai-gateway-fallback-billing-spike.html</link>
+    <guid isPermaLink="true">https://ponr.org/articles/overseas-ai-gateway-fallback-billing-spike.html</guid>
+    <pubDate>Thu, 03 Dec 2026 16:03:01 +0800</pubDate>
+    <description><![CDATA[在AI网关（OpenRouter、Cloudflare AI Gateway或自研BFF）里配置自动Fallback容灾后，为何轻量模型一遇429限流，月度账单就悄悄暴涨十到二十倍？本文拆解跨档位容灾单价跳变、跨厂商击穿提示词缓存与分词器漂移三重陷阱，给出同价位降级池、熔断单价上限与多云预算隔离方案。]]></description>
+  </item>
   <item>
     <title><![CDATA[加上安全护栏和质检模型后，为什么一次问答会在后台扣 4 笔费？]]></title>
     <link>https://ponr.org/articles/domestic-ai-guardrail-judge-shadow-billing.html</link>
