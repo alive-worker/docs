@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Thu, 03 Dec 2026 16:03:01 +0800</lastBuildDate>
+        <lastBuildDate>Sat, 05 Dec 2026 19:06:27 +0800</lastBuildDate>
+  <item>
+    <title><![CDATA[升级向量模型或改了切块规则，为什么知识库重建会让费用和存储双双翻倍？]]></title>
+    <link>https://ponr.org/articles/domestic-ai-embedding-reindex-dimension-cost.html</link>
+    <guid isPermaLink="true">https://ponr.org/articles/domestic-ai-embedding-reindex-dimension-cost.html</guid>
+    <pubDate>Sat, 05 Dec 2026 19:06:27 +0800</pubDate>
+    <description><![CDATA[升级百炼text-embedding-v3或OpenAI向量模型、调整RAG切块长度后，为何知识库全量重建会让API账单和向量库内存同时翻倍？本文拆解双写影子索引、3072维默认冗余与文档增量重算三大黑洞，详解俄罗斯套娃降维（dimensions）、切块级SHA-256哈希去重与半价批量重建的实战降本方案。]]></description>
+  </item>
   <item>
     <title><![CDATA[AI 网关配了自动容灾（Fallback），为什么一次 429 限流能让账单暴涨 20 倍？]]></title>
     <link>https://ponr.org/articles/overseas-ai-gateway-fallback-billing-spike.html</link>

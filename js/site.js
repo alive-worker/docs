@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-embedding-reindex-dimension-cost.html': '2026-12-05 19:06:27',
+    '/en/articles/embedding-reindex-dimension-storage-cost.html': '2026-12-05 19:06:27',
     '/articles/overseas-ai-gateway-fallback-billing-spike.html': '2026-12-03 16:03:01',
     '/en/articles/ai-gateway-fallback-billing-spike.html': '2026-12-03 16:03:01',
     '/articles/domestic-ai-guardrail-judge-shadow-billing.html': '2026-12-01 21:17:11',
