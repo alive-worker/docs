@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Sat, 05 Dec 2026 19:06:27 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 10:55:30 +0800</lastBuildDate>
+    <item>
+      <title>PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</title>
+      <link>https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html</link>
+      <guid isPermaLink="true">https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html</guid>
+      <pubDate>Tue, 08 Dec 2026 10:55:30 +0800</pubDate>
+      <description>把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。</description>
+    </item>
+
   <item>
     <title><![CDATA[升级向量模型或改了切块规则，为什么知识库重建会让费用和存储双双翻倍？]]></title>
     <link>https://ponr.org/articles/domestic-ai-embedding-reindex-dimension-cost.html</link>

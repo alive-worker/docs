@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/overseas-ai-pdf-direct-upload-double-tokens.html': '2026-12-08 10:55:30',
+    '/en/articles/pdf-direct-upload-vision-token-tax.html': '2026-12-08 10:55:30',
     '/articles/domestic-ai-embedding-reindex-dimension-cost.html': '2026-12-05 19:06:27',
     '/en/articles/embedding-reindex-dimension-storage-cost.html': '2026-12-05 19:06:27',
     '/articles/overseas-ai-gateway-fallback-billing-spike.html': '2026-12-03 16:03:01',

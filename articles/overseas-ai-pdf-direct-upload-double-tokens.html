@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</title>
+  <meta name="description" content="把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ipfsWeb">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/pdf-direct-upload-vision-token-tax.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="og:title" content="PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？">
+  <meta property="og:description" content="把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html">
+  <meta property="article:published_time" content="2026-12-08T10:55:30+08:00">
+  <meta property="article:modified_time" content="2026-12-08T10:55:30+08:00">
+  <meta property="article:author" content="ipfsWeb">
+  <meta property="article:section" content="PDF计费">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？">
+  <meta name="twitter:description" content="把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。">
+  <link rel="icon" href="/favicon.ico?v=9f62a23392" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9f62a23392">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=9f62a23392">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9f62a23392">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-pdf-direct-upload-double-tokens.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-pdf-direct-upload-double-tokens.png">
+  <link rel="stylesheet" href="/styles.min.css?v=a50dc62ab5">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html#article",
+        "isPartOf": {
+          "@type": "WebPage",
+          "@id": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html",
+          "url": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html",
+          "name": "PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？",
+          "description": "把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。",
+          "breadcrumb": {
+            "@id": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html#breadcrumb"
+          },
+          "inLanguage": "zh-CN"
+        },
+        "headline": "PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？",
+        "description": "把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。",
+        "mainEntityOfPage": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html",
+        "datePublished": "2026-12-08T10:55:30+08:00",
+        "dateModified": "2026-12-08T10:55:30+08:00",
+        "author": {
+          "@type": "Person",
+          "name": "ipfsWeb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI服务指南",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ponr.org/logo.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ponr.org/img/cover-overseas-ai-pdf-direct-upload-double-tokens.png",
+          "width": 800,
+          "height": 400
+        },
+        "articleSection": "PDF计费",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://ponr.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "全部文章",
+            "item": "https://ponr.org/articles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？",
+            "item": "https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="AI服务指南 Logo" class="brand-logo" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">AI服务指南</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">首页</a>
+        <a href="/articles.html" class="active">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">评测方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a href="/en/articles/pdf-direct-upload-vision-token-tax.html" class="lang-switch" aria-label="Switch to English" title="Switch to English">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="切换浅色模式" title="切换浅色模式">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--article">
+    <div class="main">
+      <article class="article-shell">
+        <header class="article-head">
+          <div class="post-card-tags">
+            <span class="archive-tag archive-tag--mint">PDF计费</span>
+          </div>
+          <h1>PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</h1>
+          <div class="article-meta">
+            <time datetime="2026-12-08T10:55:30+08:00">2026-12-08 10:55:30</time> · 预计阅读时间 9 分钟
+          </div>
+          <p class="article-summary">把几十页PDF合同直接传给Claude或OpenAI的API，为何明明只有几千字却烧掉十多万输入Token？因为平台会在后台把每一页既提取文本又光栅化为高分辨率图像，叠加按页双轨计费。本文对比三大厂商PDF计费机制，拆解纯文本文档预剥离、分档清晰度路由与免费Token预估接口的降本实操，帮你把文档解析费用压低八成。</p>
+        </header>
+
+        <img class="article-cover" src="/img/cover-overseas-ai-pdf-direct-upload-double-tokens.svg" alt="PDF直传大模型API文本层与图像光栅化双通道计费拆解图" width="800" height="400">
+
+        <div class="article-verify-panel">
+          <div class="article-verify-title">核验清单（接入原生 PDF 文件 API 前必查 4 项）</div>
+          <ul class="article-verify-list">
+            <li><span class="article-verify-check">✓</span><strong>核对业务 PDF 是否真的包含图表或扫描件</strong>：用本地轻量库（如 <code>PyMuPDF</code> 或 <code>pdf-parse</code>）抽样检测文档嵌入文字覆盖率；如果 95% 以上是纯文字法务合同或标书，直接传原生 PDF 等同于白交整页视觉 Token 税。</li>
+            <li><span class="article-verify-check">✓</span><strong>调用免费预估接口验算真实消耗</strong>：使用 Claude API 时，先将 Base64 文档块发往免费的 <code>/v1/messages/count_tokens</code> 端点，对比“原生 PDF 输入”与“纯文本抽取输入”的精确 Token 差值。</li>
+            <li><span class="article-verify-check">✓</span><strong>检查是否误把原始 PDF 块留在了多轮对话历史里</strong>：确认多轮追问时是否开启了 Prompt Caching（提示词缓存），或者在首轮结构化抽取后立刻将 <code>messages</code> 中的 <code>document</code> 块替换为精简文本摘要。</li>
+            <li><span class="article-verify-check">✓</span><strong>确认清晰度参数与路由策略是否默认拉满</strong>：核查 OpenAI Responses API 的 <code>detail</code> 或 Gemini 的 <code>media_resolution</code> 参数，避免普通排版页面全部按最高档图像分辨率计费。</li>
+          </ul>
+        </div>
+
+        <div class="article-columns">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、30 页纯文字合同只有 2 万字，为什么 API 账单显示消耗了 12 万输入 Token？</h2>
+              <p>过去做企业文档问答、合同审阅或财报抽取，开发者必须自己维护一套复杂的 PDF 解析链路：先用开源工具拆文字，碰到扫描件再接 OCR，碰到跨页表格还要写版面还原脚本。自从 Anthropic、OpenAI 和 Google 陆续开放了<strong>原生 PDF 直传 API（Direct PDF Input）</strong>，很多团队为了省掉维护解析器的工程成本，直接把用户的 PDF 转成 Base64 或通过 Files API 整个塞进大模型请求里。</p>
+              <p>代码确实少写了几百行，但第一周对账时财务和研发往往会同时懵掉：一份 30 页、总计不到 2 万汉字的纯文字采购合同，按纯文本估算最多消耗 2.5 万到 3 万个输入 Token；可供应商后台返回的 <code>input_tokens</code> 却高达 <strong>10 万至 13 万</strong>，单次审阅成本直接翻了 3 到 4 倍。如果用户围绕这份合同连续追问 5 轮，光这一份文档就能烧掉半百万输入 Token。</p>
+              <p>这并不是平台算错了账，而是原生 PDF 直传背后隐藏着一套<strong>“文本层抽取 + 整页图像光栅化”的双通道计费机制</strong>。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、底层拆解：三大海外 AI 平台的原生 PDF 计费口径对比</h2>
+              <p>大模型本身并不能直接读懂 PDF 的二进制字节流。为了让模型同时看懂排版层级、印章位置、双栏表格与折线图，海外主流厂商在 API 网关内部署了各自不同的预处理管线，计费差异极大：</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台 / 接口</th>
+                      <th>后台预处理机制</th>
+                      <th>单页 Token 估算口径</th>
+                      <th>核心避坑提示</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Anthropic Claude</strong><br>（Messages API / Files API）</td>
+                      <td><strong>双通道并行</strong>：同时提取每页文字层 + 将每页渲染为图像输入</td>
+                      <td>文本约 1,500–3,000 + 图像最高约 1,568，合计约 <strong>2,000–4,500+ Tokens/页</strong></td>
+                      <td>单文件上限 100 页；务必先用免费的 <code>count_tokens</code> 接口实测，且多轮对话必须挂 <code>cache_control</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI</strong><br>（Responses API <code>input_file</code>）</td>
+                      <td><strong>双通道并行</strong>：提取文本内容 + 渲染每页图像，合并计入 <code>prompt_tokens</code></td>
+                      <td>文本 Token + 按图像 <code>detail</code>（<code>low</code> / <code>high</code>）切块计算的视觉 Token</td>
+                      <td>纯文字页若未调低 <code>detail</code> 或未本地剥离，高分切块会显著拉高输入账单；超大文档官方建议转 File Search</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Gemini</strong><br>（Document Understanding）</td>
+                      <td><strong>原生视觉统一解析</strong>：按页作为图像输入，内置文本不重复叠加计费</td>
+                      <td>Gemini 2.5 固定 <strong>258 Tokens/页</strong>；新一代模型按 <code>media_resolution</code> 分档（low ~280 / medium ~560 / high ~1,120）</td>
+                      <td>单文件支持高达 1,000 页；对于多图表、密集扫描件文档，Gemini 的单页 Token 性价比远高于双轨制平台</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>看清这张表就能立刻明白问题出在哪里：当你把一份<strong>根本没有图表、纯靠文字构成的 Word 转出 PDF</strong>直接丢给采用双通道计费的 API 时，平台不会替你判断“这页其实不需要看图”。它依然会一视同仁地把每一页 A4 纸光栅化成高清位图、切分成视觉 Patch 送进编码器——<strong>你为每一页空白边距和纯黑宋体字，额外支付了 1,000 到 1,500+ 个视觉 Token</strong>。</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、真正的账单杀手：多轮对话重放 + 扫描件空白页叠加</h2>
+              <p>单次调用多花 3 倍还只是开胃菜，生产环境里真正让 PDF 解析账单失控的，是以下两个叠加放大器：</p>
+              <ul>
+                <li><strong>放大器 1：把 Base64 PDF 留在多轮对话历史里反复重放</strong>：HTTP API 是无状态的。如果你的前端把用户上传的 50 页 PDF（约 15 万输入 Token）一直保留在 <code>messages[0]</code> 里，用户问第 1 句扣 15 万，问第 2 句“把违约条款列成表格”又重传一遍再扣 15 万……如果中途因为系统提示词里塞了动态时间戳或未显式声明缓存断点导致 Prompt Cache 未命中，5 轮对话下来就是 <strong>75 万全价输入 Token</strong>。</li>
+                <li><strong>放大器 2：附件里的封面、目录、签字页和全白扫描页照单全收</strong>：招投标文件和年报 PDF 中往往混杂着十几页纯装饰封面、目录页、骑缝章空白页或低信息量声明页。本地文本抽取几乎只占几十个 Token，但原生 PDF 直传会把这些“废页”同样光栅化为高分辨率图像，照样每页扣满上千视觉 Token。</li>
+                <li><strong>放大器 3：跨模型“无脑全量直传”导致触及长上下文阶梯高价</strong>：一旦文档输入突破部分模型的长上下文分档阈值（如 128K 或 200K 阶梯线），整笔请求的单价还会触发跳档，让原本可控的成本雪上加霜。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、生产级 PDF 控费架构：三步把文档 Token 账单压低 80%</h2>
+              <p>在工程实践中，既想保留多模态模型看懂复杂财报图表的能力，又不想为纯文字合同交冤枉钱，最佳实践是在调用大模型前增加一层<strong>耗时不到 50 毫秒的本地“文档密度预检路由器”</strong>。</p>
+
+              <h3>1. 按页分流：纯文本文档走本地抽取，仅复杂视觉页走多模态</h3>
+              <p>在服务端用轻量 PDF 解析库（如 Python 的 <code>pymupdf/fitz</code> 或 Node 的 <code>pdf-parse</code> + 图像对象检测）扫描每一页：如果某页的可选文字超过阈值且不含嵌入图片/矢量图表，直接输出纯 Markdown 文本；只有检测到扫描图像、复杂合并单元格或金融图表页，才单独截取该页发往视觉/PDF 接口。</p>
+              <pre><code>// 本地 PDF 预检路由伪代码（按页剥离纯文本，跳过冗余视觉计费）
+import fitz from 'pymupdf'; // 示意：Python PyMuPDF 同理
+
+async function routePdfForLLM(pdfBuffer) {
+  const doc = fitz.open({ stream: pdfBuffer, filetype: 'pdf' });
+  const textPages = [];
+  const visualPages = [];
+
+  for (let i = 0; i &lt; doc.pageCount; i++) {
+    const page = doc.loadPage(i);
+    const text = page.getText('text').trim();
+    const images = page.getImages();
+    const drawings = page.getDrawings(); // 矢量图表/复杂表格线条数
+
+    // 规则：文字充足且无内嵌图片、无密集矢量图 -> 纯文本通道（省 75%+ Token）
+    if (text.length &gt; 120 &amp;&amp; images.length === 0 &amp;&amp; drawings.length &lt; 25) {
+      textPages.push({ page: i + 1, content: text });
+    } else if (text.length &gt; 0 || images.length &gt; 0) {
+      // 扫描件或图表页 -> 仅将此类页面发往多模态 / Gemini 低成本视觉通道
+      visualPages.push(i + 1);
+    }
+    // 既无文字也无图像的纯空白页直接丢弃，0 Token 消耗
+  }
+  return { textPages, visualPages };
+}</code></pre>
+
+              <h3>2. 按场景选型：纯视觉密集型 PDF 优先路由至固定页价模型</h3>
+              <p>如果你的业务核心就是审阅 200 页带大量 K 线图、工程图纸或全扫描件的 PDF，直接强行喂给按“文本+高分图双轨计费”的模型极其不划算。可以采用<strong>异构多模型流水线</strong>：先用每页固定低视觉 Token 开销的通道（例如 Gemini 的 <code>media_resolution: low/medium</code> 模式）将整份扫描件结构化转写为带页码锚点的 JSON/Markdown，再把精炼后的纯文本交给主力推理模型做深度合规分析或代码生成。</p>
+
+              <h3>3. 必须直传时：启用免费预检 + 强制 Prompt Caching 断点</h3>
+              <p>对于无法提前拆页、必须整份直传原生 PDF 的交互场景，务必落实两条硬护栏：第一，发往推理接口前先走免费的 <code>count_tokens</code>（或本地页数硬熔断，如单次直传超过 30 页自动弹窗提示切换 RAG 检索模式）；第二，把 PDF <code>document</code> 内容块严格放在消息数组最前部并打上稳定的缓存断点（<code>cache_control</code>），确保后续第 2~10 轮追问享受高达 90% 的缓存读取折扣，同时把动态时间戳移至最新一轮 <code>user</code> 消息尾部。</p>
+            </section>
+
+            <section id="section-5">
+              <h2>五、多云多模态文档解析管线的资金隔离与跨境调度</h2>
+              <p>落地上述“异构多模型 PDF 路由架构”后，研发团队往往会同时维护多家海外 AI 平台的 API 账户：例如用 Google Gemini API 处理百页扫描件初筛，用 Anthropic Claude 处理高精度法务条款核对，再用 OpenAI Responses API 跑批量结构化归档。文档批处理任务具有极强的波峰特征——平时每天只花几美元，一旦遇到月末财报季或法务集中尽调，某一家平台的余额可能在几小时内被瞬间打穿，进而拖垮整条解析流水线。</p>
+              <p>为了避免单一高消耗文档任务击穿主账号预算，成熟团队通常会为不同文档处理厂商分配独立的 API 计费账户与专卡限额，并利用链上资金池做弹性补给。在实际的跨境算力充值与多链稳定币调度中，可以借助 <a href="https://allswap.io/zh-hans" target="_blank" rel="noopener nofollow sponsored">AllSwap</a> 这类非托管跨链兑换工具，直接将分散在各主流公链上的 USDT、USDC 快速归集并兑换为目标结算网络资产，按需向各家云端 API 账户或虚拟卡补充额度。既避免了传统跨境电汇的漫长清算周期，也能在突发大批量 PDF 解析任务前精准调拨专项预算，保障多云文档管线稳定不掉线。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：如果我把 PDF 上传到厂商的 Files API 拿到 <code>file_id</code>，后续多次引用这个 <code>file_id</code> 还会每次都扣整份 PDF 的 Token 吗？</h3>
+                <p>A：<strong>会的。</strong>Files API 只是帮你在网络传输层免去了每次重复上传几十 MB Base64 字节的带宽开销，并不等于免费永久上下文缓存。每次推理请求只要引用了该 <code>file_id</code>，模型依然会把里面的文本和页面图像重新载入上下文并按输入 Token 计费——想省多轮复用的钱，必须显式配置 Prompt Caching 或 Context Caching。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：纯文字 PDF 改用本地文本抽取后，会不会丢失表格结构导致大模型答非所问？</h3>
+                <p>A：用老旧的纯文本抓取器确实容易把双栏和表格压成乱码。但只要按上文提到的“按页分流”策略，用 <code>PyMuPDF4LLM</code> 或 <code>pdfplumber</code> 将普通段落转为 Markdown，同时把检测到复杂线条/网格的表格页单独切给视觉模型还原，既能保证表格 100% 精准，又能省下整份文档 75%–80% 的冗余 Token 费用。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-parse-extract-separate-meter.html">解析按页扣完了，抽取为什么还是另一本账？</a></li>
+                <li><a href="/articles/domestic-ai-vision-token-billing.html">发张高分辨率图片，为什么多模态模型按切片扣了上千 Token？</a></li>
+                <li><a href="/articles/overseas-ai-timestamp-breaks-prompt-cache.html">提示词里加了当前时间，为什么百万Token缓存优惠全部泡汤？</a></li>
+                <li><a href="/articles/domestic-ai-embedding-reindex-dimension-cost.html">升级向量模型或改了切块规则，为什么知识库重建会让费用和存储双双翻倍？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、纯文字 PDF 为何烧掉数倍 Token</a></li>
+                <li><a href="#section-2">二、三大平台原生 PDF 计费口径对比</a></li>
+                <li><a href="#section-3">三、多轮重放与空白页的叠加放大</a></li>
+                <li><a href="#section-4">四、三步把文档解析账单压低 80%</a></li>
+                <li><a href="#section-5">五、多云文档管线的预算隔离与调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/pdf-support" target="_blank" rel="noopener nofollow">Anthropic PDF Support Documentation</a>：官方关于 Claude 同步提取文本层与渲染页面图像（单页约 1,500–3,000 文本 Token 叠加最高约 1,568 图像 Token）及免费 <code>count_tokens</code> 计费说明。</li>
+                <li><a href="https://platform.openai.com/docs/guides/pdf-files" target="_blank" rel="noopener nofollow">OpenAI API PDF Files Guide</a>：官方关于 Responses API 对 PDF 提取文本并渲染页面图像、<code>detail</code> 参数控制及大文档使用 File Search 的技术指南。</li>
+                <li><a href="https://ai.google.dev/gemini-api/docs/document-processing" target="_blank" rel="noopener nofollow">Google Gemini API Document Processing</a>：官方关于 PDF 原生视觉理解、Gemini 2.5 每页固定 258 Token 及新一代 <code>media_resolution</code> 分档计费文档。</li>
+              </ul>
+              <p class="ref-note">声明：各 AI 平台关于 PDF 文件大小上限、单页视觉 Token 折算规则及缓存政策会随模型迭代动态调整，上线前请以各厂商最新官方 API 文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot-bottom">
+      <p>&copy; 2026 AI服务指南 (ponr.org). 保留所有权利。</p>
+      <p>本站提供中立、客观的海外与本土 AI 服务订阅、API 计费分析与工程化实测指南。</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="/js/site.min.js?v=b9ce9fa8e1" defer></script>
+</body>
+</html>

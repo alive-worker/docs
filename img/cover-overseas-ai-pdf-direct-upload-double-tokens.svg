@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d16"/>
+      <stop offset="100%" stop-color="#0e1b26"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="140" cy="240" r="140" fill="#14b8a6" opacity="0.06"/>
+  <circle cx="660" cy="200" r="170" fill="#f59e0b" opacity="0.05"/>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="152" height="24" rx="12" fill="rgba(16, 185, 129, 0.16)" stroke="rgba(52, 211, 153, 0.45)"/>
+  <text x="116" y="40" fill="#6ee7b7" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11" font-weight="700" text-anchor="middle">PDF INPUT BILLING</text>
+  <text x="206" y="41" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12.5">原生 PDF 直传的文本 + 视觉双通道 Token 账单拆解</text>
+
+  <text x="40" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="20" font-weight="800">一页 600 字纯文字 PDF 直传 API，为何按 3,000+ Token 扣费？</text>
+
+  <!-- Stage 1: Single PDF Page Sheet on Left -->
+  <g transform="translate(46, 128)">
+    <!-- Shadow page behind -->
+    <rect x="10" y="10" width="128" height="170" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <!-- Front PDF sheet -->
+    <path d="M0,10 Q0,0 10,0 L94,0 L128,34 L128,160 Q128,170 118,170 L10,170 Q0,170 0,160 Z" fill="#132232" stroke="#38bdf8" stroke-width="1.6"/>
+    <path d="M94,0 L94,34 L128,34" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="16" y="18" width="44" height="20" rx="5" fill="rgba(239,68,68,0.22)" stroke="#f87171"/>
+    <text x="38" y="32" fill="#fca5a5" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">PDF</text>
+    <!-- Simulated text lines -->
+    <rect x="16" y="54" width="94" height="6" rx="3" fill="#475569"/>
+    <rect x="16" y="68" width="82" height="6" rx="3" fill="#475569"/>
+    <rect x="16" y="82" width="90" height="6" rx="3" fill="#475569"/>
+    <rect x="16" y="96" width="66" height="6" rx="3" fill="#475569"/>
+    <rect x="16" y="116" width="96" height="22" rx="6" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="64" y="131" fill="#bae6fd" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" text-anchor="middle">单页纯文字合同</text>
+    <text x="64" y="156" fill="#94a3b8" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="middle">肉眼仅约 600 汉字</text>
+  </g>
+
+  <!-- Beam Splitter Arrows -->
+  <path d="M188,200 C222,200 226,158 262,158" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5,4"/>
+  <polygon points="262,158 253,153 253,163" fill="#34d399"/>
+  <path d="M188,218 C222,218 226,266 262,266" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
+  <polygon points="262,266 253,261 253,271" fill="#f59e0b"/>
+
+  <!-- Stage 2: Two Diverging Channels in Middle -->
+  <!-- Top Channel: Text Layer -->
+  <rect x="268" y="114" width="246" height="86" rx="12" fill="rgba(16,185,129,0.1)" stroke="rgba(52,211,153,0.45)" stroke-width="1.4"/>
+  <text x="284" y="138" fill="#6ee7b7" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800">通道 A · 自动抽取文本层</text>
+  <text x="284" y="160" fill="#cbd5e1" font-family="-apple-system,sans-serif" font-size="11.5">原生嵌入文字正常分词计费</text>
+  <text x="284" y="184" fill="#34d399" font-family="-apple-system,sans-serif" font-size="14" font-weight="900">+ 900 ~ 1,500 Tokens / 页</text>
+
+  <!-- Bottom Channel: Vision Rasterization with mini tile grid -->
+  <rect x="268" y="218" width="246" height="110" rx="12" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.55)" stroke-width="1.5"/>
+  <text x="284" y="242" fill="#fcd34d" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800">通道 B · 强制整页转高分图像</text>
+  <text x="284" y="263" fill="#fde68a" font-family="-apple-system,sans-serif" font-size="11">即使无图无表，后台仍光栅化并切块</text>
+  <!-- Mini 3x2 vision tiles -->
+  <g transform="translate(284, 275)">
+    <rect x="0" y="0" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <rect x="24" y="0" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <rect x="48" y="0" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <rect x="0" y="18" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <rect x="24" y="18" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <rect x="48" y="18" width="20" height="14" rx="2" fill="rgba(239,68,68,0.28)" stroke="#f87171"/>
+    <text x="80" y="21" fill="#fca5a5" font-family="-apple-system,sans-serif" font-size="14" font-weight="900">+ 1,568 视觉 Token</text>
+  </g>
+
+  <!-- Convergence lines to Stage 3 -->
+  <path d="M514,158 L544,185" fill="none" stroke="#34d399" stroke-width="1.8"/>
+  <path d="M514,270 L544,240" fill="none" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Stage 3: Vertical Meter Comparison on Right -->
+  <rect x="548" y="114" width="212" height="214" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+  <text x="654" y="138" fill="#e2e8f0" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">30 页纯文合同输入账单对比</text>
+
+  <!-- Bar 1: Direct PDF -->
+  <text x="568" y="168" fill="#fca5a5" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700">直接上传 PDF 文件</text>
+  <rect x="568" y="176" width="172" height="26" rx="6" fill="url(#amberGrad)"/>
+  <text x="654" y="193" fill="#ffffff" font-family="-apple-system,sans-serif" font-size="12" font-weight="900" text-anchor="middle">~90,000 - 135,000 Tokens</text>
+
+  <!-- Bar 2: Pre-parsed Text -->
+  <text x="568" y="232" fill="#6ee7b7" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700">本地预抽取纯文本再发送</text>
+  <rect x="568" y="240" width="44" height="26" rx="6" fill="url(#mintGrad)"/>
+  <text x="622" y="257" fill="#34d399" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="900">~25,000 Tokens</text>
+
+  <rect x="568" y="282" width="172" height="30" rx="8" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.4)"/>
+  <text x="654" y="301" fill="#a7f3d0" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" text-anchor="middle">剥离冗余视觉层立省 75%~80%</text>
+
+  <text x="40" y="376" fill="#64748b" font-family="-apple-system,sans-serif" font-size="11">ponr.org · 先用代码检测文本密度再分流，别为纯文字 PDF 的每一页支付高昂图像 Token 税</text>
+</svg>

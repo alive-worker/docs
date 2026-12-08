@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Sat, 05 Dec 2026 19:06:27 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 10:55:30 +0800</lastBuildDate>
+    <item>
+      <title>Why Uploading PDFs Directly to LLM APIs Doubles Token Bills</title>
+      <link>https://ponr.org/en/articles/pdf-direct-upload-vision-token-tax.html</link>
+      <guid isPermaLink="true">https://ponr.org/en/articles/pdf-direct-upload-vision-token-tax.html</guid>
+      <pubDate>Tue, 08 Dec 2026 10:55:30 +0800</pubDate>
+      <description>Uploading PDFs directly to Claude or OpenAI APIs bills both extracted text and rendered page images. Learn how pre-parsing cuts document token costs by 80%.</description>
+    </item>
+
   <item>
     <title><![CDATA[Why Embedding Re-Indexing Doubles Vector DB and API Bills]]></title>
     <link>https://ponr.org/en/articles/embedding-reindex-dimension-storage-cost.html</link>
