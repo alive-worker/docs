@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？</title>
+  <meta name="description" content="接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ipfsWeb">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/computer-use-agent-screenshot-token-burn.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="og:title" content="用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？">
+  <meta property="og:description" content="接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html">
+  <meta property="article:published_time" content="2026-12-09T15:09:38+08:00">
+  <meta property="article:modified_time" content="2026-12-09T15:09:38+08:00">
+  <meta property="article:author" content="ipfsWeb">
+  <meta property="article:section" content="视觉代理">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？">
+  <meta name="twitter:description" content="接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。">
+  <link rel="icon" href="/favicon.ico?v=9f62a23392" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9f62a23392">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=9f62a23392">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9f62a23392">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-computer-use-screenshot-token-burn.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-computer-use-screenshot-token-burn.png">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html#article",
+        "isPartOf": {
+          "@type": "WebPage",
+          "@id": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html",
+          "url": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html",
+          "name": "用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？",
+          "description": "接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。",
+          "breadcrumb": {
+            "@id": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html#breadcrumb"
+          },
+          "inLanguage": "zh-CN"
+        },
+        "headline": "用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？",
+        "description": "接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。",
+        "mainEntityOfPage": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html",
+        "datePublished": "2026-12-09T15:09:38+08:00",
+        "dateModified": "2026-12-09T15:09:38+08:00",
+        "author": {
+          "@type": "Person",
+          "name": "ipfsWeb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI服务指南",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ponr.org/logo.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ponr.org/img/cover-overseas-ai-computer-use-screenshot-token-burn.png",
+          "width": 800,
+          "height": 400
+        },
+        "articleSection": "视觉代理",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://ponr.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "全部文章",
+            "item": "https://ponr.org/articles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？",
+            "item": "https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="AI服务指南 Logo" class="brand-logo" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">AI服务指南</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">首页</a>
+        <a href="/articles.html" class="active">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">评测方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a href="/en/articles/computer-use-agent-screenshot-token-burn.html" class="lang-switch" aria-label="Switch to English" title="Switch to English">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="切换浅色模式" title="切换浅色模式">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--article">
+    <div class="main">
+      <article class="article-shell">
+        <header class="article-head">
+          <div class="post-card-tags">
+            <span class="archive-tag archive-tag--purple">视觉代理</span>
+          </div>
+          <h1>用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？</h1>
+          <div class="article-meta">
+            <time datetime="2026-12-09T15:09:38+08:00">2026-12-09 15:09:38</time> · 预计阅读时间 9 分钟
+          </div>
+          <p class="article-summary">接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。</p>
+        </header>
+
+        <img class="article-cover" src="/img/cover-overseas-ai-computer-use-screenshot-token-burn.svg" alt="Computer Use多步截图历史平方级膨胀与2帧滑动窗口成本对比阶梯图" width="800" height="400">
+
+        <div class="article-verify-panel">
+          <div class="article-verify-title">核验清单（上线 Computer Use / 浏览器代理前必查 4 项）</div>
+          <ul class="article-verify-list">
+            <li><span class="article-verify-check">✓</span><strong>检查是否对历史 <code>tool_result</code> 里的截图做了滑动窗口裁剪</strong>：翻看代理循环代码，确认第 N 步发送给 API 的 <code>messages</code> 数组中最多只保留最近 2–3 张图片，而非把从第 1 步开始的全部 PNG 完整留存。</li>
+            <li><span class="article-verify-check">✓</span><strong>核对无头浏览器的视口尺寸与 <code>deviceScaleFactor</code></strong>：检查 Playwright / Puppeteer 是否把 Retina 2x 缩放（如 2560×1600 物理像素）直接传给了模型；强行锁定 <code>1024×768</code> 或 <code>1280×720</code> 且 <code>deviceScaleFactor: 1</code>。</li>
+            <li><span class="article-verify-check">✓</span><strong>确认页面未变化时是否跳过了冗余截图</strong>：在连续输入字符、等待加载或滚动微调时，通过像素哈希（Perceptual Hash）对比前后帧，避免对完全静止的屏幕重复上传整张高清图。</li>
+            <li><span class="article-verify-check">✓</span><strong>检查是否开启了 Prompt Caching 与单任务步数熔断</strong>：避免代理陷入死循环（例如反复点不开一个被遮挡的弹窗），一口气跑满 50 步烧穿整天预算。</li>
+          </ul>
+        </div>
+
+        <div class="article-columns">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、只点了 15 下鼠标，为什么一次网页填表任务烧掉近 20 万输入 Token？</h2>
+              <p>用 Anthropic Claude Computer Use 或 OpenAI 视觉代理（Browser Use / Operator 架构）接管浏览器自动化后，很多团队在 Demo 阶段感觉体验惊艳：不用写脆弱的 CSS 选择器，只要截一张屏喂给大模型，模型就能像人一样看懂按钮坐标并完成登录、查价、导报表、填工单。</p>
+              <p>可一旦把脚本放进每日定时批处理队列，账单立刻亮起红灯：一个原本看似极其简单的 15 步表单提交流程，单次运行竟然在后台消耗了 <strong>15 万至 22 万输入 Token</strong>，按旗舰多模态模型单价算，跑一次比人工点几下还贵。很多人第一反应是“难道单张截图要 1 万多 Token？”——其实单张截图远没有这么贵，真正吃掉你预算的，是<strong>多步代理循环里被忽略的 $O(N^2)$ 三角数重传效应</strong>。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、数学拆解：为什么 15 步任务等于给 120 张高清截图买单？</h2>
+              <p>大模型 API 本身是无状态的。在典型的 Computer Use 工具调用循环里，第 1 步发送 1 张初始截图；模型返回“点击登录按钮”；你的执行器点击后再截第 2 张图，把“历史消息 + 第 2 张图”打包发给模型；到了第 15 步，如果你没有主动清理旧的 <code>image</code> 内容块，请求体里就同时躺着 <strong>15 张完整的历史全屏截图</strong>。</p>
+              <p>把每一步实际送进视觉编码器的截图张数累加起来，就是一个经典的等差数列求和：</p>
+              <p><strong>总计费截图次数 $= 1 + 2 + 3 + dots + 15 = rac{15 	imes 16}{2} = 120$ 次！</strong></p>
+              <p>如果任务稍微复杂一点，跑到 30 步（比如翻页抓取 5 页数据并核对），累计计费截图张数就会飙升到 <strong>465 次</strong>。再结合海外两大主流平台的视觉 Token 计算公式来看，单张全屏图的底价本就不低：</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台 / 视觉模式</th>
+                      <th>官方推荐分辨率 / 缩放规则</th>
+                      <th>单张全屏图 Token 估算</th>
+                      <th>15 步不清理历史（120 次）累计</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Anthropic Claude</strong><br>（标准视觉档）</td>
+                      <td>官方推荐 <strong>XGA 1024×768</strong> 或 1280×720；公式约 <code>(宽×高)/750</code>，长边上限 1568px</td>
+                      <td>1024×768 约 <strong>1,050 Tokens</strong>；满长边上限最高约 <strong>1,568 Tokens</strong></td>
+                      <td>约 <strong>126,000 ~ 188,000 Tokens</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Anthropic Claude</strong><br>（高分视觉档）</td>
+                      <td>长边支持放大至 2576px 以看清密集桌面文字</td>
+                      <td>单张可高达标准档的约 <strong>3 倍</strong></td>
+                      <td>极易单任务突破 <strong>300,000+ Tokens</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI Vision</strong><br>（<code>detail: "high"</code>）</td>
+                      <td>1920×1080 缩至 1365×768，按 512×512 切成 <code>3×2 = 6</code> 块</td>
+                      <td>GPT-4o 系列 <code>85 + 6×170 = 1,105</code>；GPT-5 系列 <code>70 + 6×140 = 910</code></td>
+                      <td>约 <strong>109,000 ~ 132,600 Tokens</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI Vision</strong><br>（<code>detail: "low"</code>）</td>
+                      <td>强制缩至 512×512 单图，适合纯状态确认而非精确定位</td>
+                      <td>固定 <strong>70 ~ 85 Tokens / 张</strong></td>
+                      <td>约 <strong>8,400 ~ 10,200 Tokens</strong>（省 92%）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>更雪上加霜的是<strong>高分屏（Retina / HiDPI）陷阱</strong>：在 macOS 或默认未设 <code>deviceScaleFactor: 1</code> 的容器里截屏，逻辑分辨率 1280×800 的窗口会吐出 2560×1600 的物理像素图，不仅白白拖慢 Base64 传输，还会把每张图直接顶到视觉编码器的最高像素档位，进一步放大延迟和费用。</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么 Prompt Caching 不能完全拯救不清理截图的历史？</h2>
+              <p>不少工程师会问：“我开了 Prompt Caching（提示词缓存），前面的旧截图不是能打 1 折吗？”这句话只对了一半，生产里经常在两个地方翻车：</p>
+              <ul>
+                <li><strong>翻车点 1：上下文窗口和延迟依然在硬扛</strong>：即使命中缓存读价打折，15–30 张历史高清图依然实打实地占满数万至十数万上下文窗口。模型在每一轮推理时都要对几十张早就过期的页面状态做注意力计算，导致首字延迟（TTFT）越来越慢，而且<strong>更容易被 5 步前的旧弹窗按钮干扰坐标判断，产生“幻觉点击”</strong>。</li>
+                <li><strong>翻车点 2：缓存断点放错位置导致全量击穿</strong>：如果在消息中间动态删改内容却没有把缓存断点固定在静态系统提示词与工具定义之后，每次修改历史都会让整条前缀缓存失效，反而额外支付 1.25x 甚至 2x 的缓存写入溢价。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、生产级降本方案：三步把视觉代理账单压低 80%</h2>
+              <p>让 Computer Use 从“烧钱玩具”变成“可大规模量产的自动化引擎”，核心在于打破“全量无脑留图”的默认写法。</p>
+
+              <h3>1. 实施“2 帧滑动窗口”截图裁剪，旧图秒变 1 行文本日志</h3>
+              <p>代理决定下一步该点哪里时，几乎只需要看到<strong>当前屏幕（Step N）</strong>以及<strong>上一步操作前的画面（Step N-1，用于确认点击是否生效）</strong>。第 1 步到第 N-2 步的陈旧截图对当前决策毫无视觉价值，直接替换为极简文字占位符即可把累计视觉编码次数从 120 次骤降到 29 次：</p>
+              <pre><code>// Computer Use 滑动窗口裁剪器：全历史仅保留最近 K 张截图，其余替换为精简文本
+function pruneOldScreenshots(messages, keepLatestImages = 2) {
+  let seenImages = 0;
+  // 从最新一条消息倒序扫描，确保只保留最近 keepLatestImages 帧画面
+  for (let i = messages.length - 1; i &gt;= 0; i--) {
+    const msg = messages[i];
+    if (!Array.isArray(msg.content)) continue;
+    msg.content = msg.content.map((block) =&gt; {
+      const isImg = block.type === 'image' || block.type === 'image_url';
+      if (!isImg) return block;
+      seenImages++;
+      if (seenImages &lt;= keepLatestImages) return block;
+      return {
+        type: 'text',
+        text: '[已省略历史截图以节省视觉Token：该步界面操作已完成]'
+      };
+    });
+  }
+  return messages;
+}</code></pre>
+
+              <h3>2. 锁定 XGA 视口 + 静态帧去重 + 无障碍树（A11y Tree）混排</h3>
+              <p>启动无头浏览器时，强制设置 <code>viewport: { width: 1024, height: 768 }</code> 与 <code>deviceScaleFactor: 1</code>，既符合官方推荐的最佳坐标精度区间，又能把单帧体积压到最低。对于标准后台管理系统，优先提取轻量级的 <strong>Accessibility Tree（无障碍 DOM 树）</strong>作为文本输入，仅在碰到 Canvas 图表、复杂弹窗或视觉校验步骤时才按需触发截图——这种“文本为主、视觉按需”的混合架构可把单任务成本再砍掉一半以上。</p>
+
+              <h3>3. 设置硬步数上限与“连续同帧熔断”</h3>
+              <p>所有自动化代理任务必须在编排层加上两条硬保险：第一，单次任务 <code>max_steps</code> 硬封顶（例如 20 步），超限立刻告警转人工而非死循环空转；第二，对连续两步截图做像素差异比对，如果点击后画面变化率低于 0.5% 连续出现 3 次，直接终止并上报元素阻塞，避免代理在一张静态页面上白白烧掉几十次视觉调用。</p>
+            </section>
+
+            <section id="section-5">
+              <h2>五、大规模浏览器代理集群的多账号算力与跨境资金调度</h2>
+              <p>当团队把经过裁剪优化的 Computer Use 代理投入电商比价、跨境社媒运维或跨国 SaaS 自动化测试时，往往会同时拉起数十个并发无头浏览器容器，分别对接 Anthropic、OpenAI 与 Google 的海外视觉 API。多模态代理的 Token 消耗具有极强的并发放大效应——一旦某个定时批量巡检任务集中触发，海外 API 组织的预付费余额与绑定虚拟卡额度会在极短时间内快速消耗。</p>
+              <p>为了防止某条自动化流水线耗尽主账号余额、连带中断线上核心业务，工程运维通常会按业务线拆分独立的海外 API 子账号与专属虚拟卡，并提前在链上预留弹性周转金。在实际的跨境结算补给中，借助 <a href="https://allswap.io/zh-hans" target="_blank" rel="noopener nofollow sponsored">AllSwap</a> 这类非托管跨链兑换服务，团队可以将不同公链上的 USDT、USDC 快速兑换并归集到目标支付网络，随时向高并发视觉代理池对应的 API 账户或虚拟卡精准充值，免去繁琐的跨境清算等待，确保大规模自动化任务全天候稳定运行。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：裁剪掉旧截图后，如果任务需要把第 3 步页面上的某个订单号填到第 12 步的表单里，模型会不会忘掉？</h3>
+                <p>A：不会，只要你在系统提示词里要求模型<strong>把关键跨步信息（如订单号、金额、报错文案）显式写进每一步的思考文本或工具参数里</strong>。文字记录留在历史里只占二三十个 Token，比留着一张 1,500 Token 的旧全屏图划算 50 倍，而且信息提取更准确。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把屏幕缩到 1024×768 后，网页上的小字按钮模型还能点准吗？</h3>
+                <p>A：1024×768（或 1280×720）恰恰是 Anthropic 官方在 Computer Use 文档里明确推荐的黄金分辨率区间。分辨率过高（如 4K）不仅 Token 暴涨，反而会因为云端下采样导致坐标映射产生像素偏移；如果遇到局部极密表格，只需在需要时对目标区域做局部裁剪放大（Crop Zoom）即可。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-agent-token-amplification.html">Agent工作流跑完一次，为什么后台Token消耗会暴涨十倍？</a></li>
+                <li><a href="/articles/overseas-ai-pdf-direct-upload-double-tokens.html">PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</a></li>
+                <li><a href="/articles/domestic-ai-vision-token-billing.html">发张高分辨率图片，为什么多模态模型按切片扣了上千 Token？</a></li>
+                <li><a href="/articles/overseas-ai-container-five-minute-floor.html">代码只跑了一小会儿，为什么容器至少按五分钟计？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、15 步点击为何烧掉近 20 万 Token</a></li>
+                <li><a href="#section-2">二、120 次截图计费与视觉切片公式</a></li>
+                <li><a href="#section-3">三、为何提示词缓存救不了全量留图</a></li>
+                <li><a href="#section-4">四、三步把视觉代理账单压低 80%</a></li>
+                <li><a href="#section-5">五、代理集群的预算隔离与跨境调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/computer-use" target="_blank" rel="noopener nofollow">Anthropic Computer Use Documentation</a>：官方关于推荐 XGA/WXGA 屏幕分辨率、截图作为工具结果回传及视觉 Token 估算规则的说明。</li>
+                <li><a href="https://platform.openai.com/docs/guides/images-vision" target="_blank" rel="noopener nofollow">OpenAI Images &amp; Vision Token Guide</a>：官方关于 <code>detail: "low"</code> 固定档与 <code>detail: "high"</code> 512×512 切片计费公式的技术文档。</li>
+                <li><a href="https://platform.openai.com/docs/guides/tools-computer-use" target="_blank" rel="noopener nofollow">OpenAI Computer Use Tool Guide</a>：官方关于浏览器/桌面自动化代理循环、截图回传与安全熔断机制的开发指南。</li>
+              </ul>
+              <p class="ref-note">声明：各 AI 平台关于视觉模型切片常量、高分辨率长边上限及 Computer Use 工具集版本会持续更新，部署前请以最新官方文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <img src="/favicon.svg?v=9f62a23392" width="32" height="32" alt="" aria-hidden="true">
+        <div>
+          <span class="site-foot-brand-name">AI服务指南</span>
+          <p class="site-foot-desc">关于 AI 服务的实用长文，记录订阅开通、支付通道、虚拟卡与账号安全等实操经验，希望对同样在使用 AI 服务的你有帮助。</p>
+        </div>
+      </div>
+      <div class="site-foot-col site-foot-col--topics">
+        <h2>热门主题</h2>
+        <ul>
+          <li><a href="/articles.html?topic=basics">入门与基础</a></li>
+          <li><a href="/articles.html?topic=virtual-card">虚拟卡专题</a></li>
+          <li><a href="/articles.html?topic=stablecoin">稳定币支付专题</a></li>
+          <li><a href="/articles.html?topic=special">特殊场景与账户管理</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>站点</h2>
+        <ul>
+          <li><a href="/articles.html">全部文章</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/articles/overseas-ai-virtual-card-solution.html">虚拟卡支付指南</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友链</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI 代付</a></li>
+          <li><a href="https://allswap.io/zh-hans" target="_blank" rel="noopener nofollow sponsored">兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI 笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI 服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI 资讯</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 仅供参考</p>
+      <p>信息仅供参考。价格、地区可用性与政策以各 AI 平台和支付服务商最新说明为准。</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="/js/site.min.js?v=7d418d9535" defer></script>
+</body>
+</html>

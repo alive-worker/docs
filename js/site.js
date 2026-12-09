@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/overseas-ai-computer-use-screenshot-token-burn.html': '2026-12-09 15:09:38',
+    '/en/articles/computer-use-agent-screenshot-token-burn.html': '2026-12-09 15:09:38',
     '/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html': '2026-12-09 11:46:57',
     '/en/articles/max-tokens-tpm-rate-limit-429-trap.html': '2026-12-09 11:46:57',
     '/articles/overseas-ai-pdf-direct-upload-double-tokens.html': '2026-12-08 10:55:30',

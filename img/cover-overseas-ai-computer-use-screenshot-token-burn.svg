@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#14131c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="480" cy="180" r="180" fill="#bf5af2" opacity="0.06"/>
+  <circle cx="160" cy="300" r="140" fill="#2997ff" opacity="0.06"/>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="140" height="24" rx="12" fill="rgba(191, 90, 242, 0.16)" stroke="rgba(191, 90, 242, 0.45)"/>
+  <text x="110" y="40" fill="#da8fff" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="11" font-weight="700" text-anchor="middle">COMPUTER USE</text>
+  <text x="194" y="41" fill="#86868b" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="12.5">浏览器/桌面代理 15 步任务的视觉 Token 阶梯膨胀图</text>
+
+  <text x="40" y="76" fill="#f5f5f7" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="20" font-weight="700">15 步点击为何按 120 张全屏图扣费？历史截图的 O(N²) 陷阱</text>
+
+  <!-- Chart Grid Lines -->
+  <line x1="60" y1="324" x2="510" y2="324" stroke="#3a3a3c" stroke-width="1.2"/>
+  <line x1="60" y1="266" x2="510" y2="266" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4"/>
+  <line x1="60" y1="209" x2="510" y2="209" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4"/>
+  <line x1="60" y1="151" x2="510" y2="151" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4"/>
+  <text x="52" y="155" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10" text-anchor="end">15张</text>
+  <text x="52" y="213" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10" text-anchor="end">10张</text>
+  <text x="52" y="270" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10" text-anchor="end">5张</text>
+
+  <!-- Staircase Bars -->
+  <rect x="68" y="312.5" width="21" height="11.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="68" y="312.5" width="21" height="11.5" rx="3" fill="#2997ff"/>
+  <text x="78.5" y="342" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="middle">T1</text>
+  <rect x="97" y="301.0" width="21" height="23.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="97" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="126" y="289.5" width="21" height="34.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="126" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="155" y="278.0" width="21" height="46.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="155" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="184" y="266.5" width="21" height="57.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="184" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <text x="194.5" y="342" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="middle">T5</text>
+  <rect x="213" y="255.0" width="21" height="69.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="213" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="242" y="243.5" width="21" height="80.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="242" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="271" y="232.0" width="21" height="92.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="271" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="300" y="220.5" width="21" height="103.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="300" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="329" y="209.0" width="21" height="115.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="329" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <text x="339.5" y="342" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="middle">T10</text>
+  <rect x="358" y="197.5" width="21" height="126.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="358" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="387" y="186.0" width="21" height="138.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="387" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="416" y="174.5" width="21" height="149.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="416" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="445" y="163.0" width="21" height="161.0" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="445" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <rect x="474" y="151.5" width="21" height="172.5" rx="3" fill="rgba(255, 69, 58, 0.24)" stroke="#ff453a" stroke-width="1"/>
+  <rect x="474" y="301.0" width="21" height="23.0" rx="3" fill="#2997ff"/>
+  <text x="484.5" y="342" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="middle">T15</text>
+
+  <!-- Annotation arrow on peak -->
+  <text x="275" y="130" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">不清理历史：每轮重传全部旧截图（累计 120 张）</text>
+  <text x="275" y="294" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700">2 帧滑动窗口：每轮恒定 ≤ 2 张（累计 29 张）</text>
+
+  <!-- Right Summary Callout Column -->
+  <rect x="534" y="114" width="226" height="104" rx="16" fill="#161618" stroke="rgba(255,69,58,0.45)" stroke-width="1.2"/>
+  <text x="552" y="138" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">全量留存截图（15 步）</text>
+  <text x="552" y="172" fill="#f5f5f7" font-family="-apple-system,sans-serif" font-size="26" font-weight="800">~180,000</text>
+  <text x="676" y="172" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="12">Tokens</text>
+  <text x="552" y="198" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">1+2+...+15 = 120 次视觉编码</text>
+
+  <rect x="534" y="232" width="226" height="104" rx="16" fill="#161618" stroke="rgba(41,151,255,0.5)" stroke-width="1.2"/>
+  <text x="552" y="256" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">2 帧窗口 + XGA 降采样</text>
+  <text x="552" y="290" fill="#30d158" font-family="-apple-system,sans-serif" font-size="26" font-weight="800">-80%</text>
+  <text x="630" y="290" fill="#d1d1d6" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">视觉账单立省</text>
+  <text x="552" y="316" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">旧图换 1 行文本摘要，零冗余重传</text>
+
+  <text x="40" y="378" fill="#6e6e73" font-family="-apple-system,sans-serif" font-size="11">ponr.org · 锁定 1024×768 分辨率并只保留最近 2 帧截图，把视觉代理成本从平方级拉回线性</text>
+</svg>

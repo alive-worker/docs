@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Wed, 09 Dec 2026 11:46:57 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 15:09:38 +0800</lastBuildDate>
+    <item>
+      <title>用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？</title>
+      <link>https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html</link>
+      <guid isPermaLink="true">https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html</guid>
+      <pubDate>Wed, 09 Dec 2026 15:09:38 +0800</pubDate>
+      <description>接入Claude Computer Use或Browser Use自动化代理时，为何区区15步网页点击任务却烧掉近二十万视觉Token？因为每步全屏截图留在对话历史里会按三角数级数反复重传，叠加Retina高分渲染让账单呈平方级暴涨。本文拆解视觉切片计费公式，给出滑动窗口截断与无障碍树混排方案，助你压降八成费用。</description>
+    </item>
+
     <item>
       <title>调用大模型API把max_tokens拉满，为什么实际输出很短却频繁触发429限流？</title>
       <link>https://ponr.org/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html</link>
