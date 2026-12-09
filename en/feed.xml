@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Tue, 08 Dec 2026 10:55:30 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 11:46:57 +0800</lastBuildDate>
+    <item>
+      <title>Why Setting High max_tokens Triggers 429 TPM Rate Limits</title>
+      <link>https://ponr.org/en/articles/max-tokens-tpm-rate-limit-429-trap.html</link>
+      <guid isPermaLink="true">https://ponr.org/en/articles/max-tokens-tpm-rate-limit-429-trap.html</guid>
+      <pubDate>Wed, 09 Dec 2026 11:46:57 +0800</pubDate>
+      <description>Setting huge max_tokens reserves full TPM and OTPM rate-limit quotas upfront even on short replies, triggering 429 storms. Learn dynamic token budgeting.</description>
+    </item>
+
     <item>
       <title>Why Uploading PDFs Directly to LLM APIs Doubles Token Bills</title>
       <link>https://ponr.org/en/articles/pdf-direct-upload-vision-token-tax.html</link>

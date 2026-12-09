@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html': '2026-12-09 11:46:57',
+    '/en/articles/max-tokens-tpm-rate-limit-429-trap.html': '2026-12-09 11:46:57',
     '/articles/overseas-ai-pdf-direct-upload-double-tokens.html': '2026-12-08 10:55:30',
     '/en/articles/pdf-direct-upload-vision-token-tax.html': '2026-12-08 10:55:30',
     '/articles/domestic-ai-embedding-reindex-dimension-cost.html': '2026-12-05 19:06:27',

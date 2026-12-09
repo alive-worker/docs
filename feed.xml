@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Tue, 08 Dec 2026 10:55:30 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 11:46:57 +0800</lastBuildDate>
+    <item>
+      <title>调用大模型API把max_tokens拉满，为什么实际输出很短却频繁触发429限流？</title>
+      <link>https://ponr.org/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html</link>
+      <guid isPermaLink="true">https://ponr.org/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html</guid>
+      <pubDate>Wed, 09 Dec 2026 11:46:57 +0800</pubDate>
+      <description>调用百炼、火山方舟或OpenAI接口时，许多开发者习惯把max_tokens设成8192甚至16384以防截断。尽管计费按实际输出结算，但平台网关会在推理前按最大上限预扣TPM和OTPM令牌桶，导致后台用量不到一成却疯狂报429限流。本文拆解令牌桶预扣机制与动态分档控流方案，助你并发吞吐翻十倍并避免盲目扩容。</description>
+    </item>
+
     <item>
       <title>PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</title>
       <link>https://ponr.org/articles/overseas-ai-pdf-direct-upload-double-tokens.html</link>
