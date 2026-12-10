@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Fine-Tuned LLM Deployments Cost 10x More Than Training</title>
+  <meta name="description" content="Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ipfsWeb">
+  <link rel="canonical" href="https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-finetune-deploy-unit-billing-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-finetune-deploy-unit-billing-trap.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Access Guide">
+  <meta property="og:title" content="Why Fine-Tuned LLM Deployments Cost 10x More Than Training">
+  <meta property="og:description" content="Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.">
+  <meta property="og:url" content="https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html">
+  <meta property="article:published_time" content="2026-12-10T10:43:52+08:00">
+  <meta property="article:modified_time" content="2026-12-10T10:43:52+08:00">
+  <meta property="article:author" content="ipfsWeb">
+  <meta property="article:section" content="Fine-Tuning">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Fine-Tuned LLM Deployments Cost 10x More Than Training">
+  <meta name="twitter:description" content="Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.">
+  <link rel="icon" href="/favicon.ico?v=9f62a23392" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9f62a23392">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=9f62a23392">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9f62a23392">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="AI Access Guide RSS" href="/en/feed.xml">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-finetune-deploy-unit-billing-trap-en.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-finetune-deploy-unit-billing-trap-en.png">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html#article",
+        "isPartOf": {
+          "@type": "WebPage",
+          "@id": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html",
+          "url": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html",
+          "name": "Why Fine-Tuned LLM Deployments Cost 10x More Than Training",
+          "description": "Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.",
+          "breadcrumb": {
+            "@id": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html#breadcrumb"
+          },
+          "inLanguage": "en"
+        },
+        "headline": "Why Fine-Tuned LLM Deployments Cost 10x More Than Training",
+        "description": "Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.",
+        "mainEntityOfPage": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html",
+        "datePublished": "2026-12-10T10:43:52+08:00",
+        "dateModified": "2026-12-10T10:43:52+08:00",
+        "author": {
+          "@type": "Person",
+          "name": "ipfsWeb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Access Guide",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ponr.org/logo.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ponr.org/img/cover-domestic-ai-finetune-deploy-unit-billing-trap-en.png",
+          "width": 800,
+          "height": 400
+        },
+        "articleSection": "Fine-Tuning",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ponr.org/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Articles",
+            "item": "https://ponr.org/en/articles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Why Fine-Tuned LLM Deployments Cost 10x More Than Training",
+            "item": "https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="/en/" class="brand">
+        <img src="/logo.png" alt="AI Access Guide Logo" class="brand-logo" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">AI Access Guide</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" class="active">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a href="/articles/domestic-ai-finetune-deploy-unit-billing-trap.html" class="lang-switch" aria-label="切换到中文" title="切换到中文">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--article">
+    <div class="main">
+      <article class="article-shell">
+        <header class="article-head">
+          <div class="post-card-tags">
+            <span class="archive-tag archive-tag--coral">Fine-Tuning</span>
+          </div>
+          <h1>Why Fine-Tuned LLM Deployments Cost 10x More Than Training</h1>
+          <div class="article-meta">
+            <time datetime="2026-12-10T10:43:52+08:00">2026-12-10 10:43:52</time> · 9 min read
+          </div>
+          <p class="article-summary">Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.</p>
+        </header>
+
+        <img class="article-cover" src="/img/cover-domestic-ai-finetune-deploy-unit-billing-trap-en.svg" alt="Fine-Tuned LLM Cheap Training Tip vs Massive Hosting Cost Iceberg Diagram" width="800" height="400">
+
+        <div class="article-verify-panel">
+          <div class="article-verify-title">Verification Checklist (4 Checks Before Fine-Tuning &amp; Hosting)</div>
+          <ul class="article-verify-list">
+            <li><span class="article-verify-check">✓</span><strong>Verify serving billing mode before clicking Train</strong>: Check whether your target base model on Alibaba Cloud Model Studio or Volcengine Ark supports <strong>Serverless LoRA pay-per-token</strong> serving or forces <strong>hourly Dedicated Model Units</strong>.</li>
+            <li><span class="article-verify-check">✓</span><strong>Benchmark against Base Model + Prompt Caching first</strong>: If your goal is trimming a 3,000-token static system prompt, calculate your monthly bill with 80%–90% prompt-cache discounts before paying fine-tuning hosting markups.</li>
+            <li><span class="article-verify-check">✓</span><strong>Audit staging consoles for zombie Running endpoints</strong>: Idle custom endpoints on hourly dedicated capacity keep accruing 720 hours/month of GPU fees even at zero QPS.</li>
+            <li><span class="article-verify-check">✓</span><strong>Factor in serverless token markups (e.g., OpenAI Fine-Tuning)</strong>: Serverless fine-tuned inference carries no idle clock, but typically bills 2x+ higher per-token rates on both input and output than the base model.</li>
+          </ul>
+        </div>
+
+        <div class="article-columns">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. Training Cost $10—So Why Did Your First Hosting Month Bill $800?</h2>
+              <p>When building vertical customer support, ticket routing, or strict JSON extraction workflows, engineering teams naturally consider fine-tuning (SFT or LoRA): "We resend 3,000 tokens of system instructions and few-shot examples on every request. Fine-tuning on 2,000 labeled examples will stabilize output format and slash our prompt length down to 100 tokens!"</p>
+              <p>The training step looks deceptively cheap—often just $5 to $25 on Alibaba Cloud Model Studio (Bailian), Volcengine Ark, or OpenAI. Then the first monthly invoice arrives, and a workload that previously cost $50/month on a base serverless model suddenly bills <strong>$500 to $1,500+</strong>.</p>
+              <p>The disconnect is structural: <strong>one-time training is only the visible tip of the iceberg. Serving custom weights in production runs on an entirely different economic ledger.</strong></p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. Under the Hood: Why Custom Weights Lose Shared Multi-Tenant Pricing</h2>
+              <p>Base foundation models achieve ultra-low per-token pricing through massive global multi-tenant batching: thousands of tenants share one resident weight matrix in GPU memory. Your fine-tuned checkpoint—whether full-parameter weights or a custom LoRA adapter—belongs exclusively to your organization, forcing the cloud provider to reserve dedicated GPU slots or absorb dynamic weight-swapping overhead.</p>
+              <p>Across domestic and global AI clouds, that hosting overhead appears in two distinct billing models:</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Training Ledger</th>
+                      <th>Production Serving Ledger</th>
+                      <th>Primary Cost Trap</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Alibaba Cloud Model Studio</strong></td>
+                      <td>One-time per-training-token fee (dataset × epochs × rate)</td>
+                      <td>Split paths: selected <strong>LoRA</strong> models allow pay-per-token serving; full fine-tunes / dedicated tiers bill <strong>hourly Model Units / PTU</strong></td>
+                      <td>Deploying onto a dedicated unit starts a 24/7 hourly meter that bills identically at 0 QPS and 100 QPS</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Volcengine Ark</strong></td>
+                      <td>Linked to Model Unit rate × training duration</td>
+                      <td>Fine-tuned inference primarily uses <strong>Dedicated Model Units</strong> (hourly/per-second pay-as-you-go or monthly prepaid)</td>
+                      <td>Keeping even 1 minimum unit online 720 hrs/month for sparse daily traffic costs 10x–30x more than base pay-as-you-go</td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI API</strong></td>
+                      <td>One-time per-training-token (or compute-time) fee</td>
+                      <td>Serverless pay-per-token with $0 idle clock, but <strong>marked-up input and output token rates</strong></td>
+                      <td>Inference rates often run <strong>2x+ higher</strong> than the base model—frequently losing to cached base prompts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>3. The Break-Even Reality: Fine-Tuning vs Prompt Caching</h2>
+              <p>Prior to 2024, fine-tuning to compress long system prompts was a reliable cost-cutting tactic. Today, native Prompt Caching discounts static system prefixes and few-shot examples by 75%–90%, flipping the break-even math completely:</p>
+              <ul>
+                <li><strong>Low-to-medium traffic (e.g., 2,000 req/day)</strong>: A cached base model bills mere dollars per month, whereas a single 24/7 hourly dedicated Model Unit burns 720 hours of fixed GPU rent—<strong>10x to 30x more expensive</strong>.</li>
+                <li><strong>Serverless 2x token markups (e.g., OpenAI Fine-Tuning)</strong>: Trimming a 2,500-token system prompt that already enjoyed a 90% cache discount only saves ~250 effective tokens—while paying 2x rates on every uncached user input and expensive output token makes the net per-call cost <em>higher</em>.</li>
+                <li><strong>Zombie staging endpoints</strong>: Engineers routinely deploy a fine-tuned candidate for a 2-hour evaluation, decide to stick with the base model, and forget to tear down the inference endpoint—silently paying 24/7 hourly GPU rent for months.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Engineering Governance: Price the Hosting Clock Before Training</h2>
+              <p>Fine-tuning remains invaluable for strict domain alignment, ultra-low TTFT, or distilling frontier intelligence into compact models—provided you validate full monthly TCO upfront.</p>
+
+              <h3>1. Run a Monthly Break-Even Check First</h3>
+              <pre><code>// Dedicated Fine-Tune Hosting vs Base Model + Prompt Caching Monthly TCO
+function compareMonthlyTCO({
+  dailyRequests,
+  sysPromptTokens,
+  userInTokens,
+  outTokens,
+  baseInPricePerM,
+  baseOutPricePerM,
+  cacheReadRatio = 0.2, // 80% prompt-cache read discount
+  unitHourlyPrice,
+  units = 1
+}) {
+  const monthlyReqs = dailyRequests * 30;
+  const baseInCost = (monthlyReqs * (sysPromptTokens * cacheReadRatio + userInTokens) / 1e6) * baseInPricePerM;
+  const baseOutCost = (monthlyReqs * outTokens / 1e6) * baseOutPricePerM;
+  const baseTotal = baseInCost + baseOutCost;
+  const fineTuneDedicatedTotal = unitHourlyPrice * units * 720;
+
+  return {
+    baseWithCacheMonthly: Number(baseTotal.toFixed(2)),
+    fineTuneUnitMonthly: Number(fineTuneDedicatedTotal.toFixed(2)),
+    verdict: fineTuneDedicatedTotal &lt; baseTotal ? 'Dedicated fine-tune wins' : 'Cached base model wins'
+  };
+}</code></pre>
+
+              <h3>2. Follow the 3-Step Escalation Ladder</h3>
+              <p>Step 1: Always validate with <strong>Base Model + Prompt Caching + Structured Outputs</strong> first. Step 2: If fine-tuning is genuinely required under spiky traffic, pick a platform base model explicitly cleared for <strong>zero-idle Serverless LoRA</strong> serving. Step 3: Commit to hourly/monthly Dedicated Model Units only when sustained production QPS keeps unit utilization above 40%, paired with automated off-hours scale-to-zero schedules.</p>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Isolating Cross-Cloud Distillation &amp; Fine-Tuning Budgets</h2>
+              <p>Modern fine-tuning pipelines often span multiple ecosystems: teams generate high-quality synthetic distillation datasets using overseas frontier APIs, then fine-tune smaller models on domestic clouds (or host serverless fine-tuned endpoints overseas for global traffic). Burst synthetic data generation and hourly staging endpoints can quickly drain shared production balances.</p>
+              <p>To keep experimental training and distillation workloads isolated from core production API keys, teams provision separate sub-accounts with capped budgets and maintain flexible on-chain settlement reserves. Using a cross-chain asset swap service like <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a>, teams can rapidly swap and consolidate USDT or USDC across major chains to fund dedicated overseas distillation accounts or virtual cards on demand—eliminating wire delays while keeping production spend strictly fenced off.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: If I deploy a LoRA fine-tuned model on Alibaba Cloud Model Studio, does it bill hourly when idle?</h3>
+                <p>A: Only if you choose a Dedicated / Model Unit / PTU deployment tier. Selected LoRA base models support Serverless pay-per-token deployment with zero idle hourly charge—always verify the exact deployment billing tab before launching.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: If I stop or undeploy my fine-tuned endpoint, do I lose the trained weights?</h3>
+                <p>A: No. Saved model checkpoints and running inference endpoints are separate resources. Stopping an endpoint halts the hourly compute clock immediately while preserving your trained weights in the model registry for future redeployment.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/canceled-training-still-bills.html">You Canceled Training. Tokens Still Bill.</a></li>
+                <li><a href="/en/articles/dedicated-capacity-bills-while-idle.html">The API Is Idle. The Deployment Still Bills.</a></li>
+                <li><a href="/en/articles/timestamp-breaks-prompt-cache.html">Why Does a Timestamp Break All Prompt Cache Discounts?</a></li>
+                <li><a href="/en/articles/max-tokens-tpm-rate-limit-429-trap.html">Why Setting High max_tokens Triggers 429 TPM Rate Limits</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. $10 Training vs $800 Hosting</a></li>
+                <li><a href="#section-2">2. Dedicated Units vs 2x Token Markups</a></li>
+                <li><a href="#section-3">3. Fine-Tuning vs Prompt Caching Math</a></li>
+                <li><a href="#section-4">4. Break-Even Formula &amp; 3-Step Ladder</a></li>
+                <li><a href="#section-5">5. Isolating Cross-Cloud Budgets</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources and Further Reading">
+              <h2>Sources and Further Reading</h2>
+              <ul>
+                <li><a href="https://www.alibabacloud.com/help/en/model-studio/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio (Bailian) Docs</a>: Official billing rules separating one-time training token fees from hourly dedicated deployment and LoRA pay-per-token serving.</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">Volcengine Ark Official Documentation</a>: Official specification for fine-tuned model serving via hourly or monthly Dedicated Model Units.</li>
+                <li><a href="https://platform.openai.com/docs/guides/fine-tuning" target="_blank" rel="noopener nofollow">OpenAI Fine-Tuning Guide</a> &amp; <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener nofollow">API Pricing</a>: Official training and fine-tuned inference pricing tables compared against base models.</li>
+              </ul>
+              <p class="ref-note">Note: Supported LoRA serverless base models, hourly Model Unit pricing, and fine-tuned token markups change frequently; always check your provider's live pricing calculator before training.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <img src="/favicon.svg?v=9f62a23392" width="32" height="32" alt="" aria-hidden="true">
+        <div>
+          <span class="site-foot-brand-name">AI Access Guide</span>
+          <p class="site-foot-desc">Practical long-form notes on AI subscriptions, payment rails, virtual cards and account security.</p>
+        </div>
+      </div>
+      <div class="site-foot-col site-foot-col--topics">
+        <h2>Topics</h2>
+        <ul>
+          <li><a href="/en/articles.html?topic=basics">Getting Started &amp; Basics</a></li>
+          <li><a href="/en/articles.html?topic=virtual-card">Virtual Card Series</a></li>
+          <li><a href="/en/articles.html?topic=stablecoin">Stablecoin Payments</a></li>
+          <li><a href="/en/articles.html?topic=special">Special Scenarios &amp; Account Management</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/en/articles.html">All articles</a></li>
+          <li><a href="/en/methodology.html">Methodology</a></li>
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/articles/virtual-card-solution-guide.html">Virtual card guide</a></li>
+          <li><a href="/en/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Friends</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">deskbyai</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI proxy pay</a></li>
+          <li><a href="https://allswap.io/zh-hans" target="_blank" rel="noopener nofollow sponsored">Swap</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">Outbound nav</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI notes</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI services</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI news</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI Access Guide · For reference only</p>
+      <p>Informational only. Prices, regional availability and policies follow each AI platform and payment provider.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="/js/site.min.js?v=3a8766da77" defer></script>
+</body>
+</html>

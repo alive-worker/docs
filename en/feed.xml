@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Wed, 09 Dec 2026 15:09:38 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 10:43:52 +0800</lastBuildDate>
+    <item>
+      <title>Why Fine-Tuned LLM Deployments Cost 10x More Than Training</title>
+      <link>https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html</link>
+      <guid isPermaLink="true">https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html</guid>
+      <pubDate>Thu, 10 Dec 2026 10:43:52 +0800</pubDate>
+      <description>Fine-tuning an LLM costs pennies, yet hosting custom weights bills 24/7 hourly model units or 2x token markups. Compare fine-tuning vs cached base models.</description>
+    </item>
+
     <item>
       <title>Why Unpruned Computer Use Screenshots Multiply Agent Bills</title>
       <link>https://ponr.org/en/articles/computer-use-agent-screenshot-token-burn.html</link>

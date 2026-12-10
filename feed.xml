@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Wed, 09 Dec 2026 15:09:38 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 10:43:52 +0800</lastBuildDate>
+    <item>
+      <title>微调模型训练只花了几十块，为什么部署上线后每月账单反比基础模型贵十倍？</title>
+      <link>https://ponr.org/articles/domestic-ai-finetune-deploy-unit-billing-trap.html</link>
+      <guid isPermaLink="true">https://ponr.org/articles/domestic-ai-finetune-deploy-unit-billing-trap.html</guid>
+      <pubDate>Thu, 10 Dec 2026 10:43:52 +0800</pubDate>
+      <description>在阿里云百炼、火山方舟或OpenAI微调大模型时，训练费往往只需几十元，为何部署上线后月账单却飙升数千甚至上万元？因为微调权重常需按小时租用独占模型单元，即便零调用也在7×24小时持续扣费；按量托管也往往收取双倍推理溢价。本文拆解微调部署与提示词缓存的盈亏平衡点，助你避开低并发微调与僵尸节点扣费陷阱。</description>
+    </item>
+
     <item>
       <title>用AI操作浏览器（Computer Use）跑15步任务，为什么历史截图不清理会让账单按平方暴涨？</title>
       <link>https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html</link>

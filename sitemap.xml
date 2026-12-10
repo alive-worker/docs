@@ -4,7 +4,15 @@
     <loc>https://ponr.org/en/articles/embedding-reindex-dimension-storage-cost.html</loc>
     <lastmod>2026-12-05T19:06:27+08:00</lastmod>
   </url>
-        <url>
+          <url>
+    <loc>https://ponr.org/articles/domestic-ai-finetune-deploy-unit-billing-trap.html</loc>
+    <lastmod>2026-12-10T10:43:52+08:00</lastmod>
+  </url>
+  <url>
+    <loc>https://ponr.org/en/articles/finetuned-model-deploy-hourly-billing-trap.html</loc>
+    <lastmod>2026-12-10T10:43:52+08:00</lastmod>
+  </url>
+<url>
     <loc>https://ponr.org/articles/overseas-ai-computer-use-screenshot-token-burn.html</loc>
     <lastmod>2026-12-09T15:09:38+08:00</lastmod>
   </url>
@@ -412,11 +420,11 @@
   </url>
   <url>
     <loc>https://ponr.org/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/articles.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/articles/overseas-ai-annual-plan-refund-proration.html</loc>
@@ -1092,11 +1100,11 @@
   </url>
   <url>
     <loc>https://ponr.org/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/en/articles.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/en/articles/ai-application-scenarios-deep-dive.html</loc>
@@ -1328,7 +1336,7 @@
   </url>
   <url>
     <loc>https://ponr.org/topics/billing-account/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/en/topics/basics/</loc>
@@ -1344,7 +1352,7 @@
   </url>
   <url>
     <loc>https://ponr.org/en/topics/billing-account/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://ponr.org/tools/price-hike-calculator.html</loc>
