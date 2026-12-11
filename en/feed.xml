@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Fri, 11 Dec 2026 11:38:58 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 16:36:04 +0800</lastBuildDate>
+    <item>
+      <title>Why Stereo Silence Doubles AI Audio Transcription Bills</title>
+      <link>https://ponr.org/en/articles/asr-audio-transcription-silence-stereo-billing.html</link>
+      <guid isPermaLink="true">https://ponr.org/en/articles/asr-audio-transcription-silence-stereo-billing.html</guid>
+      <pubDate>Fri, 11 Dec 2026 16:36:04 +0800</pubDate>
+      <description>Cloud ASR APIs bill full physical audio duration including silence, and 16kHz stereo tracks often double charges. Cut transcription bills 70% with local VAD.</description>
+    </item>
+
     <item>
       <title>Why Regional AI Data Residency Adds a 10% Token Surcharge</title>
       <link>https://ponr.org/en/articles/ai-api-regional-data-residency-10-percent-tax.html</link>

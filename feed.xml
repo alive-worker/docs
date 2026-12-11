@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Fri, 11 Dec 2026 11:38:58 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 16:36:04 +0800</lastBuildDate>
+    <item>
+      <title>1小时会议录音只有半小时在说话，为什么AI语音转写却按双声道扣了2小时费？</title>
+      <link>https://ponr.org/articles/domestic-ai-asr-silence-stereo-double-billing.html</link>
+      <guid isPermaLink="true">https://ponr.org/articles/domestic-ai-asr-silence-stereo-double-billing.html</guid>
+      <pubDate>Fri, 11 Dec 2026 16:36:04 +0800</pubDate>
+      <description>调用阿里云百炼Paraformer、火山豆包语音或OpenAI音频转写时，为何1小时含大量冷场静音的会议录音常被扣成2小时账单？因为离线与流式ASR均按物理总时长计费，且16kHz双声道常按声道数翻倍累加。本文拆解静音与多声道计费规则，给出本地VAD静音裁剪与单声道降混实操代码，助你立省七成语音转写费。</description>
+    </item>
+
     <item>
       <title>海外AI接口开启区域数据驻留，为什么同一模型单价多收10%且更容易撞限流？</title>
       <link>https://ponr.org/articles/overseas-ai-regional-data-residency-premium.html</link>

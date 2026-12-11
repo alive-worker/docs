@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-asr-silence-stereo-double-billing.html': '2026-12-11 16:36:04',
+    '/en/articles/asr-audio-transcription-silence-stereo-billing.html': '2026-12-11 16:36:04',
     '/articles/overseas-ai-regional-data-residency-premium.html': '2026-12-11 11:38:58',
     '/en/articles/ai-api-regional-data-residency-10-percent-tax.html': '2026-12-11 11:38:58',
     '/articles/domestic-ai-finetune-deploy-unit-billing-trap.html': '2026-12-10 10:43:52',

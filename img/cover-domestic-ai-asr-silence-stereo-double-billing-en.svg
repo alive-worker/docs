@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="100%" stop-color="#0d151c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="160" cy="180" r="150" fill="#ff9f0a" opacity="0.05"/>
+  <circle cx="620" cy="300" r="140" fill="#30d158" opacity="0.06"/>
+
+  <!-- Header -->
+  <rect x="40" y="22" width="136" height="24" rx="12" fill="rgba(100, 210, 255, 0.16)" stroke="rgba(100, 210, 255, 0.45)"/>
+  <text x="108" y="38" fill="#64d2ff" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="11" font-weight="700" text-anchor="middle">ASR AUDIO COST</text>
+  <text x="190" y="39" fill="#86868b" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="12.5">16kHz Stereo Raw Track vs Local VAD Mono Trimmed Waveform</text>
+
+  <text x="40" y="74" fill="#f5f5f7" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="19.5" font-weight="700">60-Min Call, 35 Min Spoken—Why Stereo ASR Bills 120 Minutes</text>
+
+  <!-- Top DAW Track Box -->
+  <rect x="40" y="98" width="720" height="128" rx="16" fill="#161618" stroke="rgba(255,69,58,0.42)" stroke-width="1.2"/>
+  <text x="56" y="118" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700">Raw Upload (16kHz Stereo · 60 min physical duration × 2 channels)</text>
+  <text x="744" y="118" fill="#ffd60a" font-family="-apple-system,sans-serif" font-size="12" font-weight="800" text-anchor="end">Billed: 120 Minutes</text>
+
+  <rect x="54" y="132" width="26" height="20" rx="5" fill="rgba(255,159,10,0.2)"/>
+  <text x="67" y="146" fill="#ffd60a" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">L</text>
+  <rect x="54" y="184" width="26" height="20" rx="5" fill="rgba(255,69,58,0.2)"/>
+  <text x="67" y="198" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">R</text>
+
+  <rect x="170" y="124" width="80" height="90" rx="6" fill="rgba(255,69,58,0.12)" stroke="rgba(255,69,58,0.35)" stroke-dasharray="3,3"/>
+  <rect x="306" y="124" width="96" height="90" rx="6" fill="rgba(255,69,58,0.12)" stroke="rgba(255,69,58,0.35)" stroke-dasharray="3,3"/>
+  <rect x="482" y="124" width="64" height="90" rx="6" fill="rgba(255,69,58,0.12)" stroke="rgba(255,69,58,0.35)" stroke-dasharray="3,3"/>
+  <text x="354" y="172" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">Dead Air Billed</text>
+
+  <rect x="92" y="136" width="5" height="12" rx="2" fill="#ff9f0a"/>
+  <rect x="100" y="128" width="5" height="28" rx="2" fill="#ff9f0a"/>
+  <rect x="108" y="124" width="5" height="36" rx="2" fill="#ff9f0a"/>
+  <rect x="116" y="131" width="5" height="22" rx="2" fill="#ff9f0a"/>
+  <rect x="124" y="126" width="5" height="32" rx="2" fill="#ff9f0a"/>
+  <rect x="132" y="134" width="5" height="16" rx="2" fill="#ff9f0a"/>
+  <rect x="140" y="127" width="5" height="30" rx="2" fill="#ff9f0a"/>
+  <rect x="148" y="123" width="5" height="38" rx="2" fill="#ff9f0a"/>
+  <rect x="156" y="130" width="5" height="24" rx="2" fill="#ff9f0a"/>
+  <rect x="164" y="135" width="5" height="14" rx="2" fill="#ff9f0a"/>
+  <rect x="172" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="180" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="188" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="196" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="204" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="212" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="220" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="228" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="236" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="244" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="252" y="133" width="5" height="18" rx="2" fill="#ff9f0a"/>
+  <rect x="260" y="125" width="5" height="34" rx="2" fill="#ff9f0a"/>
+  <rect x="268" y="129" width="5" height="26" rx="2" fill="#ff9f0a"/>
+  <rect x="276" y="123" width="5" height="38" rx="2" fill="#ff9f0a"/>
+  <rect x="284" y="132" width="5" height="20" rx="2" fill="#ff9f0a"/>
+  <rect x="292" y="127" width="5" height="30" rx="2" fill="#ff9f0a"/>
+  <rect x="300" y="134" width="5" height="16" rx="2" fill="#ff9f0a"/>
+  <rect x="308" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="316" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="324" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="332" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="340" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="348" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="356" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="364" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="372" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="380" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="388" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="396" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="404" y="130" width="5" height="24" rx="2" fill="#ff9f0a"/>
+  <rect x="412" y="124" width="5" height="36" rx="2" fill="#ff9f0a"/>
+  <rect x="420" y="126" width="5" height="32" rx="2" fill="#ff9f0a"/>
+  <rect x="428" y="133" width="5" height="18" rx="2" fill="#ff9f0a"/>
+  <rect x="436" y="128" width="5" height="28" rx="2" fill="#ff9f0a"/>
+  <rect x="444" y="123" width="5" height="38" rx="2" fill="#ff9f0a"/>
+  <rect x="452" y="131" width="5" height="22" rx="2" fill="#ff9f0a"/>
+  <rect x="460" y="135" width="5" height="14" rx="2" fill="#ff9f0a"/>
+  <rect x="468" y="127" width="5" height="30" rx="2" fill="#ff9f0a"/>
+  <rect x="476" y="132" width="5" height="20" rx="2" fill="#ff9f0a"/>
+  <rect x="484" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="492" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="500" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="508" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="516" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="524" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="532" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="540" y="141" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="548" y="134" width="5" height="16" rx="2" fill="#ff9f0a"/>
+  <rect x="556" y="126" width="5" height="32" rx="2" fill="#ff9f0a"/>
+  <rect x="564" y="130" width="5" height="24" rx="2" fill="#ff9f0a"/>
+  <rect x="572" y="124" width="5" height="36" rx="2" fill="#ff9f0a"/>
+  <rect x="580" y="128" width="5" height="28" rx="2" fill="#ff9f0a"/>
+  <rect x="588" y="133" width="5" height="18" rx="2" fill="#ff9f0a"/>
+  <rect x="596" y="127" width="5" height="30" rx="2" fill="#ff9f0a"/>
+  <rect x="604" y="135" width="5" height="14" rx="2" fill="#ff9f0a"/>
+  <rect x="612" y="131" width="5" height="22" rx="2" fill="#ff9f0a"/>
+  <rect x="620" y="129" width="5" height="26" rx="2" fill="#ff9f0a"/>
+  <rect x="628" y="136" width="5" height="12" rx="2" fill="#ff9f0a"/>
+  <rect x="92" y="190" width="5" height="8" rx="2" fill="#ff6961"/>
+  <rect x="100" y="182" width="5" height="24" rx="2" fill="#ff6961"/>
+  <rect x="108" y="178" width="5" height="32" rx="2" fill="#ff6961"/>
+  <rect x="116" y="185" width="5" height="18" rx="2" fill="#ff6961"/>
+  <rect x="124" y="180" width="5" height="28" rx="2" fill="#ff6961"/>
+  <rect x="132" y="188" width="5" height="12" rx="2" fill="#ff6961"/>
+  <rect x="140" y="181" width="5" height="26" rx="2" fill="#ff6961"/>
+  <rect x="148" y="177" width="5" height="34" rx="2" fill="#ff6961"/>
+  <rect x="156" y="184" width="5" height="20" rx="2" fill="#ff6961"/>
+  <rect x="164" y="189" width="5" height="10" rx="2" fill="#ff6961"/>
+  <rect x="172" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="180" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="188" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="196" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="204" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="212" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="220" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="228" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="236" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="244" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="252" y="187" width="5" height="14" rx="2" fill="#ff6961"/>
+  <rect x="260" y="179" width="5" height="30" rx="2" fill="#ff6961"/>
+  <rect x="268" y="183" width="5" height="22" rx="2" fill="#ff6961"/>
+  <rect x="276" y="177" width="5" height="34" rx="2" fill="#ff6961"/>
+  <rect x="284" y="186" width="5" height="16" rx="2" fill="#ff6961"/>
+  <rect x="292" y="181" width="5" height="26" rx="2" fill="#ff6961"/>
+  <rect x="300" y="188" width="5" height="12" rx="2" fill="#ff6961"/>
+  <rect x="308" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="316" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="324" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="332" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="340" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="348" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="356" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="364" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="372" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="380" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="388" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="396" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="404" y="184" width="5" height="20" rx="2" fill="#ff6961"/>
+  <rect x="412" y="178" width="5" height="32" rx="2" fill="#ff6961"/>
+  <rect x="420" y="180" width="5" height="28" rx="2" fill="#ff6961"/>
+  <rect x="428" y="187" width="5" height="14" rx="2" fill="#ff6961"/>
+  <rect x="436" y="182" width="5" height="24" rx="2" fill="#ff6961"/>
+  <rect x="444" y="177" width="5" height="34" rx="2" fill="#ff6961"/>
+  <rect x="452" y="185" width="5" height="18" rx="2" fill="#ff6961"/>
+  <rect x="460" y="189" width="5" height="10" rx="2" fill="#ff6961"/>
+  <rect x="468" y="181" width="5" height="26" rx="2" fill="#ff6961"/>
+  <rect x="476" y="186" width="5" height="16" rx="2" fill="#ff6961"/>
+  <rect x="484" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="492" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="500" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="508" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="516" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="524" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="532" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="540" y="193" width="5" height="2" rx="1" fill="rgba(255,69,58,0.45)"/>
+  <rect x="548" y="188" width="5" height="12" rx="2" fill="#ff6961"/>
+  <rect x="556" y="180" width="5" height="28" rx="2" fill="#ff6961"/>
+  <rect x="564" y="184" width="5" height="20" rx="2" fill="#ff6961"/>
+  <rect x="572" y="178" width="5" height="32" rx="2" fill="#ff6961"/>
+  <rect x="580" y="182" width="5" height="24" rx="2" fill="#ff6961"/>
+  <rect x="588" y="187" width="5" height="14" rx="2" fill="#ff6961"/>
+  <rect x="596" y="181" width="5" height="26" rx="2" fill="#ff6961"/>
+  <rect x="604" y="189" width="5" height="10" rx="2" fill="#ff6961"/>
+  <rect x="612" y="185" width="5" height="18" rx="2" fill="#ff6961"/>
+  <rect x="620" y="183" width="5" height="22" rx="2" fill="#ff6961"/>
+  <rect x="628" y="190" width="5" height="8" rx="2" fill="#ff6961"/>
+
+  <!-- Middle Filter Arrow Bar -->
+  <rect x="216" y="236" width="368" height="24" rx="12" fill="rgba(41,151,255,0.16)" stroke="rgba(41,151,255,0.45)"/>
+  <text x="400" y="252" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">↓ Local Pre-Process: ffmpeg Mono (-ac 1) + Silero VAD Silence Trim ↓</text>
+
+  <!-- Bottom DAW Track Box -->
+  <rect x="40" y="270" width="720" height="84" rx="16" fill="#161618" stroke="rgba(48,209,88,0.48)" stroke-width="1.2"/>
+  <rect x="54" y="294" width="26" height="20" rx="5" fill="rgba(48,209,88,0.2)"/>
+  <text x="67" y="308" fill="#30d158" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">M</text>
+
+  <rect x="92" y="298" width="5" height="12" rx="2" fill="#30d158"/>
+  <rect x="100" y="290" width="5" height="28" rx="2" fill="#30d158"/>
+  <rect x="108" y="286" width="5" height="36" rx="2" fill="#30d158"/>
+  <rect x="116" y="293" width="5" height="22" rx="2" fill="#30d158"/>
+  <rect x="124" y="288" width="5" height="32" rx="2" fill="#30d158"/>
+  <rect x="132" y="296" width="5" height="16" rx="2" fill="#30d158"/>
+  <rect x="140" y="289" width="5" height="30" rx="2" fill="#30d158"/>
+  <rect x="148" y="285" width="5" height="38" rx="2" fill="#30d158"/>
+  <rect x="156" y="292" width="5" height="24" rx="2" fill="#30d158"/>
+  <rect x="164" y="297" width="5" height="14" rx="2" fill="#30d158"/>
+  <rect x="172" y="295" width="5" height="18" rx="2" fill="#30d158"/>
+  <rect x="180" y="287" width="5" height="34" rx="2" fill="#30d158"/>
+  <rect x="188" y="291" width="5" height="26" rx="2" fill="#30d158"/>
+  <rect x="196" y="285" width="5" height="38" rx="2" fill="#30d158"/>
+  <rect x="204" y="294" width="5" height="20" rx="2" fill="#30d158"/>
+  <rect x="212" y="289" width="5" height="30" rx="2" fill="#30d158"/>
+  <rect x="220" y="296" width="5" height="16" rx="2" fill="#30d158"/>
+  <rect x="228" y="292" width="5" height="24" rx="2" fill="#30d158"/>
+  <rect x="236" y="286" width="5" height="36" rx="2" fill="#30d158"/>
+  <rect x="244" y="288" width="5" height="32" rx="2" fill="#30d158"/>
+  <rect x="252" y="295" width="5" height="18" rx="2" fill="#30d158"/>
+  <rect x="260" y="290" width="5" height="28" rx="2" fill="#30d158"/>
+  <rect x="268" y="285" width="5" height="38" rx="2" fill="#30d158"/>
+  <rect x="276" y="293" width="5" height="22" rx="2" fill="#30d158"/>
+  <rect x="284" y="297" width="5" height="14" rx="2" fill="#30d158"/>
+  <rect x="292" y="289" width="5" height="30" rx="2" fill="#30d158"/>
+  <rect x="300" y="294" width="5" height="20" rx="2" fill="#30d158"/>
+  <rect x="308" y="296" width="5" height="16" rx="2" fill="#30d158"/>
+  <rect x="316" y="288" width="5" height="32" rx="2" fill="#30d158"/>
+  <rect x="324" y="292" width="5" height="24" rx="2" fill="#30d158"/>
+  <rect x="332" y="286" width="5" height="36" rx="2" fill="#30d158"/>
+  <rect x="340" y="290" width="5" height="28" rx="2" fill="#30d158"/>
+  <rect x="348" y="295" width="5" height="18" rx="2" fill="#30d158"/>
+  <rect x="356" y="289" width="5" height="30" rx="2" fill="#30d158"/>
+  <rect x="364" y="297" width="5" height="14" rx="2" fill="#30d158"/>
+  <rect x="372" y="293" width="5" height="22" rx="2" fill="#30d158"/>
+  <rect x="380" y="291" width="5" height="26" rx="2" fill="#30d158"/>
+  <rect x="388" y="298" width="5" height="12" rx="2" fill="#30d158"/>
+
+  <rect x="438" y="284" width="306" height="56" rx="12" fill="rgba(48,209,88,0.12)" stroke="rgba(48,209,88,0.4)"/>
+  <text x="456" y="308" fill="#30d158" font-family="-apple-system,sans-serif" font-size="18" font-weight="900">Billed: 35 Min (-71% Cost)</text>
+  <text x="456" y="328" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">Keep timestamp offset map · Zero accuracy loss</text>
+
+  <text x="40" y="382" fill="#6e6e73" font-family="-apple-system,sans-serif" font-size="11">ponr.org · Downmix to 16kHz mono and trim silence locally before uploading to cloud ASR endpoints</text>
+</svg>
