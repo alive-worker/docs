@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="100%" stop-color="#0e161d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="215" cy="232" r="145" fill="#2997ff" opacity="0.06"/>
+  <circle cx="620" cy="220" r="140" fill="#30d158" opacity="0.05"/>
+
+  <!-- Header -->
+  <rect x="40" y="22" width="152" height="24" rx="12" fill="rgba(48, 209, 88, 0.16)" stroke="rgba(48, 209, 88, 0.45)"/>
+  <text x="116" y="38" fill="#30d158" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="11" font-weight="700" text-anchor="middle">DATA RESIDENCY</text>
+  <text x="206" y="39" fill="#86868b" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="12.5">Global Pool (1.0x) vs Regional Geo-Fence (1.1x) Topology</text>
+
+  <text x="40" y="74" fill="#f5f5f7" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="19.5" font-weight="700">Why Regional AI Residency Adds 10% Cost and Peak 429s</text>
+
+  <!-- Left: Wireframe Globe & Geo-Fence Orbits -->
+  <g transform="translate(210, 232)">
+    <circle cx="0" cy="0" r="112" fill="none" stroke="rgba(41,151,255,0.28)" stroke-width="1.4"/>
+    <ellipse cx="0" cy="0" rx="112" ry="42" fill="none" stroke="rgba(41,151,255,0.2)" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="46" ry="112" fill="none" stroke="rgba(41,151,255,0.2)" stroke-width="1"/>
+    <line x1="-112" y1="0" x2="112" y2="0" stroke="rgba(255,255,255,0.08)"/>
+
+    <path d="M -78,-42 Q 0,-86 78,-40" fill="none" stroke="#30d158" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <path d="M -78,-42 Q -10,58 70,56" fill="none" stroke="#30d158" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <path d="M 78,-40 Q 95,12 70,56" fill="none" stroke="#30d158" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+    <circle cx="-64" cy="-36" r="44" fill="rgba(255, 159, 10, 0.14)" stroke="#ff9f0a" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <circle cx="-64" cy="-36" r="10" fill="#ff9f0a"/>
+    <text x="-64" y="-54" fill="#ffd60a" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">EU / US Fence</text>
+    <text x="-64" y="-8" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="12" font-weight="900" text-anchor="middle">+10% Markup</text>
+
+    <circle cx="78" cy="-40" r="8" fill="#30d158"/>
+    <text x="78" y="-56" fill="#6ee7b7" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Global Node</text>
+
+    <circle cx="70" cy="56" r="8" fill="#2997ff"/>
+    <text x="70" y="78" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Spillover Pool</text>
+
+    <rect x="-86" y="92" width="172" height="24" rx="12" fill="#161618" stroke="rgba(48,209,88,0.4)"/>
+    <text x="0" y="108" fill="#30d158" font-family="-apple-system,sans-serif" font-size="11" font-weight="700" text-anchor="middle">Global 1.0x · Shared Capacity</text>
+  </g>
+
+  <!-- Right: PII-Aware Split-Horizon Routing Gateway -->
+  <text x="384" y="118" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">Production Fix: PII-Aware Split-Horizon Gateway</text>
+
+  <rect x="384" y="132" width="376" height="94" rx="16" fill="#161618" stroke="rgba(255,159,10,0.45)" stroke-width="1.2"/>
+  <rect x="402" y="148" width="112" height="22" rx="11" fill="rgba(255,159,10,0.2)"/>
+  <text x="458" y="163" fill="#ffd60a" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">PII / Regulated</text>
+  <text x="526" y="163" fill="#ff9f0a" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">~20%-30% of Total Tokens</text>
+  <text x="402" y="190" fill="#f5f5f7" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">→ Route to Regional / Data Zone Endpoint</text>
+  <text x="402" y="212" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">1.1x rate · Strict GDPR / HIPAA legal boundaries</text>
+
+  <rect x="384" y="242" width="376" height="104" rx="16" fill="#161618" stroke="rgba(48,209,88,0.48)" stroke-width="1.2"/>
+  <rect x="402" y="258" width="112" height="22" rx="11" fill="rgba(48,209,88,0.2)"/>
+  <text x="458" y="273" fill="#30d158" font-family="-apple-system,sans-serif" font-size="11" font-weight="800" text-anchor="middle">Non-PII / Code</text>
+  <text x="526" y="273" fill="#6ee7b7" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">~70%-80% of Total Tokens</text>
+  <text x="402" y="300" fill="#f5f5f7" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">→ Route to Global Standard / Cross-Region</text>
+  <text x="402" y="324" fill="#30d158" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">Skip 10% surcharge · 2x peak throughput headroom</text>
+
+  <text x="40" y="382" fill="#6e6e73" font-family="-apple-system,sans-serif" font-size="11">ponr.org · Stop paying a blanket 10% residency tax on public docs, coding, and scrubbed prompts</text>
+</svg>
