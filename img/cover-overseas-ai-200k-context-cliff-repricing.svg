@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="100%" stop-color="#141210"/>
+    </linearGradient>
+    <linearGradient id="cliffFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,69,58,0.28)"/>
+      <stop offset="100%" stop-color="rgba(255,69,58,0.02)"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <circle cx="520" cy="180" r="170" fill="#ff9f0a" opacity="0.06"/>
+  <circle cx="240" cy="290" r="140" fill="#30d158" opacity="0.05"/>
+
+  <!-- Header -->
+  <rect x="40" y="22" width="144" height="24" rx="12" fill="rgba(255, 214, 10, 0.16)" stroke="rgba(255, 214, 10, 0.45)"/>
+  <text x="112" y="38" fill="#ffd60a" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="11" font-weight="700" text-anchor="middle">200K CLIFF TAX</text>
+  <text x="198" y="39" fill="#86868b" font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif" font-size="12.5">全额跳档悬崖曲线 vs 误以为的超额累进曲线</text>
+
+  <text x="40" y="74" fill="#f5f5f7" font-family="-apple-system,BlinkMacSystemFont,SF Pro Display,sans-serif" font-size="20" font-weight="700">从 199K 到 201K 仅多 1% 字数，为何整单费用垂直翻倍？</text>
+
+  <!-- Coordinate Axes -->
+  <line x1="76" y1="332" x2="740" y2="332" stroke="#48484a" stroke-width="1.5"/>
+  <line x1="76" y1="112" x2="76" y2="332" stroke="#48484a" stroke-width="1.5"/>
+  <!-- Horizontal Grid Lines -->
+  <line x1="76" y1="234" x2="740" y2="234" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4"/>
+  <line x1="76" y1="138" x2="740" y2="138" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4"/>
+  <text x="66" y="238" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="end">1.0x</text>
+  <text x="66" y="142" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="700" text-anchor="end">2.0x</text>
+
+  <!-- 185K Safety Guardrail Shaded Zone (x=420 to 468) -->
+  <rect x="424" y="116" width="46" height="216" fill="rgba(41,151,255,0.12)" stroke="rgba(41,151,255,0.35)" stroke-dasharray="3,3"/>
+  <text x="447" y="132" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" text-anchor="middle">185K</text>
+  <text x="447" y="145" fill="#64d2ff" font-family="-apple-system,sans-serif" font-size="9.5" text-anchor="middle">拦截线</text>
+
+  <!-- 200K Cliff Vertical Wall at x=470 -->
+  <line x1="470" y1="112" x2="470" y2="332" stroke="#ff453a" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="476" y="338" width="94" height="18" rx="4" fill="rgba(255,69,58,0.18)"/>
+  <text x="523" y="351" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">200K 跳档红线</text>
+  <text x="80" y="351" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5">0K</text>
+  <text x="270" y="351" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5">100K</text>
+  <text x="724" y="351" fill="#86868b" font-family="-apple-system,sans-serif" font-size="10.5" text-anchor="end">300K Tokens</text>
+
+  <!-- Red Area Under Cliff (>200K) -->
+  <polygon points="470,138 720,114 720,332 470,332" fill="url(#cliffFill)"/>
+
+  <!-- Misconception: Marginal Tax Bracket Dashed Line -->
+  <path d="M 470,234 L 720,196" fill="none" stroke="#86868b" stroke-width="1.8" stroke-dasharray="6,5"/>
+  <text x="615" y="226" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">误区：以为只对超出部分加价</text>
+
+  <!-- Actual Curve: 0 -> 199K (Green) + Vertical Cliff + 200K -> 300K (Red) -->
+  <path d="M 76,332 L 470,234" fill="none" stroke="#30d158" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M 470,234 L 470,138 L 720,114" fill="none" stroke="#ff453a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Key Points -->
+  <circle cx="470" cy="234" r="6" fill="#30d158" stroke="#050608" stroke-width="2"/>
+  <circle cx="470" cy="138" r="7" fill="#ff453a" stroke="#f5f5f7" stroke-width="2"/>
+
+  <!-- Callout Box at Cliff Top -->
+  <rect x="492" y="128" width="236" height="58" rx="12" fill="#161618" stroke="rgba(255,69,58,0.55)" stroke-width="1.2"/>
+  <text x="508" y="150" fill="#ff6961" font-family="-apple-system,sans-serif" font-size="13" font-weight="800">整单垂直跳档：+100%！</text>
+  <text x="508" y="170" fill="#d1d1d6" font-family="-apple-system,sans-serif" font-size="11">全量输入 2x · 输出 1.5x · 含缓存读取</text>
+
+  <!-- Callout Box on Left -->
+  <rect x="108" y="150" width="278" height="56" rx="12" fill="#161618" stroke="rgba(48,209,88,0.42)" stroke-width="1.2"/>
+  <text x="124" y="172" fill="#30d158" font-family="-apple-system,sans-serif" font-size="12.5" font-weight="700">199K 安全区：标准 1.0x 基准价</text>
+  <text x="124" y="192" fill="#a1a1a6" font-family="-apple-system,sans-serif" font-size="11">185K 触发摘要压缩或切平价 Flash，永不踩线</text>
+
+  <text x="40" y="382" fill="#6e6e73" font-family="-apple-system,sans-serif" font-size="11">ponr.org · 长上下文跳档按单次请求总输入（含 cache_read）全额重算，留出 15K 缓冲比事后对账更省钱</text>
+</svg>

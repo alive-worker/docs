@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</title>
+  <meta name="description" content="调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="ipfsWeb">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-200k-long-context-pricing-cliff-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="og:title" content="输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？">
+  <meta property="og:description" content="调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html">
+  <meta property="article:published_time" content="2026-12-14T10:36:36+08:00">
+  <meta property="article:modified_time" content="2026-12-14T10:36:36+08:00">
+  <meta property="article:author" content="ipfsWeb">
+  <meta property="article:section" content="长文跳档">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？">
+  <meta name="twitter:description" content="调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。">
+  <link rel="icon" href="/favicon.ico?v=9f62a23392" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=9f62a23392">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=9f62a23392">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9f62a23392">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-200k-context-cliff-repricing.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-200k-context-cliff-repricing.png">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html#article",
+        "isPartOf": {
+          "@type": "WebPage",
+          "@id": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html",
+          "url": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html",
+          "name": "输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？",
+          "description": "调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。",
+          "breadcrumb": {
+            "@id": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html#breadcrumb"
+          },
+          "inLanguage": "zh-CN"
+        },
+        "headline": "输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？",
+        "description": "调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。",
+        "mainEntityOfPage": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html",
+        "datePublished": "2026-12-14T10:36:36+08:00",
+        "dateModified": "2026-12-14T10:36:36+08:00",
+        "author": {
+          "@type": "Person",
+          "name": "ipfsWeb"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI服务指南",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ponr.org/logo.png"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ponr.org/img/cover-overseas-ai-200k-context-cliff-repricing.png",
+          "width": 800,
+          "height": 400
+        },
+        "articleSection": "长文跳档",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://ponr.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "全部文章",
+            "item": "https://ponr.org/articles.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？",
+            "item": "https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="AI服务指南 Logo" class="brand-logo" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">AI服务指南</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">首页</a>
+        <a href="/articles.html" class="active">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">评测方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a href="/en/articles/llm-200k-long-context-pricing-cliff-trap.html" class="lang-switch" aria-label="Switch to English" title="Switch to English">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="切换浅色模式" title="切换浅色模式">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout layout--article">
+    <div class="main">
+      <article class="article-shell">
+        <header class="article-head">
+          <div class="post-card-tags">
+            <span class="archive-tag archive-tag--gold">长文跳档</span>
+          </div>
+          <h1>输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</h1>
+          <div class="article-meta">
+            <time datetime="2026-12-14T10:36:36+08:00">2026-12-14 10:36:36</time> · 预计阅读时间 9 分钟
+          </div>
+          <p class="article-summary">调用Gemini Pro等海外长上下文大模型API时，为何输入从199K涨到201K仅仅多出1%字数，整笔请求的输入和输出费用却瞬间暴涨近一倍？因为海外长上下文按全额跳档而非超额累进计费，连缓存读取Token也会计入红线。本文拆解悬崖计费机制与185K安全水位拦截实操代码，助你精准控本彻底避开账单断崖。</p>
+        </header>
+
+        <img class="article-cover" src="/img/cover-overseas-ai-200k-context-cliff-repricing.svg" alt="海外大模型200K长上下文全额跳档悬崖折线图与185K安全水位示意图" width="800" height="400">
+
+        <div class="article-verify-panel">
+          <div class="article-verify-title">核验清单（长上下文 API 上线前必查 4 项）</div>
+          <ul class="article-verify-list">
+            <li><span class="article-verify-check">✓</span><strong>查清所选模型是否存在 100K / 200K 分档红线</strong>：核对官方定价表（如 Google Gemini Pro 的 200K 红线、部分轻量/长文模型的分档阈值），不要把“支持 1M 上下文”等同于“全程均一单价”。</li>
+            <li><span class="article-verify-check">✓</span><strong>将 <code>cache_read_input_tokens</code> 计入红线测算</strong>：核查日志中的总输入长度是否把缓存读取、缓存写入和未命中输入三者相加——即使未缓存新问题只有 50 字，只要总长度跨过红线，整笔请求依然按高档重算。</li>
+            <li><span class="article-verify-check">✓</span><strong>在网关设置 92% 安全水位拦截器（如 185K）</strong>：在请求真正发出前估算总 Token，一旦逼近 200K 红线，自动触发历史摘要压缩或切流至无悬崖的 Flash / 均一价模型。</li>
+            <li><span class="article-verify-check">✓</span><strong>核对输出 Token 是否随输入跨线一并涨价</strong>：部分模型跨过 200K 输入线后，连带输出 Token 单价也会跳涨 1.5x–1.8x；高输出场景务必严格控输入长度。</li>
+          </ul>
+        </div>
+
+        <div class="article-columns">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、199K 到 201K 只多了 1% 字数，为什么整笔请求账单却翻了一倍？</h2>
+              <p>百万级上下文窗口（1M Context Window）普及后，越来越多研发团队喜欢把整套代码库、百页尽调报告或数十轮用户对话直接塞进海外旗舰模型里做全局分析。很多人在估算费用时，会凭直觉套用个人所得税的“<strong>超额累进</strong>”思维：觉得哪怕跨过了 200K 分档线，也就是对超出的那 1,000 个 Token 多收点钱，无伤大雅。</p>
+              <p>但月底一拉账单明细，结果往往让人大吃一惊：<strong>只要单次请求的总输入长度跨过 200,000 Token 红线哪怕只有 1 个 Token，系统就会把整笔请求从第 1 个 Token 到第 200,001 个 Token 全部按 2 倍高档单价重算，连最终生成的输出 Token 也会跟着跳涨 1.5 倍甚至 1.8 倍！</strong></p>
+              <p>换句话说，多塞进上下文的那 1,000 个无关日志或客套话，让整笔请求的真实花费在 200K 处垂直跃升了 <strong>+100%</strong>——这就是海外长上下文 API 中最容易被忽视的<strong>“全额跳档悬崖（Whole-Request Pricing Cliff）”</strong>。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、三大海外平台长上下文分档机制与缓存红线口径对比</h2>
+              <p>并非所有长上下文模型都采用相同规则：有的按 200K 全额跳档，有的连缓存读取也计入红线，而部分新一代主力模型与 Flash 轻量档则提供全程均一价。选型前必须把账本对清楚：</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台 / 模型系列</th>
+                      <th>长上下文跳档红线</th>
+                      <th>跨线后的单价跳变规则</th>
+                      <th>缓存与避坑要点</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Google Gemini Pro 系列</strong></td>
+                      <td><strong>200,000 Tokens</strong>（按单次请求独立判定）</td>
+                      <td>全量输入 <strong>2.0x</strong>，全量输出 <strong>1.5x ~ 1.8x</strong></td>
+                      <td>Context Caching 的缓存读取单价同样拆分为 <code>≤200K</code> 与 <code>&gt;200K</code> 两档；<strong>Flash / Flash-Lite 系列无 200K 跳档</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Anthropic Claude 系列</strong></td>
+                      <td>新一代 1M 旗舰多为全程均一价；特定分档模型（如部分轻量档）设 <strong>100K 阈值</strong></td>
+                      <td>触发分档阈值的模型对整笔请求切换高档输入/输出单价</td>
+                      <td><strong>关键细节</strong>：判定是否跨线时，<code>input_tokens + cache_creation + cache_read</code> <strong>三项合并计总</strong>，缓存命中无法绕过长度红线</td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI 长上下文模型</strong></td>
+                      <td>部分支持超长窗口模型在 <strong>272K</strong> 等边界分档</td>
+                      <td>跨线后整笔请求输入与输出切换至长上下文高档单价</td>
+                      <td>超大文档或代码库若无需全量注意力，官方更建议结合 RAG 或分段摘要把单次输入锁在安全水位内</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么“开了提示词缓存”反而更容易神不知鬼不觉踩中红线？</h2>
+              <p>生产环境里最隐蔽的踩坑模式，恰恰发生在已经精细化做了 Prompt Caching 的团队身上：</p>
+              <ul>
+                <li><strong>误区 1：把缓存前缀写到 190K，以为新问题只算 500 Token</strong>：某团队把整套企业文档做成 190K 的缓存前缀，每次用户提问只新增几百 Token，前 5 轮对话一切正常。到了第 12 轮，多轮对话历史不知不觉累积了 12K Token，<code>190K (cache_read) + 12K (history) = 202K</code>，瞬间击穿 200K 红线！从第 12 轮起，整条会话的每一轮追问都在按 2 倍长文悬崖价计费。</li>
+                <li><strong>误区 2：高输出代码重构撞上 1.5x–1.8x 输出连带溢价</strong>：当你在 205K 上下文里让模型输出 6,000 Token 的完整重构代码时，不仅 205K 输入翻倍，那 6,000 个本就昂贵的输出 Token 也要同步乘以 1.5x–1.8x。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、生产级治理：在网关部署“185K 安全水位拦截器”</h2>
+              <p>避开悬崖计费最简单、回报率最高的工程手段，是在模型调用中间件里硬性设置一条<strong>距红线 8%–10% 的“安全水位线（如 185,000 Tokens）”</strong>：宁可在 185K 时花 1 秒把中间历史压缩掉 30K，或者把本次请求切流到无跳档的均一价模型，也绝不让 201K 的请求白白交双倍悬崖税。</p>
+              <pre><code>// 185K 长上下文悬崖拦截器：阻止 201K 触发全额 2x 跳档
+const CLIFF_LIMIT = 200_000;
+const SAFE_WATERMARK = 185_000; // 预留 15K 缓冲防止多轮追问意外踩线
+
+async function dispatchWithCliffGuard(messages, estimatedTokens) {
+  // 场景1：安全水位内，安心走 Pro 旗舰 1.0x 基准价
+  if (estimatedTokens &lt;= SAFE_WATERMARK) {
+    return callModel('gemini-pro', messages);
+  }
+
+  // 场景2：轻度逼近红线（185K ~ 230K）-> 压缩中段对话历史，拉回 170K 以内
+  if (estimatedTokens &lt;= 230_000) {
+    const compacted = await summarizeMiddleTurns(messages, { targetTokens: 165_000 });
+    return callModel('gemini-pro', compacted);
+  }
+
+  // 场景3：确实必须一次读取 250K+ 原始长文 -> 路由至无 200K 跳档的均一价模型
+  return callModel('gemini-flash', messages);
+}</code></pre>
+              <p>对于超长代码库或 500 页合同分析，另一条立竿见影的策略是采用<strong>“Map-Reduce 分治法”</strong>：把 300K 文档拆成两批各 150K 并行发给 1.0x 基准价档位提取关键事实，再把精炼后的 20K 摘要合并做最终推理——总输入 Token 虽然差不多，但完全避开了 2x 输入与 1.5x 输出悬崖，直接砍掉一半账单且延迟更低。</p>
+            </section>
+
+            <section id="section-5">
+              <h2>五、海外多模型长上下文管线的预算隔离与跨境结算</h2>
+              <p>落地“185K 水位拦截 + 均一价模型分流”后，长文档与代码分析产品通常会同时接入 Google Gemini API、Anthropic Claude 与 OpenAI 三家海外接口：把超长原始语料初筛交给无跳档均一价通道，把 180K 以内的核心推理交给旗舰 Pro/Opus 通道。当大客户集中上传几百份财报或代码仓时，海外 API 组织的预付费池会在短时间内出现明显消费波峰。</p>
+              <p>为了避免长上下文批处理任务消耗掉线上实时对话的主账户余额，成熟团队会为长文分析任务分配独立的海外 API 组织与限额虚拟卡，并在链上保持灵活的稳定币周转池。通过 <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> 这类跨链资产兑换服务，团队可以在主流公链之间快捷完成 USDT、USDC 的即时兑换与归集，按需为不同海外云端 API 账号补充专项额度，绕开漫长的跨境电汇等待，让多模型长上下文流水线始终保持低成本与高可用。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：我在本地用 <code>tiktoken</code> 算出来是 198,000 Token，为什么发给 Gemini 或 Claude 还是触发了 200K 跳档？</h3>
+                <p>A：因为不同厂商的分词器（Tokenizer）词表不同，中文、代码符号和 JSON 键名在各家模型里的 Token 折算率可能相差 10%–20%，再加上系统隐式注入的工具定义（Tools Schema）和消息角色包装符，本地粗算 198K 实际到云端极易变成 205K。这就是为什么安全水位线必须设在 <strong>185K（留足 15K 缓冲）</strong>，并在上线前调用厂商自带的免费 <code>countTokens</code> 接口校准。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把 300K 文档拆成两批 150K 跑，会不会丢失跨章节的全局关联？</h3>
+                <p>A：对于“找出第 12 页和第 280 页条款矛盾”这类强全局检索任务，建议先用无 200K 跳档的均一价模型（如 Gemini Flash 或全程均一价的 1M 旗舰）全量定位出相关页码与原文片段，再把精简后的 30K 关键上下文交给最强推理模型做最终裁决，既保留 100% 全局视野，又彻底规避了 2x 悬崖税。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-multiturn-history-tier-jump.html">历史跟着走，为什么这一轮整单按高档计？</a></li>
+                <li><a href="/articles/overseas-ai-timestamp-breaks-prompt-cache.html">提示词里加了当前时间，为什么百万Token缓存优惠全部泡汤？</a></li>
+                <li><a href="/articles/overseas-ai-pdf-direct-upload-double-tokens.html">PDF文件直传大模型API，为什么一页纯文字合同会被按图文双通道计费？</a></li>
+                <li><a href="/articles/domestic-ai-asr-silence-stereo-double-billing.html">1小时会议录音只有半小时在说话，为什么AI语音转写却按双声道扣了2小时费？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、多 1% 字数为何整单账单翻倍</a></li>
+                <li><a href="#section-2">二、三大海外平台长文分档规则对比</a></li>
+                <li><a href="#section-3">三、开了缓存为何更容易踩中红线</a></li>
+                <li><a href="#section-4">四、185K 安全水位拦截器实操代码</a></li>
+                <li><a href="#section-5">五、海外多模型长文管线的预算调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener nofollow">Google Gemini API Pricing</a>：官方关于 Gemini Pro 200K 阈值触发 2x 输入与 1.5x+ 输出全额跳档，以及 Flash 系列均一价的定价说明。</li>
+                <li><a href="https://docs.anthropic.com/en/docs/about-claude/pricing" target="_blank" rel="noopener nofollow">Anthropic Claude API Pricing</a>：官方关于长上下文计费、Prompt Caching 读写乘数及 <code>cache_read_input_tokens</code> 计入总输入长度阈值的规范。</li>
+                <li><a href="https://openai.com/api/pricing/" target="_blank" rel="noopener nofollow">OpenAI API Pricing</a>：官方关于各代旗舰模型标准上下文与超长上下文分档单价的公开价目表。</li>
+              </ul>
+              <p class="ref-note">声明：各海外厂商的长上下文分档阈值（如 100K/200K/272K）与跳档倍率会随新模型发布动态调整，部署前请以官方最新价目表为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-brand">
+        <img src="/favicon.svg?v=9f62a23392" width="32" height="32" alt="" aria-hidden="true">
+        <div>
+          <span class="site-foot-brand-name">AI服务指南</span>
+          <p class="site-foot-desc">关于 AI 服务的实用长文，记录订阅开通、支付通道、虚拟卡与账号安全等实操经验，希望对同样在使用 AI 服务的你有帮助。</p>
+        </div>
+      </div>
+      <div class="site-foot-col site-foot-col--topics">
+        <h2>热门主题</h2>
+        <ul>
+          <li><a href="/articles.html?topic=basics">入门与基础</a></li>
+          <li><a href="/articles.html?topic=virtual-card">虚拟卡专题</a></li>
+          <li><a href="/articles.html?topic=stablecoin">稳定币支付专题</a></li>
+          <li><a href="/articles.html?topic=special">特殊场景与账户管理</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>站点</h2>
+        <ul>
+          <li><a href="/articles.html">全部文章</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/articles/overseas-ai-virtual-card-solution.html">虚拟卡支付指南</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友链</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI 代付</a></li>
+          <li><a href="https://allswap.io/zh-hans" target="_blank" rel="noopener nofollow sponsored">兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI 笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI 服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI 资讯</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 仅供参考</p>
+      <p>信息仅供参考。价格、地区可用性与政策以各 AI 平台和支付服务商最新说明为准。</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="/js/site.min.js?v=6e7e753bb9" defer></script>
+</body>
+</html>

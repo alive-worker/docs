@@ -6,7 +6,15 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Fri, 11 Dec 2026 16:36:04 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 10:36:36 +0800</lastBuildDate>
+    <item>
+      <title>Why Crossing 200K Tokens Doubles Your Entire LLM API Bill</title>
+      <link>https://ponr.org/en/articles/llm-200k-long-context-pricing-cliff-trap.html</link>
+      <guid isPermaLink="true">https://ponr.org/en/articles/llm-200k-long-context-pricing-cliff-trap.html</guid>
+      <pubDate>Mon, 14 Dec 2026 10:36:36 +0800</pubDate>
+      <description>Crossing a 200K context threshold on Gemini Pro or tiered LLM APIs reprices the entire request 2x, including cached reads. Guard bills with a 185K cap.</description>
+    </item>
+
     <item>
       <title>Why Stereo Silence Doubles AI Audio Transcription Bills</title>
       <link>https://ponr.org/en/articles/asr-audio-transcription-silence-stereo-billing.html</link>
