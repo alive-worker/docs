@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Mon, 14 Dec 2026 10:36:36 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 14:20:57 +0800</lastBuildDate>
+    <item>
+      <title>国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</title>
+      <link>https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html</guid>
+      <pubDate>Mon, 14 Dec 2026 14:20:57 +0800</pubDate>
+      <description>接入阿里云百炼Qwen-Omni-Realtime或豆包实时语音大模型时，为何用户没说几句话、摄像头对着静止桌面，3分钟账单却暴涨10倍？因为WebSocket长连接按1-2fps持续推送静默画面并随轮次滚雪球累加，且音频与文本输出同步双计费。本文附360p降采样、帧差过滤与端侧VAD拦截代码助你立省八成。</description>
+    </item>
     <item>
       <title>输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</title>
       <link>https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html</link>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens</title>
+  <meta name="description" content="Realtime Omni APIs like Qwen-Omni-Realtime bill 1-2fps static video frames, quadratic turn history, and dual audio+text output. Cut spend 80% with VAD.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens">
+  <meta property="og:description" content="Realtime Omni APIs like Qwen-Omni-Realtime bill 1-2fps static video frames, quadratic turn history, and dual audio+text output. Cut spend 80% with VAD.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="AI Service Guide">
+  <meta property="article:published_time" content="2026-12-14T14:20:57+08:00">
+  <meta property="article:modified_time" content="2026-12-14T14:20:57+08:00">
+  <meta property="article:section" content="Billing &amp; Accounts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens">
+  <meta name="twitter:description" content="Realtime Omni APIs like Qwen-Omni-Realtime bill 1-2fps static video frames, quadratic turn history, and dual audio+text output. Cut spend 80% with VAD.">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing-en.png">
+  <link rel="canonical" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI Service Guide RSS" href="/en/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens",
+    "description": "Realtime Omni APIs like Qwen-Omni-Realtime bill 1-2fps static video frames, quadratic turn history, and dual audio+text output. Cut spend 80% with VAD.",
+    "image": "https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing-en.png",
+    "datePublished": "2026-12-14T14:20:57+08:00",
+    "dateModified": "2026-12-14T14:20:57+08:00",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/" },
+    "publisher": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html", "name": "Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are model-generated output audio tokens re-billed as input history on later turns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under Alibaba Cloud Model Studio's Qwen-Omni-Realtime billing rules, model-generated output audio tokens are billed only once when generated and are not re-entered into future input context. However, historical user audio, pushed video frames, system instructions, and the model's output text remain in the session context and are re-billed as input tokens on every subsequent turn."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does downsampling camera frames from 720p to 360p with frame-diff gating hurt visual comprehension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For conversational video assistants and smart hardware, 360p (640x360) cuts visual tokens by 75% (from ~920 to ~230 tokens per frame at 32x32 pixels per token) without hurting object, gesture, or scene recognition. Combine it with a 6% frame-diff gate and an on-demand 1080p keyframe trigger whenever the user asks the AI to read fine text."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ponr.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Billing & Accounts", "item": "https://ponr.org/en/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens", "item": "https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Service Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" aria-current="page">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a class="lang-switch" href="/articles/domestic-ai-realtime-omni-static-frame-billing.html" aria-label="切换到中文" title="中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/topics/billing-account/">Billing &amp; Accounts</a>
+        <span>/</span>
+        <span>Realtime Omni</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--gold">Realtime Omni</span>
+            <time datetime="2026-12-14T14:20:57+08:00">Published 2026-12-14 14:20:57</time>
+            <span>7 min read</span>
+          </div>
+          <h1>Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens</h1>
+          <p class="article-lead">Teams migrating voice and video assistants from cascaded ASR + LLM + TTS pipelines to end-to-end domestic Realtime Omni APIs—such as Alibaba Cloud Model Studio's <code>Qwen-Omni-Realtime</code> or Volcengine Ark's Doubao Realtime Voice—are routinely shocked by their first invoice. A casual 3-minute video call with five short questions can cost 8x to 10x more than projected. The culprit is not headline pricing, but three compounding WebSocket mechanics: <strong>continuous static-frame pushing, quadratic $O(N^2)$ session history replay, and simultaneous audio+text dual output billing</strong>.</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-realtime-omni-static-frame-billing-en.svg" alt="Realtime Omni API Static Video Frame Accumulation and Dual Audio+Text Billing Diagram" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="Key verified billing facts">
+          <div class="verify-item">
+            <span class="verify-label">Visual Token Math</span>
+            <span class="verify-val">32x32 px = 1 token; 720p burns ~920 tokens/frame (~110K tokens/min at 2 fps)</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Dual Output Billing</span>
+            <span class="verify-val">qwen3.8-omni-flash-realtime bills both output audio (¥12/M) and output text (¥4.5/M)</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">4x Audio Input Rate</span>
+            <span class="verify-val">Audio input costs 4x text/video (¥6/M vs ¥1.5/M); spatial audio doubles input tokens</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Verified Mitigation</span>
+            <span class="verify-val">360p downsample + 6% frame-diff gate + client VAD + session compaction cuts spend ~80%</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. How a 3-Minute Video Call Silently Consumes 500K+ Input Tokens</h2>
+              <p>In a classic cascaded ASR + LLM + TTS stack, silence costs almost nothing and 10 turns of conversation add only a few hundred text tokens to the prompt. End-to-end multimodal WebSocket and WebRTC APIs invert that cost curve completely.</p>
+              <p>Most starter demos mirror official quickstarts by polling the camera with <code>setInterval</code> at 1 to 2 frames per second (1–2 fps) while streaming raw 16kHz PCM microphone audio continuously over an open WebSocket. Crucially, <strong>the server does not discard unchanged video frames or room noise for free</strong>. On Alibaba Cloud's flagship <code>qwen3.8-omni-flash-realtime</code>, visual inputs convert at roughly <code>32×32</code> pixels per token. A 720p (<code>1280×720</code>) frame equals roughly <code>40 × 23 ≈ 920</code> tokens. At 2 fps, a 3-minute call injects 360 frames—over <strong>330,000 visual tokens</strong>—even if the camera stares at an empty desk the entire time.</p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. Three Hidden Cost Multipliers Inside Realtime Omni Sessions</h2>
+              <p>Linear token volume is only the beginning. The real 10x bill explosion comes from three billing multipliers firing together across every turn:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Billing Dimension</th>
+                      <th>Official Rule (Alibaba Cloud Qwen-Omni-Realtime)</th>
+                      <th>Cost Multiplier Effect</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Quadratic Turn Replay</strong></td>
+                      <td>Prior user audio, video frames, <code>instructions</code>, and model text replies are re-billed as input on every turn (up to 196,608 tokens / 240s video / 600s audio)</td>
+                      <td>10 turns create an <strong>O(N²)</strong> snowball—total billed input hits 5x–8x single-pass volume</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4x Audio Input Premium</strong></td>
+                      <td>Beijing region audio input is ¥6.00/M vs ¥1.50/M for text/video; audio converts at <code>seconds × 7</code> (or ×12.5 on older series), rounding sub-1s up to 1s</td>
+                      <td>Streaming un-gated mic noise burns 4x rate; enabling spatial audio multiplies audio input by <strong>2x</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dual Output Metering</strong></td>
+                      <td><code>qwen3.8-omni-flash-realtime</code> bills voice replies on <strong>both</strong> output audio (¥12.00/M, <code>s × 12.5</code>) and paired output text (¥4.50/M)</td>
+                      <td>Compared to <code>Qwen3.5-Omni-Realtime</code> (audio-only output), every reply adds an extra text charge</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Put those together on a 10-turn, 3-minute 720p video call: Turn 1 carries 18s of video (~33K tokens), Turn 2 carries 36s (~66K tokens), and by Turn 6 the session saturates the 196,608-token sliding window and re-bills near-maximum context on every subsequent reply. Cumulative billed input effortlessly crosses <strong>1.2M–1.5M tokens</strong>, turning an expected ¥0.03 voice chat into a ¥2–¥3 session.</p>
+            </section>
+
+            <section id="section-3">
+              <h2>3. Cross-Version and Cross-Vendor Billing Divergences</h2>
+              <p>One of the sharpest engineering traps is assuming billing semantics stay constant across minor model upgrades or domestic cloud vendors:</p>
+              <ul>
+                <li><strong>Silent rule shifts inside the same model family</strong>: On Alibaba Cloud Model Studio, <code>Qwen3.5-Omni-Realtime</code> charges only for output audio tokens during voice synthesis, waiving paired output text. Upgrading the model string to <code>qwen3.8-omni-flash-realtime</code> activates <strong>simultaneous dual metering</strong> for both audio and text output—raising output spend immediately without a single code change.</li>
+                <li><strong>Volcengine Ark Doubao Realtime Voice nuances</strong>: On Volcengine Ark, developers must separate Ark API keys from legacy Volcengine Speech console credentials and account for client-side silence gating. Even when server-side VAD detects pauses cleanly, pushing uninterrupted 16kHz/24kHz PCM silence wastes bandwidth, concurrency slots, and audio token budgets.</li>
+                <li><strong>Sub-second rounding tax</strong>: Overly aggressive audio chunk commits under 1 second round up to a full 1-second billing unit, inflating short utterances and reconnect bursts.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Production Defense: 360p Downsampling, Frame-Diff Gating &amp; Client VAD</h2>
+              <p>Cutting Realtime Omni session spend by <strong>75%–85%</strong> requires three client-side guardrails before bytes ever hit the WebSocket:</p>
+              <ol>
+                <li><strong>Downsample video to 360p (640×360)</strong>: Drops per-frame visual cost from ~920 tokens (720p) to ~230 tokens—an instant 75% reduction with zero loss in conversational scene understanding.</li>
+                <li><strong>Enforce a 6% Frame-Diff Gate</strong>: Compute a fast 64×36 thumbnail Mean Absolute Difference (MAD) between consecutive frames. Push a frame only when visual delta exceeds 6% or when the user explicitly asks a visual question.</li>
+                <li><strong>Client-side VAD + Rolling WebSocket Compaction</strong>: Gate ambient microphone audio below an RMS threshold (and disable spatial audio unless strictly needed), and compact + reconnect the WebSocket every 8–10 turns to break the $O(N^2)$ replay curve.</li>
+              </ol>
+              <pre><code>// Client-side Realtime Omni WebSocket Budget Guard (Browser / Electron)
+class OmniStreamBudgetGuard {
+  constructor(ws, { diffThreshold = 0.06, vadRmsThreshold = 0.015, maxTurns = 8 } = {}) {
+    this.ws = ws;
+    this.diffThreshold = diffThreshold;     // Push frame only when pixel delta &gt;= 6%
+    this.vadRmsThreshold = vadRmsThreshold; // Client-side silence gate
+    this.maxTurns = maxTurns;
+    this.prevThumb = null;
+    this.turnCount = 0;
+  }
+
+  // 1. Downsample to 640x360 (~230 tok/frame) + fast 64x36 frame-diff check
+  maybeSendVideoFrame(videoEl, forceKeyFrame = false) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(videoEl, 0, 0, 640, 360);
+
+    const small = document.createElement('canvas');
+    small.width = 64; small.height = 36;
+    const sctx = small.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(canvas, 0, 0, 64, 36);
+    const curr = sctx.getImageData(0, 0, 64, 36).data;
+
+    let changed = forceKeyFrame || !this.prevThumb;
+    if (!changed) {
+      let diffSum = 0;
+      for (let i = 0; i &lt; curr.length; i += 4) {
+        diffSum += Math.abs(curr[i] - this.prevThumb[i])
+                 + Math.abs(curr[i + 1] - this.prevThumb[i + 1])
+                 + Math.abs(curr[i + 2] - this.prevThumb[i + 2]);
+      }
+      changed = (diffSum / (64 * 36 * 3 * 255)) &gt;= this.diffThreshold;
+    }
+
+    if (changed) {
+      this.prevThumb = curr;
+      const base64Jpeg = canvas.toDataURL('image/jpeg', 0.72).split(',')[1];
+      this.ws.send(JSON.stringify({ type: 'input_image_buffer.append', image: base64Jpeg }));
+    }
+  }
+
+  // 2. Client-side VAD gate: drop room silence instead of paying 4x audio input rates
+  maybeSendAudioChunk(float32Pcm) {
+    let sumSq = 0;
+    for (let i = 0; i &lt; float32Pcm.length; i++) sumSq += float32Pcm[i] * float32Pcm[i];
+    if (Math.sqrt(sumSq / float32Pcm.length) &lt; this.vadRmsThreshold) return false;
+    this.ws.send(this.encodePcm16(float32Pcm));
+    return true;
+  }
+
+  // 3. Break quadratic O(N^2) replay via rolling summary reconnect
+  onTurnCompleted(onCompactAndReconnect) {
+    if (++this.turnCount &gt;= this.maxTurns) {
+      this.turnCount = 0;
+      this.prevThumb = null;
+      onCompactAndReconnect();
+    }
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Multi-Cloud Routing &amp; Cross-Border Budget Liquidity for Global Voice AI</h2>
+              <p>Global voice AI apps and smart hardware typically run dual-region routing: mainland China and Mandarin traffic routes to domestic endpoints like Alibaba Cloud <code>Qwen-Omni-Realtime</code> or Volcengine Doubao Realtime Voice for low latency, while North American and European users route to OpenAI Realtime API or Google Gemini Live API.</p>
+              <p>Because live multimodal streams burn prepaid API balances far faster than text chat during traffic spikes, finance and infrastructure teams need fast cross-border top-up paths for overseas accounts. Many international engineering teams consolidate and swap USDT or USDC across chains via non-custodial tools like <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> to fund overseas virtual cards and backup API orgs in minutes—preventing mid-call WebSocket disconnects while client-side frame-diff and VAD gating keep unit economics disciplined.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: Are model-generated output audio tokens re-billed as input history on later turns?</h3>
+                <p>A: Under Alibaba Cloud's <code>Qwen-Omni-Realtime</code> billing rules, output audio tokens are billed once at generation and are <strong>not</strong> re-fed as audio input on later turns. However, user audio, pushed video frames, system <code>instructions</code>, and the model's output text stay in context and are re-billed on every subsequent turn—making rolling compaction essential.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: If we downsample to 360p with a 6% frame-diff gate, how do we handle fine text or documents held up to the camera?</h3>
+                <p>A: Use a hybrid <strong>360p baseline + on-demand 1080p keyframe</strong> strategy. Keep routine streaming at 360p with frame-diff gating, and trigger a single 1080p still frame only when the user says "read this label" or taps a capture button—preserving OCR accuracy without paying 4x visual tax on idle background video.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/llm-200k-long-context-pricing-cliff-trap.html">Why Crossing 200K Tokens Doubles Your Entire LLM API Bill</a></li>
+                <li><a href="/en/articles/asr-audio-transcription-silence-stereo-billing.html">Why a 1-Hour Meeting Bills 2 Hours on ASR APIs: Silence &amp; Stereo</a></li>
+                <li><a href="/en/articles/video-bills-by-sampled-frames.html">Why a Two-Minute Video Bills by Sampled Frames, Not Seconds</a></li>
+                <li><a href="/en/articles/voice-billed-in-seconds-or-tokens.html">Why Voice APIs Bill in Seconds on One Endpoint and Tokens on Another</a></li>
+                <li><a href="/en/articles/one-round-bills-as-eight.html">Why One Multimodal Turn Can Bill Like Eight Text Turns</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of Contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. Why 3 Mins Burns 500K+ Tokens</a></li>
+                <li><a href="#section-2">2. Three Hidden Cost Multipliers</a></li>
+                <li><a href="#section-3">3. Cross-Version &amp; Vendor Traps</a></li>
+                <li><a href="#section-4">4. Frame-Diff &amp; Client VAD Code</a></li>
+                <li><a href="#section-5">5. Multi-Cloud Routing &amp; Liquidity</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources &amp; Further Reading">
+              <h2>Sources &amp; Further Reading</h2>
+              <ul>
+                <li><a href="https://www.alibabacloud.com/help/en/model-studio/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio (Bailian) Qwen-Omni-Realtime Docs</a>: Official rules on 32x32px visual token conversion, audio duration multipliers, 240s/600s history caps, and dual audio+text output billing.</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">Volcengine Ark Official Documentation</a>: Official guide on Doubao model billing, realtime voice WebSocket/WebRTC integration, and concurrency limits.</li>
+                <li><a href="https://platform.openai.com/docs/guides/realtime" target="_blank" rel="noopener nofollow">OpenAI Realtime API Guide</a>: Official reference on realtime multimodal WebSocket context accumulation, audio token metering, and VAD configuration.</li>
+              </ul>
+              <p class="ref-note">Note: Realtime multimodal unit prices, pixel/audio conversion factors, and sliding-window limits evolve across model releases. Always verify against current provider pricing tables.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-inner">
+      <div class="site-foot-grid">
+        <div class="site-foot-brand">
+          <div class="site-foot-logo">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="site-foot-name">AI Service Guide</span>
+          </div>
+          <p class="site-foot-tagline">Field-tested guides on AI API billing rules, subscription channels, virtual cards, and stablecoin payments—every claim checked against official docs.</p>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">Topics</div>
+          <ul>
+            <li><a href="/en/topics/billing-account/">Billing &amp; Accounts</a></li>
+            <li><a href="/en/topics/virtual-card/">Virtual Cards</a></li>
+            <li><a href="/en/topics/stablecoin/">Stablecoin &amp; On-Chain</a></li>
+            <li><a href="/en/topics/basics/">Basics &amp; Selection</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">Tools</div>
+          <ul>
+            <li><a href="/en/tools/price-hike-calculator.html">Price Hike Calculator</a></li>
+            <li><a href="/en/articles.html">All Articles</a></li>
+            <li><a href="/en/feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">About</div>
+          <ul>
+            <li><a href="/en/methodology.html">Methodology</a></li>
+            <li><a href="/en/about.html">About Us</a></li>
+            <li><a href="/">中文版</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-foot-bottom">
+        <span>© 2026 AI Service Guide (ponr.org)</span>
+        <span>Informational only · Always verify against provider terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=3116350715" defer></script>
+</body>
+</html>

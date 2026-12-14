@@ -5,6 +5,24 @@
     <lastmod>2026-12-05T19:06:27+08:00</lastmod>
   </url>
                 <url>
+    <loc>https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
+  </url>
+  <url>
+    <loc>https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
+  </url>
+  <url>
     <loc>https://ponr.org/articles/overseas-ai-200k-context-cliff-repricing.html</loc>
     <lastmod>2026-12-14T10:36:36+08:00</lastmod>
   </url>

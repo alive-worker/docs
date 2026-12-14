@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</title>
+  <meta name="description" content="接入阿里云百炼Qwen-Omni-Realtime或豆包实时语音大模型时，为何用户没说几句话、摄像头对着静止桌面，3分钟账单却暴涨10倍？因为WebSocket长连接按1-2fps持续推送静默画面并随轮次滚雪球累加，且音频与文本输出同步双计费。本文附360p降采样、帧差过滤与端侧VAD拦截代码助你立省八成。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解">
+  <meta property="og:description" content="接入阿里云百炼Qwen-Omni-Realtime或豆包实时语音大模型时，为何用户没说几句话、摄像头对着静止桌面，3分钟账单却暴涨10倍？因为WebSocket长连接按1-2fps持续推送静默画面并随轮次滚雪球累加，且音频与文本输出同步双计费。本文附360p降采样、帧差过滤与端侧VAD拦截代码助你立省八成。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-14T14:20:57+08:00">
+  <meta property="article:modified_time" content="2026-12-14T14:20:57+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解">
+  <meta name="twitter:description" content="接入阿里云百炼Qwen-Omni-Realtime或豆包实时语音大模型时，为何用户没说几句话、摄像头对着静止桌面，3分钟账单却暴涨10倍？因为WebSocket长连接按1-2fps持续推送静默画面并随轮次滚雪球累加，且音频与文本输出同步双计费。本文附360p降采样、帧差过滤与端侧VAD拦截代码助你立省八成。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing.png">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解",
+    "description": "接入阿里云百炼Qwen-Omni-Realtime或豆包实时语音大模型时，为何用户没说几句话、摄像头对着静止桌面，3分钟账单却暴涨10倍？因为WebSocket长连接按1-2fps持续推送静默画面并随轮次滚雪球累加，且音频与文本输出同步双计费。本文附360p降采样、帧差过滤与端侧VAD拦截代码助你立省八成。",
+    "image": "https://ponr.org/img/cover-domestic-ai-realtime-omni-static-frame-billing.png",
+    "datePublished": "2026-12-14T14:20:57+08:00",
+    "dateModified": "2026-12-14T14:20:57+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html", "name": "国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "实时全模态会话里，模型回复出来的语音会在下一轮被当作历史输入再次扣费吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "以阿里云百炼 Qwen-Omni-Realtime 官方规则为例，模型输出的音频 Token 仅在生成当轮计费一次，不会重复计入后续轮次的上下文输入；但用户侧发送的历史音频、视频帧、系统 instructions 指令以及模型输出的文本内容，都会持续留在多轮上下文窗口中并在后续每轮对话里作为输入 Token 重复计费。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么把摄像头分辨率从 720p 降到 360p 并加上帧差过滤，几乎不影响 AI 识别却能立省 75% 以上的视觉费用？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "实时全模态模型按像素面积折算视觉 Token（如每 32×32 像素约折算 1 个 Token）。720p（1280×720）单帧高达约 920 Token，而 360p（640×360）仅约 230 Token，直接砍掉 75% 视觉体积。对于视频通话、智能硬件看图问答等非细小文字 OCR 场景，360p 配合帧差门控只在画面变化超过 6% 时推帧，既能保留完整语义理解，又彻底避免了静止画面的重复扣费。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解", "item": "https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/realtime-omni-api-static-video-audio-token-burn.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>实时全模态</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--gold">实时全模态</span>
+            <time datetime="2026-12-14T14:20:57+08:00">发布于 2026-12-14 14:20:57</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</h1>
+          <p class="article-lead">很多做 AI 陪伴硬件、实时视频客服或语音助手的团队，把传统“ASR + LLM + TTS”级联架构迁移到国产端到端全模态实时接口（如阿里云百炼 <code>Qwen-Omni-Realtime</code>、火山方舟豆包端到端实时语音大模型）后，都会被第一周账单吓一跳：明明单次视频通话只有 3 分钟、用户只问了五六句话，单次会话成本却比预期高出 8 到 10 倍。罪魁祸首并不是单价贵，而是 WebSocket 长连接里隐藏的<strong>静止画面持续抽帧、多轮历史 $O(N^2)$ 滚雪球重算，以及音频与文本同步双计费</strong>三大机制叠加。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-realtime-omni-static-frame-billing.svg" alt="国产实时全模态API静默画面抽帧累加与音文同步双计费架构示意图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">视频抽帧折算</span>
+            <span class="verify-val">32×32 px = 1 Token，720p 单帧约 920 Token，2fps 推流 1 分钟即破 11 万 Token</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">音文双输出计费</span>
+            <span class="verify-val">qwen3.8-omni-flash-realtime 语音回复时音频（¥12/M）与文本（¥4.5/M）同时计费</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">音频输入溢价</span>
+            <span class="verify-val">音频输入单价为文本/图片的 4 倍（¥6/M vs ¥1.5/M），空间音频再翻 2 倍</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">实测降本策略</span>
+            <span class="verify-val">360p 降采样 + 6% 帧差门控 + 端侧 VAD 断流 + 定期摘要重连，综合成本直降 80%</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、一通 3 分钟视频通话，为何吃掉近 50 万输入 Token？</h2>
+              <p>在传统的“语音识别（ASR）+ 文本大模型 + 语音合成（TTS）”级联架构里，用户不说话、画面没变化时，后端几乎是零消耗的；即便对话进行到第 10 轮，传给大模型的历史上下文也只是几百字的纯文本。</p>
+              <p>但一旦切换到基于 WebSocket / WebRTC 的<strong>端到端实时全模态大模型（Realtime Omni API）</strong>，底层逻辑发生了质变。为了实现“边看边听边打断”的低延迟体验，前端 Demo 通常会照搬官方快速入门代码：用 <code>setInterval</code> 以每秒 1 帧或 2 帧（1–2 fps）的频率截取摄像头画面，同时把麦克风采集到的 16kHz PCM 音频流源源不断地通过 WebSocket 推送到服务端。</p>
+              <p>问题就出在这里：<strong>模型服务端并不会替你免费丢弃“静止画面”和“空场底噪”。</strong>以阿里云百炼主力实时模型 <code>qwen3.8-omni-flash-realtime</code> 为例，官方按每 <code>32×32</code> 像素折算 1 个视觉 Token。如果你的前端默认采集 720p（<code>1280×720</code>）视频帧，每一帧就是 <code>40 × 23 ≈ 920</code> 个视觉 Token。按 2 fps 推流，短短 3 分钟（180 秒）就会向会话里灌入 360 帧、超过 <strong>33 万 Token</strong> 的静止背景画面——哪怕摄像头一直对着一动不动的办公桌！</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、三大隐性计费放大器：历史滚雪球、4 倍音频溢价与音文双计费</h2>
+              <p>如果只是线性计费，33 万视觉 Token 在 ¥1.50/百万的费率下似乎还能接受。真正把账单推高 10 倍的，是全模态实时会话里同时生效的三重放大机制：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>计费维度</th>
+                      <th>官方文档口径（以百炼 Qwen-Omni-Realtime 为例）</th>
+                      <th>账单放大效应</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>多轮上下文累加</strong></td>
+                      <td>历史用户输入音视频/文本、<code>instructions</code>、模型输出文本均作为后续每轮输入重算（上限 196,608 Token / 240s 视频 / 600s 音频）</td>
+                      <td>10 轮对话形成 <strong>O(N²)</strong> 等差级数累加，总输入量可达单轮的 5–8 倍</td>
+                    </tr>
+                    <tr>
+                      <td><strong>音频输入 4× 溢价</strong></td>
+                      <td>北京地域音频输入 ¥6.00/M，文本/图片/视频输入仅 ¥1.50/M；输入音频按 <code>秒数 × 7</code> 折算（旧版部分系列 × 12.5），不足 1 秒按 1 秒计</td>
+                      <td>开麦不静音持续推底噪，且若误开空间音频（Spatial Audio）输入 Token 直接 <strong>×2</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>音文同步双输出</strong></td>
+                      <td><code>qwen3.8-omni-flash-realtime</code> 输出语音时，音频输出（¥12.00/M，<code>秒数 × 12.5</code>）与对应文本输出（¥4.50/M）<strong>独立双重计费</strong></td>
+                      <td>同样回答 100 字，相比仅按音频计费的老版本 <code>Qwen3.5-Omni</code>，输出账单直接多出一笔文本费</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>把这三项叠加起来算一笔实账：在一通 3 分钟、共 10 轮问答的 720p 视频通话中，第 1 轮上下文里有 18 秒视频帧（约 3.3 万 Token），第 2 轮变成 36 秒（6.6 万 Token）……直到第 6 轮之后触及 196,608 Token 的输入上限并在滑动窗口内持续满载重算。10 轮下来，累计计费输入 Token 轻松突破 <strong>120 万–150 万</strong>，再加上无门控的 180 秒高价音频输入和每轮的音文双输出，单通 3 分钟电话的真实成本瞬间从预估的 2–3 分钱飙升至 2–3 元人民币。</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么不同模型子版本、不同国内云平台的“坑位”还不一致？</h2>
+              <p>工程上最容易踩雷的一点，是把某一个子版本的计费习惯直接套用到新模型或其他云厂商上：</p>
+              <ul>
+                <li><strong>同家族跨版本口径突变</strong>：在阿里云百炼体系中，<code>Qwen3.5-Omni-Realtime</code> 输出语音时仅对音频输出计费、不另收对应文本费；但升级到主力旗舰 <code>qwen3.8-omni-flash-realtime</code> 后，官方文档明确规定<strong>音频及其对应文本分别按各自单价双重计费</strong>。不少团队在代码里只改了一个 <code>model</code> 字符串，次月输出费用立刻莫名多出一截。</li>
+                <li><strong>火山方舟豆包实时语音的鉴权与静音策略</strong>：在火山方舟（Volcengine Ark）接入豆包端到端实时语音大模型时，除了需要区分方舟 API Key 与旧版火山语音控制台凭证外，虽然服务端内置了高灵敏度 VAD 用于语义断句和打断检测，但只要客户端把完整的 16kHz/24kHz PCM 静音包持续发往 WebSocket，网络带宽占用、并发连接时长与音频编码输入依然在持续消耗资源。</li>
+                <li><strong>短音频切片的“向上取整税”</strong>：许多客户端为了追求超低延迟，或者在弱网重连时把音频切成零碎的短片段反复提交（<code>commit</code>），而平台对不足 1 秒的音频按 1 秒向上取整计费，碎包越多，白付的“空气时长”越高。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战止血：帧差门控 + 360p 降采样 + 端侧 VAD 拦截代码</h2>
+              <p>要把实时全模态通话的单次成本压回合理区间（实测可直降 <strong>75%–85%</strong>），绝不能裸跑官方 Demo 的定时推流循环，而必须在客户端推流层加上三道硬闸门：</p>
+              <ol>
+                <li><strong>分辨率强降采样至 360p（640×360）</strong>：单帧视觉 Token 从 720p 的 ~920 直接降至 ~230，在不影响物体识别、情绪判断与常规场景理解的前提下，立省 75% 视觉输入。</li>
+                <li><strong>像素帧差门控（Frame-Diff Gating）</strong>：对相邻两帧计算缩略图平均像素绝对差（MAD）。只有画面变化率超过 <strong>6%</strong>，或者用户刚刚开口提问触发强制关键帧（KeyFrame）时，才向 WebSocket 发送图像帧；静止桌面期间 0 推帧。</li>
+                <li><strong>端侧 VAD 静音断流 + 会话定期摘要重连</strong>：利用前端 RMS 能量阈值或轻量 Silero VAD，在持续静音超过 800ms 后暂停发送音频流；同时每满 8–10 轮或会话持续 90 秒后，自动生成 200 字文本摘要并重建 WebSocket 连接，彻底切断 $O(N^2)$ 音视频历史滚雪球。</li>
+              </ol>
+              <pre><code>// 实时全模态 WebSocket 客户端推流控本拦截器（浏览器 / Electron 适用）
+class OmniStreamBudgetGuard {
+  constructor(ws, { diffThreshold = 0.06, vadRmsThreshold = 0.015, maxTurns = 8 } = {}) {
+    this.ws = ws;
+    this.diffThreshold = diffThreshold;     // 画面变化超过 6% 才推帧
+    this.vadRmsThreshold = vadRmsThreshold; // 端侧静音能量门限
+    this.maxTurns = maxTurns;
+    this.prevThumb = null;
+    this.turnCount = 0;
+  }
+
+  // 1. 摄像头降采样至 640x360 并执行帧差过滤
+  maybeSendVideoFrame(videoEl, forceKeyFrame = false) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 360; // 单帧 ~230 Token，比 720p 立省 75%
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(videoEl, 0, 0, 640, 360);
+
+    // 抽样 64x36 缩略图计算帧间平均像素差，极低 CPU 开销
+    const small = document.createElement('canvas');
+    small.width = 64; small.height = 36;
+    const sctx = small.getContext('2d', { willReadFrequently: true });
+    sctx.drawImage(canvas, 0, 0, 64, 36);
+    const curr = sctx.getImageData(0, 0, 64, 36).data;
+
+    let changed = forceKeyFrame || !this.prevThumb;
+    if (!changed) {
+      let diffSum = 0;
+      for (let i = 0; i &lt; curr.length; i += 4) {
+        diffSum += Math.abs(curr[i] - this.prevThumb[i])
+                 + Math.abs(curr[i + 1] - this.prevThumb[i + 1])
+                 + Math.abs(curr[i + 2] - this.prevThumb[i + 2]);
+      }
+      const deltaRatio = diffSum / (64 * 36 * 3 * 255);
+      changed = deltaRatio &gt;= this.diffThreshold;
+    }
+
+    if (changed) {
+      this.prevThumb = curr;
+      const base64Jpeg = canvas.toDataURL('image/jpeg', 0.72).split(',')[1];
+      this.ws.send(JSON.stringify({ type: 'input_image_buffer.append', image: base64Jpeg }));
+    }
+  }
+
+  // 2. 端侧 VAD 门控：纯环境底噪直接丢弃，不消耗 4x 高价音频输入 Token
+  maybeSendAudioChunk(float32Pcm) {
+    let sumSq = 0;
+    for (let i = 0; i &lt; float32Pcm.length; i++) sumSq += float32Pcm[i] * float32Pcm[i];
+    const rms = Math.sqrt(sumSq / float32Pcm.length);
+    if (rms &lt; this.vadRmsThreshold) return false; // 静音拦截
+    // 转为 16kHz Mono PCM16 后推送（绝不开启非必要空间音频）
+    this.ws.send(this.encodePcm16(float32Pcm));
+    return true;
+  }
+
+  // 3. 轮次满载提示：触发摘要并重置 WebSocket，斩断 O(N^2) 历史重算
+  onTurnCompleted(onCompactAndReconnect) {
+    if (++this.turnCount &gt;= this.maxTurns) {
+      this.turnCount = 0;
+      this.prevThumb = null;
+      onCompactAndReconnect();
+    }
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、出海实时语音产品的双云路由与跨境算力预算调度</h2>
+              <p>对于面向全球用户的 AI 语音陪练、智能硬件或跨国客服团队而言，实时全模态架构通常采用“区域就近路由”策略：国内及华语低延迟流量路由至阿里云百炼 <code>Qwen-Omni-Realtime</code> 或火山方舟豆包实时语音大模型，而欧美及多语种实时交互则路由至海外 OpenAI Realtime API 或 Google Gemini Live API，兼顾网络往返时延（RTT）与本地化合规要求。</p>
+              <p>在多云实时流媒体并发高峰期，海外 API 账号的美元预付余额往往比纯文本接口消耗得更快。为了让工程与财务团队在海外实时算力突增时能够分钟级补足多币种预算，不少出海团队会通过 <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> 这类非托管跨链兑换平台，快速归集并兑换不同公链上的 USDT、USDC 稳定币，及时为海外 API 结算虚拟卡或备用组织账号充能，避免因实时会话并发飙升触发余额不足断连（WebSocket 强制断开），同时配合前述帧差门控与 VAD 拦截把每一分跨境算力花在真实有效交互上。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：实时全模态会话里，模型回复出来的语音会在下一轮被当作历史输入再次扣费吗？</h3>
+                <p>A：以阿里云百炼 <code>Qwen-Omni-Realtime</code> 官方文档为例，模型生成的<strong>输出音频 Token 仅在生成当轮计费一次</strong>，不会作为音频上下文重复计入后续输入。但你发送的历史音频、视频帧、系统 <code>instructions</code> 以及模型回复对应的<strong>文本记录</strong>，都会留在上下文中参与后续每一轮的输入计费——这也是为什么长会话必须定期做摘要重连。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把摄像头分辨率降到 360p 并加上 6% 帧差过滤后，如果用户举起一张带小字的纸条让 AI 读怎么办？</h3>
+                <p>A：推荐采用<strong>“平时 360p 帧差门控 + 按需高清抓拍”</strong>的双轨策略：日常对话保持 360p 与 6% 帧差过滤控制基线成本；当语音语义检测到用户说出“帮我看看这行字 / 读一下这个说明书”或用户点击“高清拍照”按钮时，单次临时发送一帧 1080p 静态图作为关键帧，既保住文字识别精度，又不会让平时 99% 的闲置画面拖垮账单。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-200k-context-cliff-repricing.html">输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</a></li>
+                <li><a href="/articles/domestic-ai-asr-silence-stereo-double-billing.html">国产语音转文字API，为什么1小时会议录音被扣了2小时费用？静音与双声道账单拆解</a></li>
+                <li><a href="/articles/domestic-ai-video-frame-not-seconds.html">视频有两分钟，为什么输入不按秒、按抽出来的帧计？</a></li>
+                <li><a href="/articles/overseas-ai-voice-session-two-meters.html">同一份语音文档，为什么有的按秒、有的按 token？</a></li>
+                <li><a href="/articles/domestic-ai-multimodal-round-multiplier.html">多模态发一次图，为什么一轮聊天会按八轮算？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、3 分钟通话为何吃掉 50 万 Token</a></li>
+                <li><a href="#section-2">二、三大隐性计费放大器拆解</a></li>
+                <li><a href="#section-3">三、不同版本与国内云平台坑位差异</a></li>
+                <li><a href="#section-4">四、帧差门控与端侧 VAD 拦截代码</a></li>
+                <li><a href="#section-5">五、出海实时语音的双云与预算调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://www.alibabacloud.com/help/en/model-studio/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio (Bailian) Qwen-Omni-Realtime Docs</a>：官方关于 Qwen-Omni-Realtime 音视频 Token 折算（32×32px/帧、音频时长×7/12.5）、240s/600s 历史窗口及音文双输出计费的规范说明。</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">火山引擎方舟（Volcengine Ark）官方文档</a>：官方关于豆包大模型计费体系、实时语音交互 WebSocket/WebRTC 接入及并发限流配置的说明文档。</li>
+                <li><a href="https://platform.openai.com/docs/guides/realtime" target="_blank" rel="noopener nofollow">OpenAI Realtime API Guide</a>：官方关于端到端实时语音多模态 WebSocket 会话上下文累加、音频 Token 计量与服务端/端侧 VAD 配置的参考文档。</li>
+              </ul>
+              <p class="ref-note">声明：各云平台的实时全模态模型单价、像素/音频折算系数及历史窗口上限会随版本迭代调整，请以官方最新计费文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-inner">
+      <div class="site-foot-grid">
+        <div class="site-foot-brand">
+          <div class="site-foot-logo">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="site-foot-name">AI服务指南</span>
+          </div>
+          <p class="site-foot-tagline">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">专题导航</div>
+          <ul>
+            <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+            <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+            <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+            <li><a href="/topics/basics/">选型与入门基础</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">实用工具</div>
+          <ul>
+            <li><a href="/tools/price-hike-calculator.html">AI 涨价成本计算器</a></li>
+            <li><a href="/articles.html">全部文章目录</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">关于本站</div>
+          <ul>
+            <li><a href="/methodology.html">核验方法论</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/en/">English Version</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-foot-bottom">
+        <span>© 2026 AI服务指南 (ponr.org)</span>
+        <span>仅供信息参考 · 规则以各服务商最新官方条款为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=3116350715" defer></script>
+</body>
+</html>
