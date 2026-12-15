@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-coding-plan-5hour-window-key-trap.html': '2026-12-15 13:45:56',
+    '/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html': '2026-12-15 13:45:56',
     '/articles/overseas-ai-video-api-audio-4k-reroll-cost.html': '2026-12-15 10:30:54',
     '/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html': '2026-12-15 10:30:54',
     '/articles/domestic-ai-realtime-omni-static-frame-billing.html': '2026-12-14 14:20:57',

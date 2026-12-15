@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Tue, 15 Dec 2026 10:30:54 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 13:45:56 +0800</lastBuildDate>
+    <item>
+      <title>买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？</title>
+      <link>https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html</guid>
+      <pubDate>Tue, 15 Dec 2026 13:45:56 +0800</pubDate>
+      <description>买了阿里云百炼或智谱GLM编程包月Coding Plan，为何标称月享数万次请求，下午写代码却频繁撞429限流，甚至反扣按量余额？因为套餐藏着5小时滚动窗口、14点高峰双倍扣分以及专属sk-sp密钥与Base URL隔离机制。本文深度拆解百炼与智谱限流公式并附本地密钥校验、窗口监控与避峰路由实操代码。</description>
+    </item>
     <item>
       <title>海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解</title>
       <link>https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</link>

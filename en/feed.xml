@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Tue, 15 Dec 2026 10:30:54 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 13:45:56 +0800</lastBuildDate>
+    <item>
+      <title>Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</title>
+      <link>https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html</link>
+      <guid>https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html</guid>
+      <pubDate>Tue, 15 Dec 2026 13:45:56 +0800</pubDate>
+      <description>Alibaba Bailian and Zhipu GLM Coding Plans enforce 5-hour rolling windows, 14:00-18:00 peak multipliers, and sk-sp key isolation. Avoid 429 lockouts.</description>
+    </item>
     <item>
       <title>Why One 8-Second AI Video API Clip Really Costs $24</title>
       <link>https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</link>

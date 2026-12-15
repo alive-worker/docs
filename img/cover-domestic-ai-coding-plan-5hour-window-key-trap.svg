@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111f"/>
+      <stop offset="55%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#0b1320"/>
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#cbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="40" width="212" height="32" rx="16" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="170" y="61" text-anchor="middle" fill="#bae6fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">国产编程套餐限流拆解</text>
+  <text x="64" y="110" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">买完编程包月，为何下午就撞 5 小时 429 限流？</text>
+
+  <!-- LEFT CARD: 24h Timeline + 5h Rolling Window -->
+  <rect x="64" y="144" width="600" height="404" rx="18" fill="#111f33" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="90" y="182" fill="#7dd3fc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="700">1. 5 小时滚动释放窗口 + 高峰期双倍耗分（UTC+8）</text>
+
+  <!-- 24h Bar -->
+  <rect x="90" y="212" width="548" height="44" rx="10" fill="#0f2d26" stroke="#10b981" stroke-width="1.2"/>
+  <!-- Peak zone 14:00-18:00 (approx 58% to 75% of 548px -> x=408, w=118) -->
+  <rect x="408" y="212" width="124" height="44" rx="6" fill="url(#peakGrad)"/>
+  <text x="245" y="239" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">非高峰 · 5 折积分抵扣</text>
+  <text x="470" y="239" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="11" font-weight="800">高峰 14:00–18:00（全额扣分）</text>
+
+  <!-- Time ticks -->
+  <g fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="12">
+    <text x="90" y="276">00:00</text>
+    <text x="225" y="276">06:00</text>
+    <text x="348" y="276">12:00</text>
+    <text x="406" y="276" fill="#fb923c" font-weight="700">14:00</text>
+    <text x="510" y="276" fill="#f87171" font-weight="700">18:00</text>
+    <text x="602" y="276">24:00</text>
+  </g>
+
+  <!-- 5-Hour Rolling Window Bracket -->
+  <rect x="330" y="302" width="224" height="114" rx="12" fill="#1e1b2e" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="442" y="330" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">11:00 ◄─── 5h Window ───► 16:00</text>
+  <!-- Quota fill bar -->
+  <rect x="350" y="348" width="184" height="22" rx="6" fill="#0f172a"/>
+  <rect x="350" y="348" width="184" height="22" rx="6" fill="url(#peakGrad)"/>
+  <text x="442" y="364" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="800">100% FULL</text>
+  <text x="442" y="398" text-anchor="middle" fill="#fb7185" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">HTTP 429</text>
+
+  <!-- Info notes inside left card -->
+  <rect x="90" y="438" width="548" height="86" rx="12" fill="#0c1726" stroke="#334155" stroke-width="1"/>
+  <text x="110" y="468" fill="#e2e8f0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">5 小时滚动配额池（百炼 6,000 次 / 智谱 Pro 12,000 分）</text>
+  <text x="110" y="498" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600">触发 429 限流：需等 5 小时前额度逐分释放</text>
+
+  <!-- RIGHT CARD: Dual Key Switchboard -->
+  <rect x="688" y="144" width="448" height="404" rx="18" fill="#111f33" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="714" y="182" fill="#7dd3fc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="700">2. 专属密钥与端点隔离（混配即反扣）</text>
+
+  <!-- Safe Key Box -->
+  <rect x="714" y="208" width="396" height="146" rx="14" fill="#0d2922" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="734" y="226" width="84" height="24" rx="12" fill="#10b981"/>
+  <text x="776" y="242" text-anchor="middle" fill="#022c22" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="800">ISOLATED</text>
+  <text x="830" y="243" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">编程套餐专属 Key（sk-sp-xxx）</text>
+  <rect x="734" y="264" width="356" height="34" rx="8" fill="#061b16"/>
+  <text x="748" y="286" fill="#34d399" font-family="ui-monospace,Consolas,monospace" font-size="13">coding.dashscope.aliyuncs.com/v1</text>
+  <text x="734" y="330" fill="#a7f3d0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600">走包月额度 · 仅限 IDE · 用尽即停不扣余额</text>
+
+  <!-- Dangerous PAYG Key Box -->
+  <rect x="714" y="376" width="396" height="146" rx="14" fill="#2a121b" stroke="#f43f5e" stroke-width="1.6"/>
+  <rect x="734" y="394" width="84" height="24" rx="12" fill="#f43f5e"/>
+  <text x="776" y="410" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="800">PAYG TRAP</text>
+  <text x="830" y="411" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">常规按量 Key（sk-xxx）</text>
+  <rect x="734" y="432" width="356" height="34" rx="8" fill="#190a10"/>
+  <text x="748" y="454" fill="#fb7185" font-family="ui-monospace,Consolas,monospace" font-size="12">dashscope.aliyuncs.com/compatible-mode/v1</text>
+  <text x="734" y="498" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600">绕过包月套餐 · 悄悄全额扣按量账户余额！</text>
+
+  <!-- Footer -->
+  <text x="64" y="594" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Alibaba Cloud Bailian &amp; Zhipu GLM Coding Plan Quota Analysis</text>
+</svg>

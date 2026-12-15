@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？</title>
+  <meta name="description" content="买了阿里云百炼或智谱GLM编程包月Coding Plan，为何标称月享数万次请求，下午写代码却频繁撞429限流，甚至反扣按量余额？因为套餐藏着5小时滚动窗口、14点高峰双倍扣分以及专属sk-sp密钥与Base URL隔离机制。本文深度拆解百炼与智谱限流公式并附本地密钥校验、窗口监控与避峰路由实操代码。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？">
+  <meta property="og:description" content="买了阿里云百炼或智谱GLM编程包月Coding Plan，为何标称月享数万次请求，下午写代码却频繁撞429限流，甚至反扣按量余额？因为套餐藏着5小时滚动窗口、14点高峰双倍扣分以及专属sk-sp密钥与Base URL隔离机制。本文深度拆解百炼与智谱限流公式并附本地密钥校验、窗口监控与避峰路由实操代码。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-15T13:45:56+08:00">
+  <meta property="article:modified_time" content="2026-12-15T13:45:56+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？">
+  <meta name="twitter:description" content="买了阿里云百炼或智谱GLM编程包月Coding Plan，为何标称月享数万次请求，下午写代码却频繁撞429限流，甚至反扣按量余额？因为套餐藏着5小时滚动窗口、14点高峰双倍扣分以及专属sk-sp密钥与Base URL隔离机制。本文深度拆解百炼与智谱限流公式并附本地密钥校验、窗口监控与避峰路由实操代码。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap.png">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？",
+    "description": "买了阿里云百炼或智谱GLM编程包月Coding Plan，为何标称月享数万次请求，下午写代码却频繁撞429限流，甚至反扣按量余额？因为套餐藏着5小时滚动窗口、14点高峰双倍扣分以及专属sk-sp密钥与Base URL隔离机制。本文深度拆解百炼与智谱限流公式并附本地密钥校验、窗口监控与避峰路由实操代码。",
+    "image": "https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap.png",
+    "datePublished": "2026-12-15T13:45:56+08:00",
+    "dateModified": "2026-12-15T13:45:56+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html", "name": "买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "阿里云百炼 Coding Plan 额度用完后会自动转为按量扣费吗？为什么我还是被扣了余额？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "官方 Coding Plan 专属通道（sk-sp-xxxxx 密钥 + coding.dashscope.aliyuncs.com 域名）额度耗尽后会直接返回 429 阻断，不会自动转为按量扣费。如果出现反扣按量余额，几乎 100% 是因为 IDE 插件里错填了普通按量 Key（sk-xxxxx）或常规 Base URL，导致流量完全绕过了 Coding Plan 通道。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能不能把 200 元/月的 Coding Plan 包装成 API 接到公司线上客服或生产 SaaS 后端省钱？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "绝对不建议。一方面 Coding Plan 存在严格的 5 小时滚动限流与周限流（用尽即硬阻断 429，无弹性扩容），线上并发极易全线瘫痪；另一方面智谱等平台明文限制 Coding Plan 仅限指定编程工具使用，严禁接入外部自建应用，且个人编程套餐往往不包含企业级零数据留存（Zero Data Retention）与生产 SLA 保障。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？", "item": "https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>编程套餐</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--sky">编程套餐</span>
+            <time datetime="2026-12-15T13:45:56+08:00">发布于 2026-12-15 13:45:56</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？</h1>
+          <p class="article-lead">2026 年国内大模型厂商最卷的新品类，莫过于面向 Claude Code、Cursor、Cline 与 Qwen Code 推出的<strong>包月编程套餐（Coding Plan）</strong>：比如阿里云百炼 Pro 每月 200 元给到 90,000 次请求，智谱 GLM Coding Plan 推出 Lite/Pro/Max 多档积分包月。但不少开发者刚买完就一脸困惑：明明月度总额度才用了不到 10%，为什么周三下午重构个模块就弹出 <code>429 hour allocated quota exceeded</code> 直接锁死？更离谱的是，月底一看百炼控制台，按量付费账户居然还被悄悄扣了几百块？</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-coding-plan-5hour-window-key-trap.svg" alt="国产AI编程包月Coding Plan 5小时滚动限流窗口与专属密钥隔离架构图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">5 小时滚动红线</span>
+            <span class="verify-val">百炼 Pro 月 9 万次但每 5 小时限 6,000 次、每周限 4.5 万次，按分钟滚动释放</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">高峰双倍耗分</span>
+            <span class="verify-val">智谱 GLM Coding Plan 非高峰享 5 折积分抵扣，工作日 14:00–18:00 按 100% 全额扣除</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">专属密钥隔离</span>
+            <span class="verify-val">百炼必须同时使用 sk-sp-xxxxx 密钥与 coding.dashscope 域名，混配普通 Key 会反扣按量</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">严禁生产混用</span>
+            <span class="verify-val">个人编程套餐限指定 IDE 工具，额度满即 429 硬断流且无企业级生产 SLA 保障</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、月度额度明明还剩 90%，为何下午一写代码就撞 429 墙？</h2>
+              <p>买完包月 Coding Plan 后最容易产生的错觉，是把“每月 90,000 次请求”当成可以随时一口气烧完的水库。事实上，无论是阿里云百炼还是智谱 BigModel，为了防止个人包月套餐被黑产脚本拿去刷接口，都在月度上限下面埋了两道极窄的闸门：<strong>5 小时滚动窗口（5-Hour Rolling Window）</strong>与<strong>周限流（Weekly Cap）</strong>。</p>
+              <p>以阿里云百炼当前主力 <strong>Pro 高级套餐（¥200/月）</strong>为例（注：基础 Lite 版已停止新购与续费）：虽然月度总额度高达 90,000 次，但系统强制限制<strong>每 5 小时最多 6,000 次请求</strong>、每周最多 45,000 次。你上午 10:00 跑 Agent 自动重构消耗掉的额度，要等到下午 15:00 才会按分钟逐步释放回来。在多文件 Agent 循环编辑（一次复杂重构动辄触发几十上百次工具调用、文件读取与测试重跑）的场景下，如果在 3 小时内把 5 小时窗口打满，服务端会立刻返回 <code>hour allocated quota exceeded</code>（HTTP 429），此时哪怕你的月度余额还剩 8 万多次，也只能干等滚动释放。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、两大国产主流 Coding Plan 限流与积分折算对照</h2>
+              <p>不同平台对“消耗速度”的定义截然不同——有的按请求次数卡死，有的则把 Token 与时段折算成加权积分：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台与套餐</th>
+                      <th>5 小时滚动上限</th>
+                      <th>周 / 月总额度</th>
+                      <th>核心隐藏计费/扣分机制</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>阿里云百炼 Coding Plan Pro</strong></td>
+                      <td><strong>6,000 次请求 / 5 小时</strong>（逐分滚动释放）</td>
+                      <td>周 45,000 次 / 月 90,000 次</td>
+                      <td>必须使用专属 <code>sk-sp-xxxxx</code> 密钥 + <code>coding.dashscope.aliyuncs.com</code> 域名，用尽 429 阻断不转按量</td>
+                    </tr>
+                    <tr>
+                      <td><strong>智谱 GLM Coding Plan (Lite/Pro/Max)</strong></td>
+                      <td>Lite <code>2,000</code> / Pro <code>12,000</code> / Max <code>28,000</code> 积分</td>
+                      <td>周 10,000 / 60,000 / 140,000 积分（7天重置）</td>
+                      <td>按 <code>(Input×系数 + Cache×系数 + Output×系数)/10000</code> 折算积分；<strong>周一至周五 14:00–18:00 高峰全额扣分</strong>，非高峰 5 折</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>特别留意智谱 GLM Coding Plan 的加权系数：以 <code>GLM-5.3</code> 为例，输入系数 <code>6.9</code>、缓存命中系数仅 <code>1.7</code>，而<strong>输出系数高达 <code>24</code></strong>（缓存命中的 <strong>14 倍</strong>！）。如果你在工作日 14:00–18:00 的高峰时段（无 5 折优惠）让编程 Agent 反复全量重写几千行代码，又没有利用好前缀缓存，单次对话烧掉的积分会是非高峰期缓存命中的 <strong>20 倍以上</strong>——这就是为什么“下午两点后一跑重构就锁死”的真正数学原因。</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么买了包月 Coding Plan，按量账户余额却还在悄悄掉血？</h2>
+              <p>官方明确承诺：阿里云百炼与智谱的 Coding Plan 在套餐额度用尽时只会直接拦截（429），<strong>绝不会自动扣除你账户里的通用资源包或按量余额</strong>。那么社区里频频出现的“买了 200 元包月，月底还被扣了 300 元按量费”究竟是怎么发生的？排查下来，99% 逃不出以下三个配置陷阱：</p>
+              <ul>
+                <li><strong>密钥与 Base URL 混配</strong>：百炼 Coding Plan 的专属密钥以 <code>sk-sp-</code> 开头，必须配合 <code>https://coding.dashscope.aliyuncs.com/v1</code>（OpenAI 兼容）或 <code>/apps/anthropic</code>（Anthropic 兼容）。不少开发者在 Cursor 或 Claude Code 的配置文件里只改了模型名，却沿用了环境变量里旧的 <code>DASHSCOPE_API_KEY=sk-xxxx</code> 与 <code>dashscope.aliyuncs.com</code>，结果所有编程请求直接走了按量计费通道，包月套餐一分没动，按量余额却哗哗流血。</li>
+                <li><strong>IDE 插件的“辅助模型”悄悄走默认 Key</strong>：许多 AI 编程插件会把主对话模型配成 Coding Plan，但把 Tab 自动补全、Commit Message 生成、代码库索引（Embedding）留在了全局默认 Provider 上，后台每敲一行代码都在按量扣费。</li>
+                <li><strong>把 Coding Plan 塞进线上生产后端（最危险的违规用法）</strong>：部分团队图便宜，想把 200 元包月接口包装成中转给公司客服或外部 SaaS 用。不仅智谱明文禁止将 Coding Plan 接入非指定编程工具（违约即封号），而且个人编程订阅通常不承诺企业级零数据留存（Zero Data Retention）和 SLA，一旦触发 5 小时 429 限流，线上业务会整整瘫痪数小时。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战防坑：密钥隔离校验 + 5 小时滚动窗口避峰路由代码</h2>
+              <p>建议在团队本地代理或 IDE 环境变量加载器里加上三层保护：启动时强校验 <code>sk-sp-</code> 密钥与专属域名绑定关系（防止误走按量），本地实时估算 5 小时滚动窗口占用率，并在工作日 14:00–18:00 高峰期自动把简单问答和补全切往轻量档（如 <code>GLM-5.3-Flash</code>，输出系数仅 8，比主力省 67% 积分）。</p>
+              <pre><code>// 本地 IDE 代理：Coding Plan 专属密钥校验 + 5 小时滚动窗口避峰护栏（Node.js）
+class CodingPlanWindowGuard {
+  constructor({ apiKey, baseUrl, max5hUnits = 6000 }) {
+    // 1. 启动强校验：杜绝把普通 sk- Key 混进 Coding Plan 导致反扣按量余额
+    if (baseUrl.includes('coding.dashscope.aliyuncs.com') &amp;&amp; !apiKey.startsWith('sk-sp-')) {
+      throw new Error('FATAL: Coding Plan 端点必须绑定 sk-sp- 专属密钥，防止配置错乱！');
+    }
+    if (!baseUrl.includes('coding.dashscope.aliyuncs.com') &amp;&amp; apiKey.startsWith('sk-sp-')) {
+      throw new Error('FATAL: sk-sp- 密钥不能发往常规按量域名（会触发 401/403）！');
+    }
+    this.max5hUnits = max5hUnits;
+    this.events = []; // 记录过去 5 小时内的 { ts, units }
+  }
+
+  // 判断当前是否处于工作日 14:00–18:00（UTC+8）高峰全额扣分时段
+  isPeakHourBjt(now = new Date()) {
+    const bjt = new Date(now.getTime() + 8 * 3600 * 1000);
+    const day = bjt.getUTCDay(); // 1-5 为周一至周五
+    const hour = bjt.getUTCHours();
+    return day &gt;= 1 &amp;&amp; day &lt;= 5 &amp;&amp; hour &gt;= 14 &amp;&amp; hour &lt; 18;
+  }
+
+  // 2. 滚动清理 5 小时前已释放的额度，并决策是否降级轻量模型
+  planRequest(taskType, estUnits = 1) {
+    const now = Date.now();
+    const cutoff = now - 5 * 3600 * 1000;
+    this.events = this.events.filter((e) =&gt; e.ts &gt; cutoff);
+
+    const used5h = this.events.reduce((s, e) =&gt; s + e.units, 0);
+    const ratio = used5h / this.max5hUnits;
+    const peak = this.isPeakHourBjt();
+
+    // 窗口使用率超过 80% 或处于 14:00-18:00 高峰且为非核心重构，自动降级省分模型
+    const downgrade = ratio &gt;= 0.80 || (peak &amp;&amp; taskType !== 'architecture');
+    this.events.push({ ts: now, units: peak ? estUnits * 2 : estUnits });
+
+    return {
+      allow: ratio &lt; 0.96,
+      used5h,
+      ratio: Number(ratio.toFixed(2)),
+      peakHour: peak,
+      recommendedTier: downgrade ? 'flash-low-weight' : 'flagship-coding'
+    };
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、混合编程架构：国产包月扛日常 + 海外旗舰按量兜底</h2>
+              <p>对于追求极致人效的研发团队来说，最划算的方案从来不是“只用一家”，而是<strong>双层混合路由</strong>：把 80% 的日常脚手架生成、单元测试编写、文档补全与非高峰期代码重构交给国产 Coding Plan（月费仅 200 元封顶，性价比极高）；而遇到复杂底层并发 Bug 排查、跨仓库架构重构或下午 5 小时窗口临时触顶时，一键切换到海外 Claude Code / OpenAI Codex 按量 API 兜底，避免研发进度被 429 锁死卡住。</p>
+              <p>在维护海内外混合研发算力池时，海外编程 API 账号（如 Anthropic Console、OpenAI Platform）的美元预付额度往往会在发版冲刺周集中消耗。为了让研发与运维团队无需等待漫长的跨境对公电汇，不少技术团队会准备链上稳定币应急金，并通过 <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> 这类非托管跨链兑换平台，快速完成不同公链间 USDT、USDC 的归集与兑换，分钟级为海外 API 结算虚拟卡补足余额，确保国产包月限流时海外旗舰通道无缝顶上。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：阿里云百炼 Coding Plan 额度用完后会自动转为按量扣费吗？为什么我还是被扣了余额？</h3>
+                <p>A：不会。百炼 Coding Plan 专属通道（<code>sk-sp-xxxxx</code> + <code>coding.dashscope.aliyuncs.com</code>）在 5 小时或月度额度用满后会直接返回 429 拦截，不会自动扣按量余额。出现按量扣费，基本是因为 IDE 插件或终端环境变量里仍残留着常规 <code>sk-xxxxx</code> 按量 Key 或常规域名，流量压根没走包月通道。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：能不能把 200 元/月的 Coding Plan 包装成 API 接到公司线上客服或生产 SaaS 后端省钱？</h3>
+                <p>A：强烈不建议。一方面 5 小时滚动上限与周上限在生产并发下随时可能触发 429 导致全线瘫痪；另一方面智谱等平台条款明文限定 Coding Plan 仅限指定编程工具，严禁接入自建外部应用，且个人订阅不具备企业级生产 SLA 与零数据留存合规承诺。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解</a></li>
+                <li><a href="/articles/domestic-ai-realtime-omni-static-frame-billing.html">国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</a></li>
+                <li><a href="/articles/domestic-ai-token-package-vs-rate-limit-429.html">买了模型Token资源包，为什么并发调用依然疯狂被429限流？</a></li>
+                <li><a href="/articles/domestic-ai-free-quota-payg-switch.html">实名过后，百炼免费额度用完为什么还会扣费？</a></li>
+                <li><a href="/articles/ai-coding-agent-request-quota-burn.html">AI编程代理一次重构为什么瞬间烧光几十次请求额度？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、月额度剩 90% 为何下午撞 429</a></li>
+                <li><a href="#section-2">二、百炼与智谱 Coding Plan 规则对照</a></li>
+                <li><a href="#section-3">三、买了包月为何反扣按量余额</a></li>
+                <li><a href="#section-4">四、密钥校验与 5 小时避峰路由代码</a></li>
+                <li><a href="#section-5">五、国产包月与海外旗舰混合调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://www.alibabacloud.com/help/en/model-studio/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio (Bailian) Coding Plan Docs</a>：官方关于 Coding Plan Pro（¥200/月、9 万次/月、6,000 次/5 小时滚动释放）及专属 <code>sk-sp-</code> 密钥与独立 Base URL 的说明。</li>
+                <li><a href="https://docs.bigmodel.cn/" target="_blank" rel="noopener nofollow">智谱 AI 开放平台（BigModel）Coding Plan 官方文档</a>：官方关于 Lite/Pro/Max 5 小时与周积分池、Token 加权抵扣公式、工作日 14:00–18:00 高峰与非高峰 5 折及工具白名单限制的规范。</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">火山引擎方舟（Volcengine Ark）模型服务文档</a>：官方关于方舟多模型聚合调度、并发配额与开发测试/生产环境凭证隔离的参考文档。</li>
+              </ul>
+              <p class="ref-note">声明：各云平台编程包月套餐的 5 小时限流阈值、积分折算系数及高峰时段定义可能随版本更新调整，请以控制台最新规则为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-inner">
+      <div class="site-foot-grid">
+        <div class="site-foot-brand">
+          <div class="site-foot-logo">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="site-foot-name">AI服务指南</span>
+          </div>
+          <p class="site-foot-tagline">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">专题导航</div>
+          <ul>
+            <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+            <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+            <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+            <li><a href="/topics/basics/">选型与入门基础</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">实用工具</div>
+          <ul>
+            <li><a href="/tools/price-hike-calculator.html">AI 涨价成本计算器</a></li>
+            <li><a href="/articles.html">全部文章目录</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">关于本站</div>
+          <ul>
+            <li><a href="/methodology.html">核验方法论</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/en/">English Version</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-foot-bottom">
+        <span>© 2026 AI服务指南 (ponr.org)</span>
+        <span>仅供信息参考 · 规则以各服务商最新官方条款为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=9fde2d3795" defer></script>
+</body>
+</html>

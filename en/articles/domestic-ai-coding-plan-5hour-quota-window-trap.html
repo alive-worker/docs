@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</title>
+  <meta name="description" content="Alibaba Bailian and Zhipu GLM Coding Plans enforce 5-hour rolling windows, 14:00-18:00 peak multipliers, and sk-sp key isolation. Avoid 429 lockouts.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint">
+  <meta property="og:description" content="Alibaba Bailian and Zhipu GLM Coding Plans enforce 5-hour rolling windows, 14:00-18:00 peak multipliers, and sk-sp key isolation. Avoid 429 lockouts.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="AI Service Guide">
+  <meta property="article:published_time" content="2026-12-15T13:45:56+08:00">
+  <meta property="article:modified_time" content="2026-12-15T13:45:56+08:00">
+  <meta property="article:section" content="Billing &amp; Accounts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint">
+  <meta name="twitter:description" content="Alibaba Bailian and Zhipu GLM Coding Plans enforce 5-hour rolling windows, 14:00-18:00 peak multipliers, and sk-sp key isolation. Avoid 429 lockouts.">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap-en.png">
+  <link rel="canonical" href="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI Service Guide RSS" href="/en/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint",
+    "description": "Alibaba Bailian and Zhipu GLM Coding Plans enforce 5-hour rolling windows, 14:00-18:00 peak multipliers, and sk-sp key isolation. Avoid 429 lockouts.",
+    "image": "https://ponr.org/img/cover-domestic-ai-coding-plan-5hour-window-key-trap-en.png",
+    "datePublished": "2026-12-15T13:45:56+08:00",
+    "dateModified": "2026-12-15T13:45:56+08:00",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/" },
+    "publisher": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html", "name": "Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do Alibaba Cloud Bailian or Zhipu Coding Plans automatically spill over to pay-as-you-go billing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. When a Coding Plan hits its 5-hour or weekly quota, the dedicated endpoint returns HTTP 429 and stops cleanly without touching your PAYG balance. Unexpected PAYG charges almost always happen when an IDE plugin is still configured with a regular sk-xxxxx key or standard DashScope base URL instead of the dedicated sk-sp-xxxxx key and coding.dashscope endpoint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a team wire a ¥200/month Coding Plan into a production customer-facing SaaS backend?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Coding Plans enforce hard 5-hour rolling caps with zero elastic overflow, Zhipu explicitly restricts usage to whitelisted coding tools (forbidding external bots or SaaS apps), and personal coding plans lack enterprise production SLAs and zero-data-retention guarantees."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ponr.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Billing & Accounts", "item": "https://ponr.org/en/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint", "item": "https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Service Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" aria-current="page">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a class="lang-switch" href="/articles/domestic-ai-coding-plan-5hour-window-key-trap.html" aria-label="切换到中文" title="中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/topics/billing-account/">Billing &amp; Accounts</a>
+        <span>/</span>
+        <span>Coding Plan</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--sky">Coding Plan</span>
+            <time datetime="2026-12-15T13:45:56+08:00">Published 2026-12-15 13:45:56</time>
+            <span>7 min read</span>
+          </div>
+          <h1>Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</h1>
+          <p class="article-lead">Flat-rate monthly <strong>AI Coding Plans</strong> from domestic Chinese cloud providers—such as Alibaba Cloud Model Studio's ¥200/month Bailian Pro (90,000 requests/month) and Zhipu BigModel's GLM Coding Plan—have become hugely popular for powering Cursor, Claude Code, and Cline. Yet developers routinely hit two frustrating surprises: getting locked out with <code>429 hour allocated quota exceeded</code> mid-afternoon while 90% of their monthly quota remains unused, or discovering their pay-as-you-go balance still drained at month-end.</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-coding-plan-5hour-window-key-trap-en.svg" alt="Domestic AI Coding Plan 5-Hour Rolling Quota Window and Dedicated Key Isolation Diagram" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="Key verified billing facts">
+          <div class="verify-item">
+            <span class="verify-label">5-Hour Rolling Cap</span>
+            <span class="verify-val">Bailian Pro caps bursts at 6,000 req / 5 hours and 45,000 / week (rolling minute release)</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Peak 2x Point Burn</span>
+            <span class="verify-val">Zhipu GLM Coding Plan gives 50% off-peak discount; Mon-Fri 14:00-18:00 UTC+8 bills 100%</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Dedicated Key Split</span>
+            <span class="verify-val">Bailian requires sk-sp-xxxxx + coding.dashscope URL; standard sk- keys silently hit PAYG</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">No Production Use</span>
+            <span class="verify-val">Hard 429 cutoff, IDE tool whitelists, and personal data terms rule out production SaaS</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. Why 90,000 Monthly Requests Still Lock Out Mid-Afternoon</h2>
+              <p>A headline quota like "90,000 requests/month" is not an unconstrained pool. To prevent automated scraping and reselling, domestic Coding Plans layer a tight <strong>5-hour rolling window</strong> and a <strong>weekly cap</strong> underneath the monthly total.</p>
+              <p>On Alibaba Cloud Bailian Coding Plan Pro (¥200/month; the legacy Lite tier is discontinued for new purchases), you are capped at <strong>6,000 requests per 5 hours</strong> and 45,000 per week. Quota releases minute-by-minute exactly five hours after consumption. Heavy multi-file agent loops—each triggering dozens of tool calls, file reads, and test retries—can exhaust a 5-hour window in two hours, returning <code>429 hour allocated quota exceeded</code> even while 80,000+ monthly requests remain untouched.</p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. Alibaba Cloud Bailian vs. Zhipu GLM Coding Plan Mechanics</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Provider &amp; Plan</th>
+                      <th>5-Hour Rolling Cap</th>
+                      <th>Weekly / Monthly Pool</th>
+                      <th>Hidden Quota &amp; Peak Rules</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Alibaba Cloud Bailian Pro</strong></td>
+                      <td><strong>6,000 req / 5h</strong> (minute rolling release)</td>
+                      <td>45,000 / wk · 90,000 / mo</td>
+                      <td>Requires dedicated <code>sk-sp-xxxxx</code> key + <code>coding.dashscope.aliyuncs.com</code>; hard 429 stop, no PAYG spillover</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Zhipu GLM Coding Plan</strong></td>
+                      <td>Lite <code>2,000</code> / Pro <code>12,000</code> / Max <code>28,000</code> pts</td>
+                      <td>10K / 60K / 140K pts per 7 days</td>
+                      <td>Weighted formula <code>(In×f + Cache×f + Out×f)/10000</code>; <strong>Mon–Fri 14:00–18:00 UTC+8 bills 100%</strong>, off-peak 50% off</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>On Zhipu's <code>GLM-5.3</code>, output weight is <code>24</code> versus <code>1.7</code> for cached input—a <strong>14x ratio</strong>. Running un-cached full-file rewrites during the 14:00–18:00 UTC+8 peak window burns points over 20x faster than off-peak cached edits, explaining why afternoon sprints hit the 5-hour wall so abruptly.</p>
+            </section>
+
+            <section id="section-3">
+              <h2>3. Why PAYG Balances Still Drain After Buying a Coding Plan</h2>
+              <ul>
+                <li><strong>Key and endpoint mismatch</strong>: Bailian Coding Plan only routes through <code>sk-sp-xxxxx</code> paired with <code>https://coding.dashscope.aliyuncs.com/v1</code> (or <code>/apps/anthropic</code>). Leaving a regular <code>sk-xxxxx</code> key or standard DashScope base URL in your IDE config silently sends every edit straight to your PAYG balance.</li>
+                <li><strong>Secondary IDE features bypassing the plan</strong>: Tab autocomplete, commit message generation, and codebase embeddings often stay pointed at a default PAYG provider even after you switch the main chat model to a Coding Plan.</li>
+                <li><strong>Production misuse risks</strong>: Zhipu explicitly limits Coding Plans to whitelisted coding tools (Claude Code, Cursor, ZCode) and bans external apps/SaaS backends. Combined with hard 429 cutoffs and non-enterprise data terms, Coding Plans belong strictly in developer workstations—never in customer-facing production services.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Production Defense: Key Sanity Check &amp; 5-Hour Peak Router</h2>
+              <pre><code>// Local IDE Proxy Guard: Key/Endpoint Verification + 5-Hour Rolling Window Router
+class CodingPlanWindowGuard {
+  constructor({ apiKey, baseUrl, max5hUnits = 6000 }) {
+    if (baseUrl.includes('coding.dashscope.aliyuncs.com') &amp;&amp; !apiKey.startsWith('sk-sp-')) {
+      throw new Error('FATAL: Coding Plan endpoint requires an sk-sp- dedicated key!');
+    }
+    if (!baseUrl.includes('coding.dashscope.aliyuncs.com') &amp;&amp; apiKey.startsWith('sk-sp-')) {
+      throw new Error('FATAL: sk-sp- key cannot target standard PAYG endpoints (401/403)!');
+    }
+    this.max5hUnits = max5hUnits;
+    this.events = [];
+  }
+
+  isPeakHourBjt(now = new Date()) {
+    const bjt = new Date(now.getTime() + 8 * 3600 * 1000);
+    const day = bjt.getUTCDay();
+    const hour = bjt.getUTCHours();
+    return day &gt;= 1 &amp;&amp; day &lt;= 5 &amp;&amp; hour &gt;= 14 &amp;&amp; hour &lt; 18;
+  }
+
+  planRequest(taskType, estUnits = 1) {
+    const now = Date.now();
+    this.events = this.events.filter((e) =&gt; e.ts &gt; now - 5 * 3600 * 1000);
+    const used5h = this.events.reduce((s, e) =&gt; s + e.units, 0);
+    const ratio = used5h / this.max5hUnits;
+    const peak = this.isPeakHourBjt();
+
+    const downgrade = ratio &gt;= 0.80 || (peak &amp;&amp; taskType !== 'architecture');
+    this.events.push({ ts: now, units: peak ? estUnits * 2 : estUnits });
+
+    return {
+      allow: ratio &lt; 0.96,
+      used5h,
+      ratio: Number(ratio.toFixed(2)),
+      peakHour: peak,
+      recommendedTier: downgrade ? 'flash-low-weight' : 'flagship-coding'
+    };
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Hybrid Dev Stack: Domestic Flat-Rate Plans + Overseas Flagship Fallback</h2>
+              <p>High-velocity engineering teams get the best economics from a two-tier developer stack: route 80% of routine scaffolding, unit tests, and off-peak refactors through a flat-rate domestic Coding Plan, and keep an overseas pay-as-you-go flagship API (Anthropic Claude Code / OpenAI Codex) ready as a fallback whenever deep debugging or a 5-hour window lockout strikes during release week.</p>
+              <p>Because release-week fallback spikes burn overseas USD API credits unpredictably, engineering ops teams often keep an on-chain stablecoin reserve and use non-custodial cross-chain swap tools like <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> to consolidate and swap USDT or USDC across chains—topping up overseas API virtual cards in minutes so developers stay unblocked even when a domestic 5-hour coding window locks out.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: Do Bailian or Zhipu Coding Plans spill over to PAYG automatically?</h3>
+                <p>A: No. Both platforms return HTTP 429 and halt cleanly once your 5-hour or weekly quota is exhausted. Unexpected PAYG charges happen because an IDE plugin or secondary autocomplete feature is still pointing at a standard <code>sk-xxxxx</code> key or regular API base URL.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: Can we use a ¥200/month Coding Plan as a cheap backend for our production SaaS?</h3>
+                <p>A: No. Hard 5-hour rolling caps without elastic overflow will take your app offline under burst traffic, Zhipu explicitly forbids non-IDE external apps under Coding Plan terms, and personal coding subscriptions do not carry enterprise production SLAs.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">Why One 8-Second AI Video API Clip Really Costs $24</a></li>
+                <li><a href="/en/articles/realtime-omni-api-static-video-audio-token-burn.html">Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens</a></li>
+                <li><a href="/en/articles/token-packages-still-hit-rate-limits.html">Why Prepaid Token Packages Still Hit 429 Rate Limits</a></li>
+                <li><a href="/en/articles/free-quota-payg-switch-guide.html">Why Alibaba Bailian Still Bills After Free Quota Ends</a></li>
+                <li><a href="/en/articles/ai-coding-agent-request-quota-burn.html">Why One AI Coding Agent Refactor Burns Dozens of Requests</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of Contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. Why 90K/Mo Still Locks Out</a></li>
+                <li><a href="#section-2">2. Bailian vs. Zhipu GLM Rules</a></li>
+                <li><a href="#section-3">3. Why PAYG Still Drains</a></li>
+                <li><a href="#section-4">4. Key Guard &amp; 5h Window Code</a></li>
+                <li><a href="#section-5">5. Hybrid Domestic + Overseas Stack</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources &amp; Further Reading">
+              <h2>Sources &amp; Further Reading</h2>
+              <ul>
+                <li><a href="https://www.alibabacloud.com/help/en/model-studio/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio (Bailian) Coding Plan Docs</a>: Official rules on Bailian Pro (90K/mo, 6K/5h rolling release), dedicated <code>sk-sp-</code> keys, and isolated coding endpoints.</li>
+                <li><a href="https://docs.bigmodel.cn/" target="_blank" rel="noopener nofollow">Zhipu AI BigModel Coding Plan Docs</a>: Official documentation on Lite/Pro/Max 5-hour and weekly point pools, weighted token formulas, 14:00–18:00 peak multipliers, and tool whitelists.</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">Volcengine Ark Model Service Docs</a>: Official reference on multi-model routing, concurrency quotas, and dev/prod credential isolation.</li>
+              </ul>
+              <p class="ref-note">Note: Coding Plan rolling thresholds, point weights, and peak-hour windows change frequently. Always verify current specs in your provider console.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-inner">
+      <div class="site-foot-grid">
+        <div class="site-foot-brand">
+          <div class="site-foot-logo">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="site-foot-name">AI Service Guide</span>
+          </div>
+          <p class="site-foot-tagline">Field-tested guides on AI API billing rules, subscription channels, virtual cards, and stablecoin payments—every claim checked against official docs.</p>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">Topics</div>
+          <ul>
+            <li><a href="/en/topics/billing-account/">Billing &amp; Accounts</a></li>
+            <li><a href="/en/topics/virtual-card/">Virtual Cards</a></li>
+            <li><a href="/en/topics/stablecoin/">Stablecoin &amp; On-Chain</a></li>
+            <li><a href="/en/topics/basics/">Basics &amp; Selection</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">Tools</div>
+          <ul>
+            <li><a href="/en/tools/price-hike-calculator.html">Price Hike Calculator</a></li>
+            <li><a href="/en/articles.html">All Articles</a></li>
+            <li><a href="/en/feed.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">About</div>
+          <ul>
+            <li><a href="/en/methodology.html">Methodology</a></li>
+            <li><a href="/en/about.html">About Us</a></li>
+            <li><a href="/">中文版</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-foot-bottom">
+        <span>© 2026 AI Service Guide (ponr.org)</span>
+        <span>Informational only · Always verify against provider terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=9fde2d3795" defer></script>
+</body>
+</html>
