@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Mon, 14 Dec 2026 14:20:57 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 10:30:54 +0800</lastBuildDate>
+    <item>
+      <title>Why One 8-Second AI Video API Clip Really Costs $24</title>
+      <link>https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</link>
+      <guid>https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</guid>
+      <pubDate>Tue, 15 Dec 2026 10:30:54 +0800</pubDate>
+      <description>Google Veo 3.1 and Runway Gen-4 APIs double per-second rates for native audio and bill every 200 OK reroll. Cut AI video spend 80% with two-stage routing.</description>
+    </item>
     <item>
       <title>Why a 3-Min Realtime Omni AI Call Burns 10x More Tokens</title>
       <link>https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html</link>

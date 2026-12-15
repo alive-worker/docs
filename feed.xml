@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Mon, 14 Dec 2026 14:20:57 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 10:30:54 +0800</lastBuildDate>
+    <item>
+      <title>海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解</title>
+      <link>https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</link>
+      <guid>https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</guid>
+      <pubDate>Tue, 15 Dec 2026 10:30:54 +0800</pubDate>
+      <description>调用Google Veo 3.1或Runway Gen-4等海外AI视频生成API时，为何按秒报价看似便宜，做出1条可用8秒4K成片却要花掉24美元？因为原生音频开关让每秒单价直接翻倍，且200 OK废片抽卡全额扣费。本文实测拆解四维阶梯单价并附两阶段草稿精修路由实操代码，助你立省八成以上海外视频算力费。</description>
+    </item>
     <item>
       <title>国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</title>
       <link>https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html</link>

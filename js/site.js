@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/overseas-ai-video-api-audio-4k-reroll-cost.html': '2026-12-15 10:30:54',
+    '/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html': '2026-12-15 10:30:54',
     '/articles/domestic-ai-realtime-omni-static-frame-billing.html': '2026-12-14 14:20:57',
     '/en/articles/realtime-omni-api-static-video-audio-token-burn.html': '2026-12-14 14:20:57',
     '/articles/overseas-ai-200k-context-cliff-repricing.html': '2026-12-14 10:36:36',

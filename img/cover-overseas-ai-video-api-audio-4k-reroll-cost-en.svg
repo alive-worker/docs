@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="55%" stop-color="#13162b"/>
+      <stop offset="100%" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="badPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="goodPill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#vbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="210" height="32" rx="16" fill="#3b0764" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="169" y="59" text-anchor="middle" fill="#e9d5ff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">AI VIDEO API COST AUDIT</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="33" font-weight="800">Why One Usable 8s 4K Clip Costs $24, Not $0.60/s</text>
+
+  <!-- TOP FILMSTRIP: Naive $24 -->
+  <text x="64" y="152" fill="#fda4af" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">NAIVE PIPELINE · Veo 3.1 Standard 4K + Native Audio ($0.60/s × 8s = $4.80 / try)</text>
+  <rect x="64" y="166" width="840" height="172" rx="14" fill="#1e1b2e" stroke="#e11d48" stroke-width="1.5"/>
+  <rect x="84" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="132" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="180" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="228" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="276" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="324" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="372" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="420" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="468" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="516" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="564" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="612" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="660" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="708" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="756" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="804" y="174" width="18" height="10" rx="3" fill="#0f172a"/><rect x="852" y="174" width="18" height="10" rx="3" fill="#0f172a"/>
+  <rect x="84" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="132" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="180" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="228" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="276" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="324" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="372" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="420" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="468" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="516" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="564" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="612" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="660" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="708" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="756" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="804" y="320" width="18" height="10" rx="3" fill="#0f172a"/><rect x="852" y="320" width="18" height="10" rx="3" fill="#0f172a"/>
+
+  <!-- 4 Wasted Frames + 1 Usable Frame -->
+  <rect x="84" y="194" width="148" height="116" rx="8" fill="#2a1524" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="158" y="226" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700">TRY #1</text>
+  <text x="158" y="254" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="800">$4.80</text>
+  <text x="158" y="286" text-anchor="middle" fill="#fb7185" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">200 OK · Reroll</text>
+  <rect x="248" y="194" width="148" height="116" rx="8" fill="#2a1524" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="322" y="226" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700">TRY #2</text>
+  <text x="322" y="254" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="800">$4.80</text>
+  <text x="322" y="286" text-anchor="middle" fill="#fb7185" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">200 OK · Reroll</text>
+  <rect x="412" y="194" width="148" height="116" rx="8" fill="#2a1524" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="486" y="226" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700">TRY #3</text>
+  <text x="486" y="254" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="800">$4.80</text>
+  <text x="486" y="286" text-anchor="middle" fill="#fb7185" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">200 OK · Reroll</text>
+  <rect x="576" y="194" width="148" height="116" rx="8" fill="#2a1524" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="650" y="226" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700">TRY #4</text>
+  <text x="650" y="254" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="800">$4.80</text>
+  <text x="650" y="286" text-anchor="middle" fill="#fb7185" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">200 OK · Reroll</text>
+  <rect x="740" y="194" width="148" height="116" rx="8" fill="#132e27" stroke="#34d399" stroke-width="1.4"/>
+  <text x="814" y="226" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="700">TRY #5</text>
+  <text x="814" y="254" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="19" font-weight="800">$4.80</text>
+  <text x="814" y="286" text-anchor="middle" fill="#34d399" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">Usable Shot</text>
+
+  <!-- Right Total Box (Bad) -->
+  <rect x="924" y="166" width="212" height="172" rx="16" fill="url(#badPill)"/>
+  <text x="1030" y="246" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">$24.00</text>
+  <text x="1030" y="284" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">5 billed tries (4 wasted)</text>
+
+  <!-- BOTTOM FILMSTRIP: Two-Stage $2.58 -->
+  <text x="64" y="382" fill="#6ee7b7" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">TWO-STAGE PIPELINE · 4× Lite 720p Silent Drafts ($0.03/s) + 1× Final 1080p + TTS</text>
+  <rect x="64" y="396" width="840" height="156" rx="14" fill="#102126" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="84" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="132" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="180" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="228" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="276" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="324" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="372" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="420" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="468" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="516" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="564" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="612" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="660" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="708" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="756" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="804" y="404" width="18" height="10" rx="3" fill="#0f172a"/><rect x="852" y="404" width="18" height="10" rx="3" fill="#0f172a"/>
+  <rect x="84" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="132" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="180" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="228" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="276" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="324" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="372" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="420" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="468" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="516" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="564" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="612" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="660" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="708" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="756" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="804" y="534" width="18" height="10" rx="3" fill="#0f172a"/><rect x="852" y="534" width="18" height="10" rx="3" fill="#0f172a"/>
+
+  <rect x="84" y="424" width="148" height="100" rx="8" fill="#142d33" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="158" y="454" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">LITE 720p #1</text>
+  <text x="158" y="484" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">Draft $0.24</text>
+  <text x="158" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="11">Audio OFF · $0.03/s</text>
+  <rect x="248" y="424" width="148" height="100" rx="8" fill="#142d33" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="322" y="454" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">LITE 720p #2</text>
+  <text x="322" y="484" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">Draft $0.24</text>
+  <text x="322" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="11">Audio OFF · $0.03/s</text>
+  <rect x="412" y="424" width="148" height="100" rx="8" fill="#142d33" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="486" y="454" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">LITE 720p #3</text>
+  <text x="486" y="484" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">Draft $0.24</text>
+  <text x="486" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="11">Audio OFF · $0.03/s</text>
+  <rect x="576" y="424" width="148" height="100" rx="8" fill="#142d33" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="650" y="454" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">LITE 720p #4</text>
+  <text x="650" y="484" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">Draft $0.24</text>
+  <text x="650" y="508" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,Consolas,monospace" font-size="11">Audio OFF · $0.03/s</text>
+  <rect x="740" y="424" width="148" height="100" rx="8" fill="#0d3328" stroke="#34d399" stroke-width="1.5"/>
+  <text x="814" y="454" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">FINAL 1080p</text>
+  <text x="814" y="484" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">Final $1.62</text>
+  <text x="814" y="508" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,Consolas,monospace" font-size="11">+ External TTS</text>
+
+  <!-- Right Total Box (Good) -->
+  <rect x="924" y="396" width="212" height="156" rx="16" fill="url(#goodPill)"/>
+  <text x="1030" y="470" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">$2.58</text>
+  <text x="1030" y="508" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">-89% per usable shot</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Google Veo 3.1 &amp; Runway Gen-4 API Per-Second Billing Analysis</text>
+</svg>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解</title>
+  <meta name="description" content="调用Google Veo 3.1或Runway Gen-4等海外AI视频生成API时，为何按秒报价看似便宜，做出1条可用8秒4K成片却要花掉24美元？因为原生音频开关让每秒单价直接翻倍，且200 OK废片抽卡全额扣费。本文实测拆解四维阶梯单价并附两阶段草稿精修路由实操代码，助你立省八成以上海外视频算力费。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解">
+  <meta property="og:description" content="调用Google Veo 3.1或Runway Gen-4等海外AI视频生成API时，为何按秒报价看似便宜，做出1条可用8秒4K成片却要花掉24美元？因为原生音频开关让每秒单价直接翻倍，且200 OK废片抽卡全额扣费。本文实测拆解四维阶梯单价并附两阶段草稿精修路由实操代码，助你立省八成以上海外视频算力费。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-video-api-audio-4k-reroll-cost.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-15T10:30:54+08:00">
+  <meta property="article:modified_time" content="2026-12-15T10:30:54+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解">
+  <meta name="twitter:description" content="调用Google Veo 3.1或Runway Gen-4等海外AI视频生成API时，为何按秒报价看似便宜，做出1条可用8秒4K成片却要花掉24美元？因为原生音频开关让每秒单价直接翻倍，且200 OK废片抽卡全额扣费。本文实测拆解四维阶梯单价并附两阶段草稿精修路由实操代码，助你立省八成以上海外视频算力费。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-video-api-audio-4k-reroll-cost.png">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解",
+    "description": "调用Google Veo 3.1或Runway Gen-4等海外AI视频生成API时，为何按秒报价看似便宜，做出1条可用8秒4K成片却要花掉24美元？因为原生音频开关让每秒单价直接翻倍，且200 OK废片抽卡全额扣费。本文实测拆解四维阶梯单价并附两阶段草稿精修路由实操代码，助你立省八成以上海外视频算力费。",
+    "image": "https://ponr.org/img/cover-overseas-ai-video-api-audio-4k-reroll-cost.png",
+    "datePublished": "2026-12-15T10:30:54+08:00",
+    "dateModified": "2026-12-15T10:30:54+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html", "name": "海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Google Veo 3.1 API 生成视频触发安全拦截或 500 报错时会扣费吗？废片能申诉退款吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "根据 Google Cloud Vertex AI 与 Gemini API 官方计费规则，只有成功返回 200 OK 且生成出视频文件的请求才会按秒计费，被安全策略拦截或服务端报错的失败请求不收钱。但只要 API 正常返回 200 OK，即便画面出现手指畸变、物体穿模或口型错位，都属于正常交付，平台不会对质量不满意的废片退款。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么先用 Veo 3.1 Lite 或 Runway Gen-4 Turbo 抽卡，再切精修与外挂配音能省下 80% 以上？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因为视频生成最大的开销并非最后那 1 条成片，而是前期验证镜头运镜与提示词时的 4 到 5 次废片抽卡。把前 4 次草稿抽卡从 $0.60/秒 的 Veo 3.1 Standard 4K+音频降级到 $0.03/秒 的 Lite 720p 无声档，每次尝试仅需 $0.24；锁定镜头后再单次渲染 1080p 无声定稿并外挂 TTS/音效（约 $0.02），单条可用成片总成本可从 $24 压到 $2.6 左右。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解", "item": "https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>视频生成</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--purple">视频生成</span>
+            <time datetime="2026-12-15T10:30:54+08:00">发布于 2026-12-15 10:30:54</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>海外AI视频API生成1条8秒成片为何花掉24美元？原生音频翻倍与废片抽卡账单拆解</h1>
+          <p class="article-lead">做跨境短视频 SaaS、AI 广告投放或影视分镜工具的团队，在接入 Google Veo 3.1 或 Runway Gen-4 API 做成本测算时，几乎都会踩进同一个预算黑洞：看官网价格表时觉得“每秒只要几毛美元”，可真正上线跑完 100 条可用成片，月底账单却比财务模型高出 5 到 8 倍。把账单拉细了看就会发现，真正吃光预算的并不是单次生成，而是<strong>原生音频开关 2 倍溢价、4K 分辨率阶梯跳档，以及 200 OK 废片抽卡（Gacha Reroll）全额扣费</strong>三者连乘后的真实成片成本。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-overseas-ai-video-api-audio-4k-reroll-cost.svg" alt="海外AI视频生成API胶片抽卡5次24美元与两阶段草稿精修2.6美元成本对比图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">音频开关翻倍</span>
+            <span class="verify-val">Veo 3.1 Standard 无声 $0.20/秒，开启原生音频直接跳至 $0.40/秒（2×），4K 达 $0.60/秒</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">档位价差 20×</span>
+            <span class="verify-val">Veo 3.1 Lite 720p 无声仅 $0.03/秒，Runway gen4_turbo $0.05/秒，而 4K+音频高达 $0.60/秒</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">废片抽卡全额扣</span>
+            <span class="verify-val">仅 4xx/5xx 失败免单，所有 200 OK 畸变/穿模废片照常扣费；按 20% 良率单条 8 秒成片高达 $24</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">工程降本架构</span>
+            <span class="verify-val">4 次 Lite 无声草稿抽卡 + 1 次 1080p 定稿 + 外挂 TTS 配音，单条可用成片从 $24 降至 $2.58</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、纸面单价 $0.40/秒，为什么 1 条 8 秒成片实付 $24？</h2>
+              <p>很多产品经理在给海外 AI 视频功能定价时，会直接拿官方定价页上的“每秒单价 × 目标时长”当成单条视频的 COGS（销货成本）。比如看到 Google Veo 3.1 Standard 4K 含音频报价 <code>$0.60/秒</code>，就顺手在 Excel 里写下：8 秒镜头 = <code>$4.80</code>。</p>
+              <p>但真实生产环境里，<strong>AI 视频生成从来不是“一发入魂”的确定性接口，而是概率性的抽卡（Gacha Reroll）</strong>。人物多长一根手指、产品 Logo 漂移、镜头推拉节奏不对、口型与音频不同步，都需要反复微调提示词重新生成。在电商广告与叙事短片场景中，行业平均一次成片良率（Usable Yield）通常只有 <strong>20%–25%</strong>——也就是平均每生成 4 到 5 次，才挑得出 1 条真正能放进剪辑时间线的镜头。</p>
+              <p>更致命的是，OpenAI 官方已于 2026 年 9 月 24 日正式关停 Sora 2 API，目前海外生产级视频 API 流量高度集中在 <strong>Google Veo 3.1（Gemini API / Vertex AI）</strong> 与 <strong>Runway Dev API（Gen-4 系列）</strong>。两家平台对“报错”和“废片”的结算边界划得极清：只有接口返回错误码或触发安全策略拦截时才不计费；只要服务端正常返回 <code>200 OK</code> 交付了 MP4 文件，不管画面有多离谱，<strong>5 次尝试全部按满额秒数扣费</strong>。于是 1 条 8 秒 4K 含音频成片的真实成本就是：<code>8秒 × $0.60 × 5次 = $24.00</code>（约合人民币 170 元以上）。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、2026 海外主流视频 API 按秒单价与音频/分辨率跳档对照</h2>
+              <p>海外视频 API 已经从早期的“按条一口价”全面转向<strong>“模型档位 × 分辨率 × 音频开关 × 秒数”</strong>的四维乘法计费。下面整理自 Google Cloud Vertex AI / Gemini API 与 Runway Dev 官方文档的核心单价矩阵：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台与模型档位</th>
+                      <th>支持分辨率</th>
+                      <th>纯画面单价（每秒）</th>
+                      <th>画面 + 原生音频（每秒）</th>
+                      <th>8 秒单次尝试成本</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Google Veo 3.1 Lite</strong></td>
+                      <td>720p / 1080p</td>
+                      <td>$0.03 – $0.05 / 秒</td>
+                      <td>$0.05 (720p) / $0.08 (1080p)</td>
+                      <td>$0.24 – $0.64</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Veo 3.1 Fast</strong></td>
+                      <td>720p / 1080p / 4K</td>
+                      <td>$0.08 – $0.25 / 秒</td>
+                      <td>$0.10 (720p) / $0.12 (1080p) / $0.30 (4K)</td>
+                      <td>$0.64 – $2.40</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Veo 3.1 Standard</strong></td>
+                      <td>720p / 1080p / 4K</td>
+                      <td>$0.20 – $0.40 / 秒</td>
+                      <td><strong>$0.40 (720p/1080p) / $0.60 (4K)</strong></td>
+                      <td><strong>$1.60 – $4.80</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Runway Gen-4 Turbo</strong></td>
+                      <td>720p / 1080p</td>
+                      <td>5 credits / 秒（$0.05/秒）</td>
+                      <td>无原生音轨（需外挂配音）</td>
+                      <td>$0.40（5s 为 $0.25）</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Runway Gen-4 Aleph 2.0</strong></td>
+                      <td>视频重绘 / 风格化</td>
+                      <td>28 credits / 秒（$0.28/秒）</td>
+                      <td>最低 56 credits 起步价（$0.56）</td>
+                      <td>$2.24（含最低消费门槛）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>注意表里最容易被忽略的三个倍增器：第一，在 Veo 3.1 Standard 上，<strong>开启原生音频开关直接让 720p/1080p 单价从 $0.20/秒 翻倍至 $0.40/秒</strong>；第二，从 1080p 切到 4K 又再跳涨 50% 至 $0.60/秒；第三，Runway 的视频重绘类模型（如 <code>aleph2</code>）除了 28 credits/秒 的高单价，还设有 <strong>56 credits（$0.56）单次最低起步消费</strong>，即便你只送进去 1 秒短视频，照样按 2 秒起步价扣积分。</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么 90% 的项目根本不该在抽卡期打开“原生音频”与“4K”？</h2>
+              <p>从工程投入产出比来看，直接在首轮生成就打开 <code>generateAudio: true</code> 和 <code>4K</code> 分辨率，几乎是把钱直接烧在无效维度上：</p>
+              <ul>
+                <li><strong>B-Roll 与后期配音场景白交 100%“音频税”</strong>：广告片、产品展示、社媒口播混剪中，超过 70% 的视频镜头最终会被剪辑师铺上背景音乐（BGM）或独立录制的高保真配音。原生音频轨生成出来第一步就是被静音轨（Mute）掉，你却为此为每一秒多付了 $0.20 美元——而调用专业 TTS 或音效 API 生成 8 秒音频仅需不到 $0.02 美元，价差高达 <strong>80 倍</strong>。</li>
+                <li><strong>4K 原生生成不如“1080p 定稿 + 本地超分”</strong>：在 Veo 3.1 Fast 上，1080p 含音频仅 $0.12/秒，而 4K 直接跳到 $0.30/秒（贵出 2.5 倍）。在 GPU 推理管线里，先用 1080p 锁死物理一致性，再对最终选中的那 1 条成片用开源 Real-ESRGAN 或云端批量超分拉到 4K，单条边际成本不到 $0.05 美元。</li>
+                <li><strong>缺少镜头级预算熔断，前端重试按钮变成印钞机</strong>：很多 SaaS 在前端放了一个“不满意？重新生成”按钮，却没有对单个项目或单日用户设置模型降级策略，结果一个免费试用用户连点 15 次重新生成，就能轻松打穿团队 $70 美元的 API 额度。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、工程落地：两阶段“草稿抽卡 + 定稿精修”视频路由代码</h2>
+              <p>要把单条可用 8 秒成片的真实成本从 <strong>$24.00 压回 $2.58（直降 89%）</strong>，核心做法是在后端任务队列里拆出<strong>两阶段路由（Two-Stage Video Router）</strong>：所有探索性抽卡强制路由到 720p 无声轻量档（<code>veo-3.1-lite</code> 或 <code>gen4_turbo</code>），只有当用户点击“锁定此分镜并导出高清版”时，才放行 1 次高质量渲染并按需外挂独立音频流。</p>
+              <pre><code>// 海外 AI 视频 API 两阶段控本路由器（Node.js）
+const VIDEO_TIERS = {
+  draft: {
+    provider: 'google-veo',
+    model: 'veo-3.1-lite',
+    resolution: '720p',
+    generateAudio: false,   // 探索抽卡期强制关音频，单价 $0.03/s
+    pricePerSec: 0.03
+  },
+  final: {
+    provider: 'google-veo',
+    model: 'veo-3.1-standard',
+    resolution: '1080p',    // 1080p 无声 $0.20/s，比 4K+音频($0.60/s) 省 67%
+    generateAudio: false,   // 改由独立 TTS/Foley API 外挂配音(~$0.02/条)
+    pricePerSec: 0.20
+  }
+};
+
+function planVideoGenerationJob({ stage, durationSec, shotSpentUsd = 0, maxShotBudgetUsd = 3.5 }) {
+  const tier = VIDEO_TIERS[stage] || VIDEO_TIERS.draft;
+  const estCost = Number((tier.pricePerSec * durationSec).toFixed(2));
+
+  // 镜头级硬预算熔断：防止前端无限点击“重新生成”打穿余额
+  if (shotSpentUsd + estCost &gt; maxShotBudgetUsd) {
+    throw new Error(
+      'Shot budget exceeded: spent=$' + shotSpentUsd + ', next=$' + estCost + ', cap=$' + maxShotBudgetUsd
+    );
+  }
+
+  return {
+    ...tier,
+    durationSec,
+    estimatedUsd: estCost,
+    // 仅在 final 阶段且业务明确需要人声/音效时触发外挂音频管线
+    attachExternalAudio: stage === 'final'
+  };
+}
+
+// 实测对比：4 次 8s 草稿抽卡($0.96) + 1 次 8s 1080p 定稿($1.60) + 外挂 TTS($0.02) = $2.58
+console.log(planVideoGenerationJob({ stage: 'draft', durationSec: 8, shotSpentUsd: 0.72 }));
+console.log(planVideoGenerationJob({ stage: 'final', durationSec: 8, shotSpentUsd: 0.96 }));</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、多云视频算力池的预付积分管理与跨境资金补给</h2>
+              <p>成熟的海外 AI 视频工作流通常不会把鸡蛋放在单一供应商篮子里：前期分镜图生视频（Image-to-Video）抽卡常走 Runway <code>gen4_turbo</code>（$0.05/秒）或 Google Veo 3.1 Lite（$0.03/秒）压低试错成本，高写实商业镜头走 Google Cloud Vertex AI 上的 Veo 3.1 Standard，再搭配 ElevenLabs 等专业海外语音引擎完成多语种配音合成。</p>
+              <p>视频生成是所有 AI 模态中消耗预付余额最快的场景——营销大促期间一个批量投放任务半小时就能吃掉数千美元积分。为了让多账号、多云视频 API 池在流量高峰期不断粮，不少出海剪辑与广告 SaaS 团队会维护链上稳定币应急池，并借助 <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> 这类非托管跨链兑换工具，在不同公链之间快速归集与兑换 USDT、USDC，及时为 Google Cloud、Runway 及海外配音 API 绑定的美元虚拟结算卡补充额度，避免因单账号预付积分耗尽导致整条渲染队列雪崩中断。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：Google Veo 3.1 API 生成视频触发安全拦截或 500 报错时会扣费吗？废片能申诉退款吗？</h3>
+                <p>A：根据 Google Cloud Vertex AI 与 Gemini API 官方说明，只有返回 <code>200 OK</code> 成功交付视频的请求才会按秒扣费；被安全过滤拦截或服务端异常报错的请求不计费。但只要正常返回了 MP4 文件，即便人物肢体变形或不符合提示词预期，平台也不会退款，因此必须在架构上通过轻量草稿档把抽卡成本压低。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：为什么现在网上还能看到“Sora 2 API 按秒直连”的低价广告？能接入生产环境吗？</h3>
+                <p>A：OpenAI 已于 2026 年 9 月 24 日正式关停官方 Sora 2 / Sora 2 Pro API。当前市面上仍宣称提供“Sora 2 API 直连”的第三方中转站，大多是在后台偷换成了其他开源或第三方视频模型（或缓存演示接口），在生产环境接入极易遭遇画质突变、无 SLA 保障与跑路风险，建议直接对接 Google Veo 3.1 或 Runway Gen-4 等在役官方接口。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-realtime-omni-static-frame-billing.html">国产实时全模态API聊3分钟账单暴涨10倍？静默画面抽帧与音文双计费拆解</a></li>
+                <li><a href="/articles/overseas-ai-200k-context-cliff-repricing.html">输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</a></li>
+                <li><a href="/articles/domestic-ai-wan-reference-five-second-pool.html">参考视频传了三秒，为什么按五秒池子扣？</a></li>
+                <li><a href="/articles/domestic-ai-video-frame-not-seconds.html">视频有两分钟，为什么输入不按秒、按抽出来的帧计？</a></li>
+                <li><a href="/articles/overseas-ai-image-preview-hundred-tokens.html">只要了两张预览，为什么每张还要另加一百个图像输出 token？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、纸面 $0.60/秒为何实付 $24</a></li>
+                <li><a href="#section-2">二、2026 海外视频 API 单价对照</a></li>
+                <li><a href="#section-3">三、为何抽卡期绝不开音频与 4K</a></li>
+                <li><a href="#section-4">四、两阶段草稿精修路由实操代码</a></li>
+                <li><a href="#section-5">五、多云视频算力池的资金补给</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener nofollow">Google Gemini API Official Pricing</a>：官方关于 Veo 3 / Veo 3.1 系列按秒计费、720p/1080p/4K 分辨率阶梯与原生音频附加费的定价文档。</li>
+                <li><a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener nofollow">Google Cloud Vertex AI Generative AI Pricing</a>：官方关于 Vertex AI 视频生成 SKU（Video-Only vs Video+Audio）及仅对 200 OK 成功生成计费的规则说明。</li>
+                <li><a href="https://docs.dev.runwayml.com/" target="_blank" rel="noopener nofollow">Runway Developer API Documentation</a>：官方关于 Gen-4 Turbo（5 credits/s）、Aleph 2.0（28 credits/s 及最低积分门槛）与按量积分单价的文档。</li>
+              </ul>
+              <p class="ref-note">声明：海外视频生成模型版本更迭迅速，按秒单价、分辨率阶梯与音频开关溢价请以各云厂商控制台最新公布价格为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-inner">
+      <div class="site-foot-grid">
+        <div class="site-foot-brand">
+          <div class="site-foot-logo">
+            <span class="brand-mark" aria-hidden="true">AI</span>
+            <span class="site-foot-name">AI服务指南</span>
+          </div>
+          <p class="site-foot-tagline">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">专题导航</div>
+          <ul>
+            <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+            <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+            <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+            <li><a href="/topics/basics/">选型与入门基础</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">实用工具</div>
+          <ul>
+            <li><a href="/tools/price-hike-calculator.html">AI 涨价成本计算器</a></li>
+            <li><a href="/articles.html">全部文章目录</a></li>
+            <li><a href="/feed.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+        <div class="site-foot-col">
+          <div class="site-foot-col-title">关于本站</div>
+          <ul>
+            <li><a href="/methodology.html">核验方法论</a></li>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/en/">English Version</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-foot-bottom">
+        <span>© 2026 AI服务指南 (ponr.org)</span>
+        <span>仅供信息参考 · 规则以各服务商最新官方条款为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=ca6ac266d1" defer></script>
+</body>
+</html>
