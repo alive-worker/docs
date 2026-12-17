@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede</title>
+  <meta name="description" content="Firing 30 parallel LLM calls on a cold prefix triggers a prompt cache stampede on Claude (1.25x writes) and >15 RPM spillover on OpenAI. Warm up first.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede">
+  <meta property="og:description" content="Firing 30 parallel LLM calls on a cold prefix triggers a prompt cache stampede on Claude (1.25x writes) and >15 RPM spillover on OpenAI. Warm up first.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-prompt-cache-stampede-concurrency-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="AI Service Guide">
+  <meta property="article:published_time" content="2026-12-17T10:11:28+08:00">
+  <meta property="article:modified_time" content="2026-12-17T10:11:28+08:00">
+  <meta property="article:section" content="Billing &amp; Accounts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede">
+  <meta name="twitter:description" content="Firing 30 parallel LLM calls on a cold prefix triggers a prompt cache stampede on Claude (1.25x writes) and >15 RPM spillover on OpenAI. Warm up first.">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-prompt-cache-stampede-concurrency-en.png">
+  <link rel="canonical" href="https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI Service Guide RSS" href="/en/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede",
+    "description": "Firing 30 parallel LLM calls on a cold prefix triggers a prompt cache stampede on Claude (1.25x writes) and >15 RPM spillover on OpenAI. Warm up first.",
+    "image": "https://ponr.org/img/cover-overseas-ai-prompt-cache-stampede-concurrency-en.png",
+    "datePublished": "2026-12-17T10:11:28+08:00",
+    "dateModified": "2026-12-17T10:11:28+08:00",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/" },
+    "publisher": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html", "name": "Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does the warmup request need to finish a full response before fanning out parallel calls?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. On Anthropic Claude, a cache entry becomes readable as soon as the writing request finishes prefill and begins streaming its first output token. Setting max_tokens=1 on a lightweight warmup ping commits the KV cache in ~1-2 seconds, after which all remaining parallel requests hit the 0.1x cached read rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should OpenAI prompt_cache_key be sharded per user or across fixed buckets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If thousands of users share the same heavy system prompt at 60 RPM, shard across a small fixed bucket count (ceil(peakRPM / 12), e.g., 5 shards) so each stays under the ~15 RPM host spillover threshold while maximizing cross-user reuse. For long private user threads, use user_id or session_id."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ponr.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Billing & Accounts", "item": "https://ponr.org/en/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede", "item": "https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Service Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" aria-current="page">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a class="lang-switch" href="/articles/overseas-ai-prompt-cache-stampede-concurrency.html" aria-label="切换到中文" title="中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/topics/billing-account/">Billing &amp; Accounts</a>
+        <span>/</span>
+        <span>Cache Stampede</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--cyan">Cache Stampede</span>
+            <time datetime="2026-12-17T10:11:28+08:00">Published 2026-12-17 10:11:28</time>
+            <span>7 min read</span>
+          </div>
+          <h1>Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede</h1>
+          <p class="article-lead">Even after scrubbing timestamps and dynamic variables so your 50K-token prompt prefix is byte-for-byte identical, firing 30 parallel worker calls via <code>Promise.all</code> or Python <code>asyncio.gather</code> often yields a baffling result: <strong><code>cache_read_input_tokens: 0</code> across all 30 responses, and a 9x burst invoice</strong>. The root cause is two distributed inference constraints: Anthropic's <strong>cold-start prefill race (cache stampede)</strong> and OpenAI's <strong>~15 RPM per-key host spillover</strong>.</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-overseas-ai-prompt-cache-stampede-concurrency-en.svg" alt="Prompt Cache Stampede on 30 Parallel Cold-Start Calls vs Serialized Warmup and Key Sharding" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="Key verified billing facts">
+          <div class="verify-item">
+            <span class="verify-label">Claude Prefill Race</span>
+            <span class="verify-val">Cache entries become readable only after prefill finishes; 30 parallel calls pay 30x 1.25x writes</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">OpenAI ~15 RPM Cap</span>
+            <span class="verify-val">KV caches are host-local; exceeding ~15 RPM on one prompt_cache_key spills traffic to cold GPUs</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">9x Burst Cost Gap</span>
+            <span class="verify-val">30 cold writes = 37.5x base input vs 1 warmup + 29 cached reads = 4.15x (-89% spend)</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Production Fix</span>
+            <span class="verify-val">Singleflight warmup lock (max_tokens=1) + fixed <=12 RPM prompt_cache_key sharding</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. Why Byte-Identical Prefixes Still Hit 0% Cache Under Parallel Fan-Out</h2>
+              <p>LLM KV caches are GPU tensor states computed during prefill—not instant Redis entries. On Anthropic's Claude API, a prompt cache entry <strong>only becomes readable after the writing request finishes prefill and starts streaming its response</strong>. For a 50K-token shared prefix, prefill takes 1.5–3 seconds.</p>
+              <p>When a batch job fires 30 identical requests at <code>t = 0ms</code>, requests #2 through #30 arrive before request #1 commits its KV cache. Because the backend does not block concurrent callers behind a distributed lock, all 30 calls independently miss the cache and pay the <strong>1.25x cache-write premium</strong> (or 2x on 1-hour TTL)—turning a 90% discount into a 9x cost spike.</p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. Anthropic Cache Stampede vs. OpenAI ~15 RPM Host Spillover</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Underlying Cache Architecture</th>
+                      <th>Concurrency Failure Mode</th>
+                      <th>Cost Impact (30x 50K-Token Calls)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Anthropic Claude</strong></td>
+                      <td>Explicit <code>cache_control</code>; readable only after first request finishes prefill (5m / 1h TTL)</td>
+                      <td>Parallel burst arrives on cold prefix or right after 5m TTL expiration</td>
+                      <td>Naive: <code>30 × 1.25 = 37.5×</code> vs Warmup + 29 reads: <code>4.15×</code> (<strong>9x gap</strong>)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>OpenAI API</strong></td>
+                      <td>Machine-local GPU KV cache routed by prefix hash + <code>prompt_cache_key</code></td>
+                      <td>Traffic above <strong>~15 RPM</strong> on a single key spills over to cold inference hosts</td>
+                      <td>Overflow requests pay full 1.0x input rate on un-warmed hosts, dragging hit rates down</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>3. Three Production Workloads Hit Hardest by Cache Stampedes</h2>
+              <ul>
+                <li><strong>10-minute cron jobs</strong>: Running 40 parallel workers every 10 minutes guarantees Anthropic's 5-minute TTL has just expired on every run—triggering a 40x write storm six times an hour.</li>
+                <li><strong>Multi-agent fan-out</strong>: Dispatching 12 subagents simultaneously with a shared repo context misses 100% on the first wave unless gated by a warmup barrier.</li>
+                <li><strong>Random UUID <code>prompt_cache_key</code></strong>: Passing a unique request ID as OpenAI's <code>prompt_cache_key</code> defeats host affinity and forces cold routing on every call.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Production Defense: Singleflight Warmup Lock &amp; 12 RPM Sharding</h2>
+              <pre><code>// Singleflight Prompt Cache Warmup Guard + 12 RPM Key Sharding (Node.js)
+class PromptCacheConcurrencyGuard {
+  constructor({ ttlMs = 4.5 * 60 * 1000, maxRpmPerShard = 12 } = {}) {
+    this.ttlMs = ttlMs;                   // Refresh before 5-min TTL edge
+    this.maxRpmPerShard = maxRpmPerShard; // Stay safely under OpenAI ~15 RPM host limit
+    this.warmedAt = new Map();
+    this.inflightWarmup = new Map();      // Singleflight lock against parallel stampedes
+  }
+
+  pickShardKey(prefixHash, taskIndex, expectedPeakRpm = 30) {
+    const shardCount = Math.max(1, Math.ceil(expectedPeakRpm / this.maxRpmPerShard));
+    return prefixHash + ':shard-' + (taskIndex % shardCount);
+  }
+
+  async ensureWarm(shardKey, sendWarmupPing) {
+    if (Date.now() - (this.warmedAt.get(shardKey) || 0) &lt; this.ttlMs) return;
+
+    if (!this.inflightWarmup.has(shardKey)) {
+      const p = (async () =&gt; {
+        try {
+          await sendWarmupPing(shardKey); // Lightweight max_tokens=1 warmup call
+          this.warmedAt.set(shardKey, Date.now());
+        } finally {
+          this.inflightWarmup.delete(shardKey);
+        }
+      })();
+      this.inflightWarmup.set(shardKey, p);
+    }
+    await this.inflightWarmup.get(shardKey);
+  }
+
+  async fanOutBatch(prefixHash, tasks, { sendWarmupPing, sendActualCall, expectedPeakRpm }) {
+    return Promise.all(
+      tasks.map(async (task, idx) =&gt; {
+        const shardKey = this.pickShardKey(prefixHash, idx, expectedPeakRpm);
+        await this.ensureWarm(shardKey, sendWarmupPing);
+        return sendActualCall(task, shardKey);
+      })
+    );
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Keeping Warm Multi-Org API Pools Funded Under High Concurrency</h2>
+              <p>High-throughput AI backends often split traffic across multiple Anthropic and OpenAI organization accounts to expand RPM and ITPM ceilings. If one funded org runs dry mid-batch and forces failover onto a cold backup account, your entire warm KV cache evaporates and triggers an immediate cross-org stampede.</p>
+              <p>To prevent mid-burst balance exhaustion across overseas API orgs, global engineering and finance teams often hold on-chain stablecoin liquidity and use non-custodial cross-chain swap tools like <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> to consolidate and swap USDT or USDC across chains—replenishing virtual settlement cards in minutes so warm cache pools stay uninterrupted.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: Does the warmup call have to complete a long generation before parallel fan-out starts?</h3>
+                <p>A: No. On Anthropic Claude, the cache is readable once prefill finishes and the first output token begins streaming. Firing a lightweight warmup ping with <code>max_tokens: 1</code> commits the KV prefix quickly so all 29 subsequent calls immediately hit the 0.1x read rate.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: Should OpenAI <code>prompt_cache_key</code> be sharded per user or across fixed buckets?</h3>
+                <p>A: For shared high-volume system prompts (e.g., 60 RPM), shard across a small fixed bucket count (<code>ceil(peakRPM / 12)</code>) to stay under the ~15 RPM host spillover threshold while maximizing cross-user cache reuse. For private multi-turn chats, key by <code>user_id</code> or <code>session_id</code>.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</a></li>
+                <li><a href="/en/articles/llm-200k-long-context-pricing-cliff-trap.html">Why Crossing 200K Tokens Doubles Your Entire LLM API Bill</a></li>
+                <li><a href="/en/articles/timestamp-breaks-prompt-cache.html">Why Adding a Timestamp Breaks Prompt Caching Completely</a></li>
+                <li><a href="/en/articles/prompt-cache-write-premium-guide.html">Why Your First Prompt Cache Call Costs More Than Uncached Input</a></li>
+                <li><a href="/en/articles/ai-gateway-fallback-billing-spike.html">Why One 429 Fallback Spike Can Multiply Your AI Gateway Bill 20x</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of Contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. Why 30 Parallel Calls Hit 0% Cache</a></li>
+                <li><a href="#section-2">2. Claude Stampede vs. OpenAI 15 RPM</a></li>
+                <li><a href="#section-3">3. Three High-Risk Workloads</a></li>
+                <li><a href="#section-4">4. Singleflight Warmup &amp; Sharding Code</a></li>
+                <li><a href="#section-5">5. Multi-Org Warm Pool Liquidity</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources &amp; Further Reading">
+              <h2>Sources &amp; Further Reading</h2>
+              <ul>
+                <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" target="_blank" rel="noopener nofollow">Anthropic Claude Prompt Caching Docs</a>: Official documentation on 1.25x/2x write premiums, 0.1x read discounts, 5-minute TTL, and concurrent prefill behavior.</li>
+                <li><a href="https://platform.openai.com/docs/guides/prompt-caching" target="_blank" rel="noopener nofollow">OpenAI Prompt Caching Guide</a>: Official reference on host-local KV caching, <code>prompt_cache_key</code> routing affinity, and the ~15 RPM per-key spillover threshold.</li>
+                <li><a href="https://ai.google.dev/gemini-api/docs/caching" target="_blank" rel="noopener nofollow">Google Gemini API Context Caching Docs</a>: Official guide on explicit and implicit context cache lifecycle and concurrent reuse.</li>
+              </ul>
+              <p class="ref-note">Note: Cache TTLs, write multipliers, and per-host RPM spillover limits evolve as inference clusters scale. Always verify against current provider documentation.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI Service Guide</p>
+        <p class="site-foot-desc">Field-tested guides on AI API billing rules, subscription channels, virtual cards, and stablecoin payments—every claim checked against official docs.</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>Topics</h2>
+        <ul>
+          <li><a href="/en/topics/billing-account/">Billing &amp; Accounts</a></li>
+          <li><a href="/en/topics/virtual-card/">Virtual Cards</a></li>
+          <li><a href="/en/topics/stablecoin/">Stablecoin &amp; On-Chain</a></li>
+          <li><a href="/en/topics/basics/">Basics &amp; Selection</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Tools &amp; About</h2>
+        <ul>
+          <li><a href="/en/tools/price-hike-calculator.html">Price Hike Calculator</a></li>
+          <li><a href="/en/methodology.html">Methodology</a></li>
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Partner Links</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">deskbyai</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">AllSwap</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">chdh.me</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">ibve · AI Notes</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">Understanding AI</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">IE9 · AI News</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI Service Guide · for reference only</p>
+      <p>This site shares information for reference only; always confirm pricing, regional availability, and policy with official AI platform sources.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=b5b94e9106" defer></script>
+</body>
+</html>

@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Tue, 15 Dec 2026 13:45:56 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 17 Dec 2026 10:11:28 +0800</lastBuildDate>
+    <item>
+      <title>提示词前缀一字未改，为什么高并发同时发30个海外AI请求会让缓存命中率归零？</title>
+      <link>https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html</link>
+      <guid>https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html</guid>
+      <pubDate>Thu, 17 Dec 2026 10:11:28 +0800</pubDate>
+      <description>调用Anthropic Claude或OpenAI提示词缓存时，为何前缀一字未改，用Promise.all并发发出30个请求却全部未命中、账单瞬间暴涨9倍？因为首包预填充未完成前缓存不可见会触发惊群写入，且OpenAI单Key超过15 RPM会溢出到冷节点。本文附串行预热与分片路由实操代码助你稳住缓存。</description>
+    </item>
     <item>
       <title>买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？</title>
       <link>https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html</link>

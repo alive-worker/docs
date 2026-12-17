@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Tue, 15 Dec 2026 13:45:56 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 17 Dec 2026 10:11:28 +0800</lastBuildDate>
+    <item>
+      <title>Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede</title>
+      <link>https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html</link>
+      <guid>https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html</guid>
+      <pubDate>Thu, 17 Dec 2026 10:11:28 +0800</pubDate>
+      <description>Firing 30 parallel LLM calls on a cold prefix triggers a prompt cache stampede on Claude (1.25x writes) and >15 RPM spillover on OpenAI. Warm up first.</description>
+    </item>
     <item>
       <title>Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</title>
       <link>https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html</link>

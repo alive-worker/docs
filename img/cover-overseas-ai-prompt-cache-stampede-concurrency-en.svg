@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06121e"/>
+      <stop offset="55%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#081421"/>
+    </linearGradient>
+    <linearGradient id="errBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="okBox" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="218" height="32" rx="16" fill="#083344" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="173" y="59" text-anchor="middle" fill="#a5f3fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">PROMPT CACHE CONCURRENCY</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="33" font-weight="800">30 Parallel Calls = 0% Cache Hit (9x Cold-Start Bill)</text>
+
+  <!-- TOP LANE: Naive Stampede -->
+  <text x="64" y="152" fill="#fda4af" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">A. NAIVE FAN-OUT · Promise.all(30 calls) at t=0ms → KV Prefill Not Yet Committed</text>
+  <rect x="64" y="166" width="840" height="168" rx="16" fill="#1e1322" stroke="#f43f5e" stroke-width="1.5"/>
+
+  <!-- Left parallel rays -->
+  <rect x="86" y="190" width="236" height="120" rx="12" fill="#2b1424" stroke="#fb7185" stroke-width="1.1"/>
+  <text x="204" y="220" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">30× Parallel Cold Requests</text>
+  <g stroke="#fb7185" stroke-width="2" opacity="0.85">
+    <line x1="112" y1="242" x2="296" y2="242"/>
+    <line x1="112" y1="256" x2="296" y2="256"/>
+    <line x1="112" y1="270" x2="296" y2="270"/>
+    <line x1="112" y1="284" x2="296" y2="284"/>
+  </g>
+  <text x="204" y="302" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="11">req#1 ... req#30 (Δt &lt; 10ms)</text>
+
+  <!-- Arrow -->
+  <path d="M332 250 L368 250" stroke="#f43f5e" stroke-width="3"/>
+  <polygon points="368,242 382,250 368,258" fill="#f43f5e"/>
+
+  <!-- Stampede collision box -->
+  <rect x="388" y="190" width="494" height="120" rx="12" fill="#2d121d" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="635" y="232" text-anchor="middle" fill="#fda4af" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="20" font-weight="800">30× Cache Miss + 1.25× Write</text>
+  <text x="635" y="264" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace,Consolas,monospace" font-size="14">cache_read_input_tokens = 0 · cache_creation = 30 × 50K</text>
+  <text x="635" y="294" text-anchor="middle" fill="#fb7185" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600">OpenAI >15 RPM/key also spills to cold GPU hosts</text>
+
+  <!-- Top Right Total -->
+  <rect x="924" y="166" width="212" height="168" rx="16" fill="url(#errBox)"/>
+  <text x="1030" y="246" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">37.5×</text>
+  <text x="1030" y="284" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Base Input Units</text>
+
+  <!-- BOTTOM LANE: Warmup + Shard -->
+  <text x="64" y="378" fill="#67e8f9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">B. WARMUP + SHARD · 1 Serialized Ping → 29 Parallel Reads Across <=12 RPM Shards</text>
+  <rect x="64" y="392" width="840" height="160" rx="16" fill="#0c2233" stroke="#22d3ee" stroke-width="1.5"/>
+
+  <!-- Step 1 -->
+  <rect x="86" y="418" width="232" height="108" rx="12" fill="#0f2f44" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="202" y="454" text-anchor="middle" fill="#bae6fd" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">1. Warmup Ping (t=0s)</text>
+  <text x="202" y="484" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">1× Write (1.25×)</text>
+  <text x="202" y="510" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="11">max_tokens=1 · commit KV</text>
+
+  <path d="M326 472 L354 472" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="354,464 368,472 354,480" fill="#22d3ee"/>
+
+  <!-- Step 2 -->
+  <rect x="374" y="418" width="246" height="108" rx="12" fill="#0d3336" stroke="#10b981" stroke-width="1.3"/>
+  <text x="497" y="454" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">2. 29× Fan-Out (t=0.8s)</text>
+  <text x="497" y="484" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">29× Cache Read (0.10×)</text>
+  <text x="497" y="510" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,Consolas,monospace" font-size="11">90% off · 96.7% hit rate</text>
+
+  <path d="M628 472 L656 472" stroke="#22d3ee" stroke-width="3"/>
+  <polygon points="656,464 670,472 656,480" fill="#22d3ee"/>
+
+  <!-- Step 3 -->
+  <rect x="676" y="418" width="206" height="108" rx="12" fill="#0f2f44" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="779" y="454" text-anchor="middle" fill="#a5f3fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700">3. Key Sharding</text>
+  <text x="779" y="484" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="800">Zero host spillover</text>
+  <text x="779" y="510" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace,Consolas,monospace" font-size="11">prompt_cache_key: #0..#N</text>
+
+  <!-- Bottom Right Total -->
+  <rect x="924" y="392" width="212" height="160" rx="16" fill="url(#okBox)"/>
+  <text x="1030" y="468" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">4.15×</text>
+  <text x="1030" y="506" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">-89% Burst Cost</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Anthropic Claude &amp; OpenAI Prompt Cache Concurrency Analysis</text>
+</svg>
