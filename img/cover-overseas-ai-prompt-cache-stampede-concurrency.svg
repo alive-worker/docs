@@ -75,7 +75,7 @@
 
   <!-- Step 3 -->
   <rect x="676" y="418" width="206" height="108" rx="12" fill="#0f2f44" stroke="#22d3ee" stroke-width="1.2"/>
-  <text x="779" y="454" text-anchor="middle" fill="#a5f3fc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">3. 分片保命（<=12 RPM）</text>
+  <text x="779" y="454" text-anchor="middle" fill="#a5f3fc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">3. 分片保命（≤12 RPM）</text>
   <text x="779" y="484" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">杜绝冷节点溢出</text>
   <text x="779" y="510" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace,Consolas,monospace" font-size="11">prompt_cache_key: #0..#N</text>
 
