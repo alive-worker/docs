@@ -8,8 +8,6 @@
                 <url>
     <loc>https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
@@ -17,8 +15,6 @@
   <url>
     <loc>https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
@@ -26,8 +22,6 @@
   <url>
     <loc>https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html"/>
@@ -35,8 +29,6 @@
   <url>
     <loc>https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html"/>
@@ -44,8 +36,6 @@
   <url>
     <loc>https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html"/>
@@ -53,8 +43,6 @@
   <url>
     <loc>https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html"/>
@@ -62,8 +50,6 @@
   <url>
     <loc>https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html"/>
@@ -71,8 +57,6 @@
   <url>
     <loc>https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-coding-plan-5hour-window-key-trap.html"/>
@@ -80,8 +64,6 @@
   <url>
     <loc>https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
@@ -89,8 +71,6 @@
   <url>
     <loc>https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-video-api-audio-4k-reroll-cost.html"/>
@@ -98,8 +78,6 @@
   <url>
     <loc>https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
@@ -107,8 +85,6 @@
   <url>
     <loc>https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/realtime-omni-api-static-video-audio-token-burn.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-realtime-omni-static-frame-billing.html"/>
