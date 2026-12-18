@@ -1,0 +1,5 @@
+# docs CODEOWNERS
+/.github/           @alive-worker
+/scripts/           @alive-worker
+/tools/             @alive-worker
+/REDIRECT_MAP.txt   @alive-worker
