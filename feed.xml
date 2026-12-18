@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Thu, 17 Dec 2026 10:11:28 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 10:59:11 +0800</lastBuildDate>
+    <item>
+      <title>国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？</title>
+      <link>https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html</guid>
+      <pubDate>Fri, 18 Dec 2026 10:59:11 +0800</pubDate>
+      <description>调用阿里云百炼qwen3-rerank或智谱GLM-rerank等国产重排API时，为何单价看似极低，账单却意外暴涨5倍？因为Cross-Encoder架构按Query乘以候选文档数重复计费，把长对话塞进Query会被连乘50次。本文深度拆解计费公式并附Query蒸馏与RRF粗筛实操代码，助你立省九成。</description>
+    </item>
     <item>
       <title>提示词前缀一字未改，为什么高并发同时发30个海外AI请求会让缓存命中率归零？</title>
       <link>https://ponr.org/articles/overseas-ai-prompt-cache-stampede-concurrency.html</link>

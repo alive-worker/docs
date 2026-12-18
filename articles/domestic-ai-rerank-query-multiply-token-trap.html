@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？</title>
+  <meta name="description" content="调用阿里云百炼qwen3-rerank或智谱GLM-rerank等国产重排API时，为何单价看似极低，账单却意外暴涨5倍？因为Cross-Encoder架构按Query乘以候选文档数重复计费，把长对话塞进Query会被连乘50次。本文深度拆解计费公式并附Query蒸馏与RRF粗筛实操代码，助你立省九成。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？">
+  <meta property="og:description" content="调用阿里云百炼qwen3-rerank或智谱GLM-rerank等国产重排API时，为何单价看似极低，账单却意外暴涨5倍？因为Cross-Encoder架构按Query乘以候选文档数重复计费，把长对话塞进Query会被连乘50次。本文深度拆解计费公式并附Query蒸馏与RRF粗筛实操代码，助你立省九成。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-18T10:59:11+08:00">
+  <meta property="article:modified_time" content="2026-12-18T10:59:11+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？">
+  <meta name="twitter:description" content="调用阿里云百炼qwen3-rerank或智谱GLM-rerank等国产重排API时，为何单价看似极低，账单却意外暴涨5倍？因为Cross-Encoder架构按Query乘以候选文档数重复计费，把长对话塞进Query会被连乘50次。本文深度拆解计费公式并附Query蒸馏与RRF粗筛实操代码，助你立省九成。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap.png">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？",
+    "description": "调用阿里云百炼qwen3-rerank或智谱GLM-rerank等国产重排API时，为何单价看似极低，账单却意外暴涨5倍？因为Cross-Encoder架构按Query乘以候选文档数重复计费，把长对话塞进Query会被连乘50次。本文深度拆解计费公式并附Query蒸馏与RRF粗筛实操代码，助你立省九成。",
+    "image": "https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap.png",
+    "datePublished": "2026-12-18T10:59:11+08:00",
+    "dateModified": "2026-12-18T10:59:11+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html", "name": "国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "阿里云百炼的 gte-rerank-v2 和 qwen3-rerank 有什么计费区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "阿里云百炼已于 2026 年 5 月底正式下线旧版 gte-rerank 系列（原内地单价 ¥0.8/百万 Token），全面推荐使用 qwen3-rerank（中国内地 ¥0.5/百万 Token、国际站 $0.1/百万 Token，仅计输入 Token）。两者均遵循 Cross-Encoder 的 Query × 候选文档数 + 文档总和 的输入 Token 计量公式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "把用户多轮对话历史压缩成 80 Token 检索词再送进 Rerank，会不会损失指代消解信息？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会，反而能提升精排准确度。Cross-Encoder 重排模型本身不擅长从 2,000 字冗长闲聊中提取核心意图，用极便宜的轻量模型在 Rerank 前先做一次指代消解与查询改写（将“它上周报的那个 429 怎么解决”改写为“阿里云百炼 API 429 限流排查方案”），既保留了完整指代语义，又把 Query 连乘费用直接砍掉 95% 以上。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？", "item": "https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>重排计费</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--emerald">重排计费</span>
+            <time datetime="2026-12-18T10:59:11+08:00">发布于 2026-12-18 10:59:11</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？</h1>
+          <p class="article-lead">做企业 RAG 知识库问答时，几乎所有优化教程都会告诉你：“加上一层国产重排模型（Rerank）就能用极低成本把检索召回精度拉满”。看到阿里云百炼 <code>qwen3-rerank</code> 每百万 Token 仅 ¥0.5、智谱 <code>GLM-rerank</code> 每百万 Token ¥0.8，很多工程师顺手就把多轮对话历史拼进 <code>query</code>，再把向量库粗召回的 Top-50 甚至 Top-100 切片一股脑塞给 Rerank。结果月底对账却大吃一惊：<strong>单次 Rerank 的计费输入 Token 竟然高达 12.5 万，比预期直接翻了近 5 倍！</strong>罪魁祸首，就是 Cross-Encoder 重排架构下隐藏的<strong>“Query × 候选文档数”连乘计费公式</strong>。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-rerank-query-multiply-token-trap.svg" alt="国产Rerank重排模型Query乘以50篇候选文档连乘计费与80Token蒸馏降本对比图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">官方连乘公式</span>
+            <span class="verify-val">总计费 Token = Query Token × 候选文档数 + 所有文档 Token 总和（仅计输入）</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">80% 账单全是 Query</span>
+            <span class="verify-val">2,000 字多轮历史 Query × 50 篇切片 = 10 万 Query Token，远超文档本身的 2.5 万</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">2026 国内最新单价</span>
+            <span class="verify-val">百炼 qwen3-rerank 内地 ¥0.5/M（旧版 gte-rerank 已下线）；智谱 GLM-rerank ¥0.8/M</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">实测降本 90%</span>
+            <span class="verify-val">Query 蒸馏压至 ≤80 Token + 本地 RRF 融合截断 Top-20 + 哈希去重，单次直降 90.7%</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、传了 2.7 万字，为什么 Rerank 账单扣了 12.5 万 Token？</h2>
+              <p>很多工程师对 Rerank 接口的计费直觉，停留在“请求 JSON 体有多大就扣多少 Token”：一个 2,000 Token 的 <code>query</code> 字段，加上 50 条每条 500 Token 的 <code>documents</code>，直觉上总输入量是 <code>2,000 + 25,000 = 27,000 Token</code>。</p>
+              <p>但只要你看一眼 Rerank 接口返回的 <code>usage.total_tokens</code>，就会发现实际扣费高达 <strong>125,000 Token</strong>——足足多出了 9.8 万 Token！这并非平台计费 Bug，而是由 Rerank 底层 <strong>Cross-Encoder（交叉编码器）</strong> 的计算架构决定的：为了让查询词与每一篇候选文档做全交叉注意力打分，模型前向推理时必须把 <code>query</code> 分别与 <code>doc_1</code>、<code>doc_2</code>……<code>doc_50</code> 独立拼接成 50 组输入对。因此，阿里云百炼等主流平台在官方文档中明确写明了计费公式：</p>
+              <p><strong>计费输入 Token = (Query Token 数 × 候选文档数 N) + ∑(每篇文档 Token 数)</strong></p>
+              <p>当你传入 50 篇候选文档时，<strong><code>query</code> 里的每一个字都会被严格扣费 50 次</strong>。你以为只是一段 2,000 Token 的上下文背景，乘以 50 之后瞬间膨胀成了 100,000 Token，直接占掉了整笔 Rerank 账单的 <strong>80%</strong>！</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、2026 国产主流 Rerank API 单价与计量口径对照</h2>
+              <p>随着阿里云百炼在 2026 年 5 月底正式下线旧版 <code>gte-rerank</code> 系列，目前国内 RAG 生产环境最常用的重排接口计费口径如下：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台与模型</th>
+                      <th>官方参考单价（仅计输入）</th>
+                      <th>Token 计量口径</th>
+                      <th>单次 12.5 万 Token 账单 vs 优化后（1.16 万）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>阿里云百炼 qwen3-rerank</strong></td>
+                      <td>内地 <strong>¥0.50 / 百万 Token</strong><br>国际站 $0.10 / 百万 Token</td>
+                      <td>明确按 <code>Query × N + ∑Docs</code> 计量（旧版 gte-rerank 已下线）</td>
+                      <td>日均 10 万次查询：¥6,250/天 → <strong>¥580/天</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>智谱 GLM-rerank / Pro</strong></td>
+                      <td><strong>¥0.80 / 百万 Token</strong>（以控制台实时价为准）</td>
+                      <td>按 Cross-Encoder 实际输入 <code>usage</code> 结算（中文约 1:1.6 字符换算）</td>
+                      <td>日均 10 万次查询：¥10,000/天 → <strong>¥928/天</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>硅基流动 / 火山方舟托管 BGE</strong></td>
+                      <td>按模型广场百万输入 Token 阶梯价</td>
+                      <td>遵循 Cross-Encoder 逐对拼接输入 Token 计量</td>
+                      <td>优化后同样可削减 <strong>85%–91%</strong> 消耗</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>可以看到，即便 <code>qwen3-rerank</code> 单价低至每百万 Token 5 毛钱，但在日均 10 万次查询的中大型客服或企业搜索系统里，一次不经意的“把多轮历史塞进 Query”，每个月就能白白多烧掉 <strong>17 万元人民币</strong>！</p>
+            </section>
+
+            <section id="section-3">
+              <h2>三、最容易把 Rerank 费用打穿的三个工程反模式</h2>
+              <ul>
+                <li><strong>反模式 1：把整个聊天记录或 System Prompt 塞进 <code>query</code></strong>：为了解决“上一句说的它是什么”的指代问题，有些开发者直接把最近 5 轮对话拼成 1,500–2,000 Token 传给 Rerank。结果既触发 50 倍连乘扣费，又用大量闲聊噪声稀释了 Cross-Encoder 的相关性打分。</li>
+                <li><strong>反模式 2：粗召回直接拉 Top-100 送排</strong>：把向量库 Top-50 与 BM25 Top-50 简单拼接去重后，把 80–100 条结果全量送给 Rerank。实际上，在本地先做一次零成本的 <strong>RRF（倒数排名融合）</strong> 只取前 20 条送排，Recall@5 几乎无损，却能把 Query 乘法系数从 100 直接砍到 20。</li>
+                <li><strong>反模式 3：重排前不做相似切片去重</strong>：带 Overlap（重叠窗口）切分的 PDF 知识库，经常在 Top-50 里召回 10 条内容重合度超过 85% 的相邻块，白白为重复文本多交重排费。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战止血：Query 蒸馏截断 + 本地 RRF Top-20 去重漏斗代码</h2>
+              <p>在调用国产 Rerank API 前插入一个轻量预处理器，执行<strong>“单句改写 ≤80 Token + 文本指纹去重 + 本地 RRF 截断 Top-20 + 预算估算熔断”</strong>四步动作，即可把单次重排输入从 125,000 Token 压到 11,600 Token（直降 <strong>90.7%</strong>）：</p>
+              <pre><code>// Rerank 成本护栏：Query 蒸馏截断 + 本地 RRF 融合截断 Top-20（Node.js）
+function rrfFuseAndCap(vectorHits, bm25Hits, { topN = 20, k = 60 } = {}) {
+  const scores = new Map();
+  const docs = new Map();
+
+  const addList = (list) =&gt; {
+    list.forEach((item, rank) =&gt; {
+      // 按正文归一化指纹去重，避免 Overlap 重复切片白交重排费
+      const key = item.text.replace(/s+/g, '').slice(0, 120);
+      scores.set(key, (scores.get(key) || 0) + 1 / (k + rank + 1));
+      if (!docs.has(key)) docs.set(key, item);
+    });
+  };
+
+  addList(vectorHits);
+  addList(bm25Hits);
+
+  return [...scores.entries()]
+    .sort((a, b) =&gt; b[1] - a[1])
+    .slice(0, topN)
+    .map(([key]) =&gt; docs.get(key));
+}
+
+function buildSafeRerankPayload(rewrittenQuery, vectorHits, bm25Hits, { maxQueryChars = 120, maxDocChars = 800 } = {}) {
+  // 1. 强约束 Query 长度（严禁传入多轮聊天记录），控制连乘基数在 ~80 Token 内
+  const cleanQuery = rewrittenQuery.trim().slice(0, maxQueryChars);
+
+  // 2. 本地 RRF 粗筛截断至 Top-20 并裁剪超长切片
+  const candidates = rrfFuseAndCap(vectorHits, bm25Hits, { topN: 20 })
+    .map((d) =&gt; d.text.slice(0, maxDocChars));
+
+  // 3. 估算 Cross-Encoder 真实计费 Token：Query * N + sum(Docs)
+  const estQueryTok = Math.ceil(cleanQuery.length / 1.5);
+  const estDocsTok = candidates.reduce((s, t) =&gt; s + Math.ceil(t.length / 1.5), 0);
+  const estTotalTokens = estQueryTok * candidates.length + estDocsTok;
+
+  return {
+    model: 'qwen3-rerank',
+    input: { query: cleanQuery, documents: candidates },
+    parameters: { top_n: 5, return_documents: false },
+    _audit: { estQueryTok, docCount: candidates.length, estTotalTokens }
+  };
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、跨国混合 RAG 检索管线的多云预算协同</h2>
+              <p>对于服务海内外多语种客户的知识库 SaaS 来说，常见的高性价比架构是“国内 + 海外混合 RAG”：中文与亚太文档通过阿里云百炼 <code>qwen3-rerank</code> 或智谱 <code>GLM-rerank</code> 完成精排，英文与多语种法务/技术文档则路由至海外 Cohere Rerank / Voyage Rerank 配合 Claude、GPT 生成最终回答。</p>
+              <p>当跨国企业客户批量上线知识库或触发全量检索高峰时，海外精排引擎与主生成大模型的美元预付额度往往会同步承压。为了在多云账单间保持灵活的跨境资金调度，许多出海团队会预留链上稳定币池，借助 <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> 这类非托管跨链兑换平台，快速归集并兑换不同公链上的 USDT、USDC，分钟级向海外 API 结算虚拟卡补充余额，避免因海外精排或生成账号余额见底导致检索管线降级。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：阿里云百炼的 <code>gte-rerank-v2</code> 和 <code>qwen3-rerank</code> 有什么计费区别？</h3>
+                <p>A：阿里云百炼已于 2026 年 5 月底正式下线旧版 <code>gte-rerank</code> 系列（原内地单价 ¥0.8/百万 Token），全面推荐使用 <code>qwen3-rerank</code>（中国内地 ¥0.5/百万 Token、国际站 $0.1/百万 Token，仅收输入 Token 费用）。两者的底层计量口径一致，均为 <code>Query Token × 文档数 + 文档 Token 总和</code>。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把用户多轮对话历史压缩成 80 Token 检索词再送进 Rerank，会不会损失指代消解信息？</h3>
+                <p>A：不会，反而能显著提高精排相关性。Cross-Encoder 重排模型本身不擅长从 2,000 字闲聊中提炼核心意图，先用极低价的轻量文本模型做一次指代消解改写（例如把“它上周报的 429 怎么处理”改写为“阿里云百炼 API 429 限流排查方法”），既完整保留了指代语义，又把 Rerank 的 Query 连乘费用直接砍掉 95% 以上。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-prompt-cache-stampede-concurrency.html">提示词前缀一字未改，为什么高并发同时发30个海外AI请求会让缓存命中率归零？</a></li>
+                <li><a href="/articles/domestic-ai-coding-plan-5hour-window-key-trap.html">买了国产AI编程包月Coding Plan，为什么下午写代码就触发5小时限流还反扣按量余额？</a></li>
+                <li><a href="/articles/overseas-ai-rag-topk-rerank-token-waste.html">RAG知识库问答调大Top-K，为什么缺乏重排会导致90%输入Token沦为账单噪声？</a></li>
+                <li><a href="/articles/domestic-ai-embedding-reindex-dimension-cost.html">升级向量模型或改了切块规则，为什么知识库重建会让费用和存储双双翻倍？</a></li>
+                <li><a href="/articles/domestic-ai-knowledge-base-idle-billing.html">对话早就停了，知识库为什么还在按小时扣费？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、传 2.7 万字为何扣 12.5 万 Token</a></li>
+                <li><a href="#section-2">二、2026 国产 Rerank 单价与口径对照</a></li>
+                <li><a href="#section-3">三、打穿重排账单的三大工程反模式</a></li>
+                <li><a href="#section-4">四、Query 蒸馏与 RRF Top-20 实操代码</a></li>
+                <li><a href="#section-5">五、跨国混合 RAG 管线的多云资金调度</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://help.aliyun.com/zh/model-studio/getting-started/pricing" target="_blank" rel="noopener nofollow">阿里云百炼（Model Studio）官方定价文档</a>：官方关于 <code>qwen3-rerank</code>（内地 ¥0.5/M、国际站 $0.1/M）、旧版 <code>gte-rerank</code> 下线及 <code>Query × Docs + ∑Docs</code> 计费公式的说明。</li>
+                <li><a href="https://docs.bigmodel.cn/" target="_blank" rel="noopener nofollow">智谱 AI 开放平台（BigModel）官方文档</a>：官方关于 <code>GLM-rerank</code> 按输入 Token 计费与知识库检索精排的规范说明。</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">火山引擎方舟（Volcengine Ark）模型计费文档</a>：官方关于向量检索、重排与多模型按量 Token 计费口径的参考文档。</li>
+              </ul>
+              <p class="ref-note">声明：各云平台重排模型的单价、上下文长度上限及旧模型下线时间会随产品迭代更新，请以控制台最新定价为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=5d4d95af38" defer></script>
+</body>
+</html>

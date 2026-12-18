@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061412"/>
+      <stop offset="55%" stop-color="#0b1f1c"/>
+      <stop offset="100%" stop-color="#071318"/>
+    </linearGradient>
+    <linearGradient id="roseCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="emCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#rbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="236" height="32" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+  <text x="182" y="59" text-anchor="middle" fill="#a7f3d0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">国产重排 API 计费公式</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">账单 = Query × 文档数 + 文档和：长查询连乘 50 倍</text>
+
+  <!-- LEFT PANEL: Naive 125,000 Tokens -->
+  <rect x="64" y="142" width="522" height="410" rx="18" fill="#1b121c" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="88" y="178" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">裸传历史对话 · 2,000 字长 Query × 50 篇候选文档</text>
+
+  <!-- Query node fanning out to 4 sample pairs -->
+  <rect x="88" y="216" width="152" height="114" rx="12" fill="#311322" stroke="#fb7185" stroke-width="1.3"/>
+  <text x="164" y="264" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="800">2,000 tok 长查询</text>
+  <text x="164" y="294" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="12">× 50 pairs</text>
+
+  <!-- Fan-out lines -->
+  <g stroke="#fb7185" stroke-width="2" opacity="0.85">
+    <line x1="240" y1="248" x2="292" y2="216"/>
+    <line x1="240" y1="264" x2="292" y2="256"/>
+    <line x1="240" y1="280" x2="292" y2="296"/>
+    <line x1="240" y1="296" x2="292" y2="336"/>
+  </g>
+
+  <!-- 4 Cross-Encoder pair pills -->
+  <rect x="292" y="198" width="270" height="32" rx="8" fill="#2a1420" stroke="#e11d48" stroke-width="1"/>
+  <text x="427" y="219" text-anchor="middle" fill="#ffe4e6" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 2,000] + [Doc #1: 500]</text>
+  <rect x="292" y="238" width="270" height="32" rx="8" fill="#2a1420" stroke="#e11d48" stroke-width="1"/>
+  <text x="427" y="259" text-anchor="middle" fill="#ffe4e6" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 2,000] + [Doc #2: 500]</text>
+  <rect x="292" y="278" width="270" height="32" rx="8" fill="#2a1420" stroke="#e11d48" stroke-width="1"/>
+  <text x="427" y="299" text-anchor="middle" fill="#ffe4e6" font-family="ui-monospace,Consolas,monospace" font-size="12">... repeated 48 more times ...</text>
+  <rect x="292" y="318" width="270" height="32" rx="8" fill="#2a1420" stroke="#e11d48" stroke-width="1"/>
+  <text x="427" y="339" text-anchor="middle" fill="#ffe4e6" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 2,000] + [Doc #50: 500]</text>
+
+  <!-- Math breakdown -->
+  <text x="88" y="384" fill="#fb7185" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">Query 重复扣 50 次 = 100,000 tok（占 80%）</text>
+  <text x="88" y="410" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">+ 50 篇候选切片（500 tok/篇）= 25,000 tok</text>
+
+  <!-- Bottom Total Pill (Bad) -->
+  <rect x="88" y="432" width="474" height="96" rx="14" fill="url(#roseCard)"/>
+  <text x="325" y="484" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="40" font-weight="900">125,000</text>
+  <text x="325" y="514" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">单次重排计费输入 Token</text>
+
+  <!-- RIGHT PANEL: Optimized 11,600 Tokens -->
+  <rect x="614" y="142" width="522" height="410" rx="18" fill="#0d2320" stroke="#10b981" stroke-width="1.6"/>
+  <text x="638" y="178" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">工程优化 · ≤80 Token 蒸馏查询 + 本地 RRF 截断 Top-20</text>
+
+  <rect x="638" y="216" width="152" height="114" rx="12" fill="#0c342b" stroke="#34d399" stroke-width="1.3"/>
+  <text x="714" y="264" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="800">≤80 tok 蒸馏词</text>
+  <text x="714" y="294" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="12">× 20 pairs</text>
+
+  <g stroke="#34d399" stroke-width="2" opacity="0.85">
+    <line x1="790" y1="252" x2="842" y2="224"/>
+    <line x1="790" y1="272" x2="842" y2="272"/>
+    <line x1="790" y1="292" x2="842" y2="320"/>
+  </g>
+
+  <rect x="842" y="206" width="270" height="36" rx="8" fill="#0d3129" stroke="#10b981" stroke-width="1"/>
+  <text x="977" y="229" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 80] + [RRF Top #1: 500]</text>
+  <rect x="842" y="254" width="270" height="36" rx="8" fill="#0d3129" stroke="#10b981" stroke-width="1"/>
+  <text x="977" y="277" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 80] + [RRF Top #2: 500]</text>
+  <rect x="842" y="302" width="270" height="36" rx="8" fill="#0d3129" stroke="#10b981" stroke-width="1"/>
+  <text x="977" y="325" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace,Consolas,monospace" font-size="12">[Q: 80] + [RRF Top #20: 500]</text>
+
+  <text x="638" y="384" fill="#34d399" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">Query 仅乘 20 次 = 1,600 tok（直降 98%）</text>
+  <text x="638" y="410" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">+ 20 篇去重精筛切片 = 10,000 tok</text>
+
+  <!-- Bottom Total Pill (Good) -->
+  <rect x="638" y="432" width="474" height="96" rx="14" fill="url(#emCard)"/>
+  <text x="875" y="484" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="40" font-weight="900">11,600</text>
+  <text x="875" y="514" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">单次立省 90.7% · 精度不降</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Alibaba Cloud qwen3-rerank &amp; Zhipu GLM-rerank Token Formula</text>
+</svg>

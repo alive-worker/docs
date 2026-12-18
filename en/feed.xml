@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Thu, 17 Dec 2026 10:11:28 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 10:59:11 +0800</lastBuildDate>
+    <item>
+      <title>Why Rerank APIs Multiply Your Query Tokens by Every Document</title>
+      <link>https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html</link>
+      <guid>https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html</guid>
+      <pubDate>Fri, 18 Dec 2026 10:59:11 +0800</pubDate>
+      <description>Cross-Encoder Rerank APIs like Alibaba qwen3-rerank bill Query Tokens x Document Count + Docs. Distill queries and cap candidates to cut spend by 80%.</description>
+    </item>
     <item>
       <title>Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede</title>
       <link>https://ponr.org/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html</link>

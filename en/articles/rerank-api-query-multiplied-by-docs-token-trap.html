@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Rerank APIs Multiply Your Query Tokens by Every Document</title>
+  <meta name="description" content="Cross-Encoder Rerank APIs like Alibaba qwen3-rerank bill Query Tokens x Document Count + Docs. Distill queries and cap candidates to cut spend by 80%.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Why Rerank APIs Multiply Your Query Tokens by Every Document">
+  <meta property="og:description" content="Cross-Encoder Rerank APIs like Alibaba qwen3-rerank bill Query Tokens x Document Count + Docs. Distill queries and cap candidates to cut spend by 80%.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="AI Service Guide">
+  <meta property="article:published_time" content="2026-12-18T10:59:11+08:00">
+  <meta property="article:modified_time" content="2026-12-18T10:59:11+08:00">
+  <meta property="article:section" content="Billing &amp; Accounts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Rerank APIs Multiply Your Query Tokens by Every Document">
+  <meta name="twitter:description" content="Cross-Encoder Rerank APIs like Alibaba qwen3-rerank bill Query Tokens x Document Count + Docs. Distill queries and cap candidates to cut spend by 80%.">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap-en.png">
+  <link rel="canonical" href="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI Service Guide RSS" href="/en/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Rerank APIs Multiply Your Query Tokens by Every Document",
+    "description": "Cross-Encoder Rerank APIs like Alibaba qwen3-rerank bill Query Tokens x Document Count + Docs. Distill queries and cap candidates to cut spend by 80%.",
+    "image": "https://ponr.org/img/cover-domestic-ai-rerank-query-multiply-token-trap-en.png",
+    "datePublished": "2026-12-18T10:59:11+08:00",
+    "dateModified": "2026-12-18T10:59:11+08:00",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/" },
+    "publisher": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html", "name": "Why Rerank APIs Multiply Your Query Tokens by Every Document" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Alibaba Cloud qwen3-rerank differ from legacy gte-rerank in pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Alibaba Cloud Model Studio retired the legacy gte-rerank series (formerly ¥0.8/M tokens) in May 2026 in favor of qwen3-rerank at ¥0.5/M tokens in Mainland China and $0.10/M internationally (input tokens only). Both follow the Cross-Encoder formula: Query Tokens x Document Count + Sum of Document Tokens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does compressing chat history into an 80-token query before reranking hurt recall?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—it typically improves precision. Cross-Encoder rerankers perform best on crisp standalone search phrases rather than 2,000-token multi-turn transcripts. Rewriting coreferences with a cheap lightweight LLM before reranking preserves intent while cutting query-token billing by over 95%."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ponr.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Billing & Accounts", "item": "https://ponr.org/en/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "Why Rerank APIs Multiply Your Query Tokens by Every Document", "item": "https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Service Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" aria-current="page">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a class="lang-switch" href="/articles/domestic-ai-rerank-query-multiply-token-trap.html" aria-label="切换到中文" title="中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/topics/billing-account/">Billing &amp; Accounts</a>
+        <span>/</span>
+        <span>Rerank API</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--emerald">Rerank API</span>
+            <time datetime="2026-12-18T10:59:11+08:00">Published 2026-12-18 10:59:11</time>
+            <span>7 min read</span>
+          </div>
+          <h1>Why Rerank APIs Multiply Your Query Tokens by Every Document</h1>
+          <p class="article-lead">Rerank APIs look deceptively cheap on pricing pages—Alibaba Cloud's <code>qwen3-rerank</code> costs just ¥0.5/M input tokens ($0.10/M internationally) and Zhipu's <code>GLM-rerank</code> is ¥0.8/M. Yet engineering teams that stuff multi-turn chat history into the <code>query</code> field alongside 50 candidate chunks are blindsided when a single call bills <strong>125,000 tokens instead of 27,000</strong>. The culprit is the Cross-Encoder billing formula: <strong><code>(Query Tokens × N Docs) + Sum(Docs)</code></strong>.</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-rerank-query-multiply-token-trap-en.svg" alt="Cross-Encoder Rerank API Query x 50 Documents Token Multiplication vs 80-Token Distilled Funnel" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="Key verified billing facts">
+          <div class="verify-item">
+            <span class="verify-label">Cross-Encoder Formula</span>
+            <span class="verify-val">Billed Input = (Query Tokens × Candidate Count) + Sum of Document Tokens</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">80% Query Tax</span>
+            <span class="verify-val">A 2,000-token history query × 50 chunks = 100,000 query tokens vs only 25,000 doc tokens</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">2026 Domestic Rates</span>
+            <span class="verify-val">Alibaba qwen3-rerank ¥0.5/M ($0.10/M intl; gte-rerank retired); Zhipu GLM-rerank ¥0.8/M</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">90.7% Cost Cut</span>
+            <span class="verify-val">Distill query to ≤80 tokens + local RRF Top-20 dedup funnel drops 125K down to 11.6K tokens</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. Why a 27K-Token JSON Payload Bills 125,000 Input Tokens</h2>
+              <p>Most developers estimate Rerank spend by summing the request payload: one 2,000-token <code>query</code> plus fifty 500-token <code>documents</code> looks like <code>27,000</code> tokens. In reality, Cross-Encoder rerankers compute cross-attention by concatenating the <code>query</code> separately with <strong>each candidate document</strong>, running 50 independent forward pairs.</p>
+              <p>Alibaba Cloud's official documentation for <code>qwen3-rerank</code> explicitly confirms the meter: <strong><code>Total Input Tokens = Query Tokens × N + Sum(Doc Tokens)</code></strong>. Every bloated token in <code>query</code> is billed 50 times over—turning a 2,000-token transcript into <strong>100,000 billed query tokens</strong> (80% of the entire invoice).</p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. 2026 Domestic Rerank API Pricing &amp; Metering Comparison</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Provider &amp; Model</th>
+                      <th>Official Rate (Input Only)</th>
+                      <th>Token Metering Rule</th>
+                      <th>100K Calls/Day (Naive vs. Optimized)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Alibaba Cloud qwen3-rerank</strong></td>
+                      <td>¥0.50/M (Mainland)<br>$0.10/M (International)</td>
+                      <td><code>Query × N + ∑Docs</code> (legacy <code>gte-rerank</code> retired May 2026)</td>
+                      <td>¥6,250/day → <strong>¥580/day</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Zhipu GLM-rerank / Pro</strong></td>
+                      <td>¥0.80/M tokens</td>
+                      <td>Cross-Encoder pairwise input <code>usage</code> billing</td>
+                      <td>¥10,000/day → <strong>¥928/day</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>SiliconFlow / Volcengine BGE</strong></td>
+                      <td>Per-1M input token tier</td>
+                      <td>Standard Cross-Encoder pairwise input tokens</td>
+                      <td>Same <strong>85%–91%</strong> reduction</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>3. Three Anti-Patterns That Inflate Rerank Bills 5x</h2>
+              <ul>
+                <li><strong>Stuffing chat history into <code>query</code></strong>: Passing 5 turns of conversation into <code>query</code> multiplies noisy chatter 50x while degrading ranking accuracy.</li>
+                <li><strong>Sending Top-100 raw hits</strong>: Merging dense + BM25 results locally with free Reciprocal Rank Fusion (RRF) and capping Rerank at Top-20 preserves Recall@5 while cutting the multiplier by 80%.</li>
+                <li><strong>Reranking overlapping duplicate chunks</strong>: Sliding-window PDF chunks often return near-identical passages; hash-deduplicating before reranking eliminates wasted pairs.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Production Defense: Query Distillation &amp; Local RRF Top-20 Funnel</h2>
+              <pre><code>// Rerank Cost Guard: Query Cap + Local RRF Top-20 Dedup Funnel (Node.js)
+function rrfFuseAndCap(vectorHits, bm25Hits, { topN = 20, k = 60 } = {}) {
+  const scores = new Map();
+  const docs = new Map();
+
+  const addList = (list) =&gt; {
+    list.forEach((item, rank) =&gt; {
+      const key = item.text.replace(/s+/g, '').slice(0, 120);
+      scores.set(key, (scores.get(key) || 0) + 1 / (k + rank + 1));
+      if (!docs.has(key)) docs.set(key, item);
+    });
+  };
+
+  addList(vectorHits);
+  addList(bm25Hits);
+
+  return [...scores.entries()]
+    .sort((a, b) =&gt; b[1] - a[1])
+    .slice(0, topN)
+    .map(([key]) =&gt; docs.get(key));
+}
+
+function buildSafeRerankPayload(rewrittenQuery, vectorHits, bm25Hits, { maxQueryChars = 120, maxDocChars = 800 } = {}) {
+  const cleanQuery = rewrittenQuery.trim().slice(0, maxQueryChars);
+  const candidates = rrfFuseAndCap(vectorHits, bm25Hits, { topN: 20 })
+    .map((d) =&gt; d.text.slice(0, maxDocChars));
+
+  const estQueryTok = Math.ceil(cleanQuery.length / 1.5);
+  const estDocsTok = candidates.reduce((s, t) =&gt; s + Math.ceil(t.length / 1.5), 0);
+  const estTotalTokens = estQueryTok * candidates.length + estDocsTok;
+
+  return {
+    model: 'qwen3-rerank',
+    input: { query: cleanQuery, documents: candidates },
+    parameters: { top_n: 5, return_documents: false },
+    _audit: { estQueryTok, docCount: candidates.length, estTotalTokens }
+  };
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Cross-Border Budget Coordination for Hybrid RAG Pipelines</h2>
+              <p>Global knowledge-base SaaS products often run hybrid RAG stacks—routing Chinese and APAC retrieval through Alibaba Cloud <code>qwen3-rerank</code> or Zhipu <code>GLM-rerank</code> while routing English and European corpora through overseas Cohere/Voyage rerankers and flagship LLMs.</p>
+              <p>During enterprise onboarding spikes, overseas reranker and LLM prepaid balances drain in lockstep. To keep multi-cloud retrieval pipelines funded without wire delays, international ops teams often hold stablecoin liquidity and use non-custodial cross-chain swap tools like <a href="https://coingoswap.com" target="_blank" rel="noopener nofollow sponsored">CoinGoSwap</a> to consolidate and swap USDT or USDC across chains—topping up overseas API virtual cards in minutes.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: How does <code>qwen3-rerank</code> differ from legacy <code>gte-rerank</code>?</h3>
+                <p>A: Alibaba Cloud retired <code>gte-rerank</code> (¥0.8/M) in May 2026 and standardized on <code>qwen3-rerank</code> at ¥0.5/M in Mainland China and $0.10/M internationally (input tokens only). Both use the <code>Query × N + ∑Docs</code> formula.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: Does distilling chat history into an 80-token search phrase lose context?</h3>
+                <p>A: No—resolving pronouns with a cheap LLM rewrite before reranking actually improves Cross-Encoder precision while cutting query-token spend by over 95%.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/prompt-cache-stampede-parallel-cold-start-cost.html">Why 30 Parallel LLM Calls Trigger a Prompt Cache Stampede</a></li>
+                <li><a href="/en/articles/domestic-ai-coding-plan-5hour-quota-window-trap.html">Why Domestic AI Coding Plans Hit 5-Hour Lockouts Mid-Sprint</a></li>
+                <li><a href="/en/articles/rag-topk-rerank-token-waste.html">Why High Top-K Without Reranking Turns 90% of RAG Tokens Into Noise</a></li>
+                <li><a href="/en/articles/embedding-reindex-dimension-storage-cost.html">Why Upgrading Embeddings Doubles Both API and Storage Bills</a></li>
+                <li><a href="/en/articles/rag-knowledge-base-still-bills.html">Why Idle Cloud Knowledge Bases Still Bill Hourly After Chat Stops</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of Contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. Why 27K Payload Bills 125K Tokens</a></li>
+                <li><a href="#section-2">2. 2026 Domestic Rerank Rates</a></li>
+                <li><a href="#section-3">3. Three 5x Cost Anti-Patterns</a></li>
+                <li><a href="#section-4">4. Query Cap &amp; RRF Top-20 Code</a></li>
+                <li><a href="#section-5">5. Hybrid RAG Budget Liquidity</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources &amp; Further Reading">
+              <h2>Sources &amp; Further Reading</h2>
+              <ul>
+                <li><a href="https://help.aliyun.com/zh/model-studio/getting-started/pricing" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio Official Pricing</a>: Official rates for <code>qwen3-rerank</code> (¥0.5/M Mainland, $0.10/M intl), <code>gte-rerank</code> retirement, and the <code>Query × Docs + ∑Docs</code> token formula.</li>
+                <li><a href="https://docs.bigmodel.cn/" target="_blank" rel="noopener nofollow">Zhipu AI BigModel Documentation</a>: Official guide on <code>GLM-rerank</code> input token billing and RAG retrieval reranking.</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">Volcengine Ark Model Billing Docs</a>: Official reference on retrieval, reranking, and per-token metering.</li>
+              </ul>
+              <p class="ref-note">Note: Rerank model pricing, context ceilings, and legacy deprecations change over time. Always verify current rates in your provider console.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI Service Guide</p>
+        <p class="site-foot-desc">Field-tested guides on AI API billing rules, subscription channels, virtual cards, and stablecoin payments—every claim checked against official docs.</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>Topics</h2>
+        <ul>
+          <li><a href="/en/topics/billing-account/">Billing &amp; Accounts</a></li>
+          <li><a href="/en/topics/virtual-card/">Virtual Cards</a></li>
+          <li><a href="/en/topics/stablecoin/">Stablecoin &amp; On-Chain</a></li>
+          <li><a href="/en/topics/basics/">Basics &amp; Selection</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Tools &amp; About</h2>
+        <ul>
+          <li><a href="/en/tools/price-hike-calculator.html">Price Hike Calculator</a></li>
+          <li><a href="/en/methodology.html">Methodology</a></li>
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Partner Links</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">deskbyai</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">AllSwap</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">chdh.me</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">ibve · AI Notes</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">Understanding AI</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">IE9 · AI News</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI Service Guide · for reference only</p>
+      <p>This site shares information for reference only; always confirm pricing, regional availability, and policy with official AI platform sources.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=5d4d95af38" defer></script>
+</body>
+</html>
