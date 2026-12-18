@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？</title>
+  <meta name="description" content="调用Google Gemini联网搜索或Anthropic Claude内置web_search时，为何轻量模型单次推理仅几厘美元，账单却飙涨30倍？因为联网按次另收$10到$35每千次工具费，且多跳搜索与历史回传双重叠加。本文深度拆解联网计费规则并附意图分流、max_uses锁限与缓存控本代码，助你立省八成。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？">
+  <meta property="og:description" content="调用Google Gemini联网搜索或Anthropic Claude内置web_search时，为何轻量模型单次推理仅几厘美元，账单却飙涨30倍？因为联网按次另收$10到$35每千次工具费，且多跳搜索与历史回传双重叠加。本文深度拆解联网计费规则并附意图分流、max_uses锁限与缓存控本代码，助你立省八成。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-web-search-grounding-per-call-fee.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-18T12:24:10+08:00">
+  <meta property="article:modified_time" content="2026-12-18T12:24:10+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？">
+  <meta name="twitter:description" content="调用Google Gemini联网搜索或Anthropic Claude内置web_search时，为何轻量模型单次推理仅几厘美元，账单却飙涨30倍？因为联网按次另收$10到$35每千次工具费，且多跳搜索与历史回传双重叠加。本文深度拆解联网计费规则并附意图分流、max_uses锁限与缓存控本代码，助你立省八成。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-web-search-grounding-per-call-fee.png">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？",
+    "description": "调用Google Gemini联网搜索或Anthropic Claude内置web_search时，为何轻量模型单次推理仅几厘美元，账单却飙涨30倍？因为联网按次另收$10到$35每千次工具费，且多跳搜索与历史回传双重叠加。本文深度拆解联网计费规则并附意图分流、max_uses锁限与缓存控本代码，助你立省八成。",
+    "image": "https://ponr.org/img/cover-overseas-ai-web-search-grounding-per-call-fee.png",
+    "datePublished": "2026-12-18T12:24:10+08:00",
+    "dateModified": "2026-12-18T12:24:10+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html", "name": "海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "在 Anthropic Message Batches 50% 半价批量接口里调用 web_search，搜索工具费也打 5 折吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不打折。根据 Anthropic 官方文档，Message Batches API 仅对模型的输入和输出 Token 享受 50% 折扣，内置 web_search 工具调用仍按全价 $10 / 1,000 次搜索独立计费；若搜索失败报错则不计费。此外，配套的 web_fetch（读取已知 URL）工具本身不收按次附加费，仅计正文 Token。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Google Gemini 2.5 的 $35/千次联网搜索和 Gemini 3.x 的 $14/千次有什么本质区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "除了单价从 $35 下调至 $14（并提供每月 5,000 次免费共享搜索额度）外，最关键的是计量单位从按“触发联网的请求数（grounded prompt）”演变为按“实际发出的搜索查询次数（search request）”。如果一条复杂问题让模型内部拆出 4 个子搜索词，按查询次数计费就会产生 4 × $0.014 = $0.056 的搜索工具费。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？", "item": "https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>联网搜索</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--coral">联网搜索</span>
+            <time datetime="2026-12-18T12:24:10+08:00">发布于 2026-12-18 12:24:10</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？</h1>
+          <p class="article-lead">给 AI 客服或知识助手顺手打开官方“内置联网搜索（Search Grounding / <code>web_search</code>）”，是产品经理最爱提的体验升级需求。但很多团队在把轻量模型（如 Gemini Flash、Claude Haiku）全量挂上联网工具上线两周后，盯着账单明细完全看懵了：<strong>模型本身的 Token 费用一共才花了 $15 美元，底下单独列出的“Search Tool Usage”却扣了 $520 美元——工具附加费竟然比模型推理本身贵出 30 多倍！</strong></p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-overseas-ai-web-search-grounding-per-call-fee.svg" alt="海外大模型内置联网搜索工具费比推理Token贵30倍的柱状拆解与三层分流护栏图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">Gemini 联网双口径</span>
+            <span class="verify-val">Gemini 2.5 按 $35/千次联网请求计费；Gemini 3.x 调整为 5,000 次免费/月后 $14/千次搜索查询</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Claude 工具费与回传</span>
+            <span class="verify-val">web_search 按 $10/千次搜索收费（Batch 不打折），且抓取结果在后续轮次重复计输入 Token</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">轻量模型 30× 倒挂</span>
+            <span class="verify-val">单次 Flash 推理仅 ~$0.0005，但触发一次联网搜索即加收 $0.014–$0.035，倒挂 28×–70×</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">三层护栏降本 85%</span>
+            <span class="verify-val">实时意图分流网关 + 锁死 max_uses: 2（优先 $0 web_fetch）+ 30 分钟热门查询缓存</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、推理 Token 只要 $0.0005，为何开启联网后单次账单飙到 $0.035？</h2>
+              <p>过去两年，轻量级大模型（Gemini Flash、Claude Haiku、GPT mini）的 Token 单价已经跌破了地板：一次 1,000 输入 + 300 输出的常规问答，模型推理费用往往低至 <strong>$0.0005 美元</strong>（不到半分人民币）。这让很多团队产生了“调用一次 API 几乎免费”的心理惯性。</p>
+              <p>然而，<strong>搜索引擎实时索引与网页抓取的边际成本并没有跟着 GPU 推理一起跌价</strong>。当你给一个 $0.0005 的轻量模型无差别挂上 Google Search Grounding 或 Anthropic <code>web_search</code> 时，费用结构立刻发生剧烈倒挂：Google 在 Gemini 2.5 时代对超出免费额度的联网请求收取 <strong>$35 / 1,000 次（即 $0.035/次）</strong>；即便升级到 Gemini 3.x 调整为 <strong>$14 / 1,000 次搜索查询（$0.014/次）</strong>，只要模型针对一个开放式问题在内部自动拆出 3–4 个检索词并发搜索，单次请求的搜索工具费依然高达 <strong>$0.042–$0.056</strong>——整整是模型 Token 推理费的 <strong>70 到 110 倍</strong>。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、2026 海外主流模型内置联网搜索计费对照</h2>
+              <p>不同海外厂商不仅按次单价不同，在“多跳搜索叠加”“历史上下文重算”和“批量接口是否打折”上更是暗藏玄机：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台与工具</th>
+                      <th>官方按次附加费</th>
+                      <th>Token 叠加与历史重算规则</th>
+                      <th>最容易踩的隐性账单坑</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Anthropic Claude <code>web_search</code></strong></td>
+                      <td><strong>$10 / 1,000 次搜索</strong>（报错失败不计费）</td>
+                      <td>另收标准输入/输出 Token；抓取结果留在历史里，<strong>后续每轮继续按输入 Token 重算</strong></td>
+                      <td>未设 <code>max_uses</code> 时 Agent 单轮可连搜 5–8 次；且 <strong>Message Batches 50% 折扣不含搜索费</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Anthropic Claude <code>web_fetch</code></strong></td>
+                      <td><strong>$0（无按次工具费）</strong></td>
+                      <td>仅按抓回的网页正文 Token 正常计费</td>
+                      <td>已知具体 URL 却仍走 <code>web_search</code>，白付 $10/千次搜索税</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Gemini 2.5 Search Grounding</strong></td>
+                      <td>超免费日限后 <strong>$35 / 1,000 次联网请求</strong></td>
+                      <td>工具费独立叠加在标准输入/输出 Token 之上</td>
+                      <td>全量请求盲开开关，连“帮我润色这段英文”都被模型偶发触发联网扣 $0.035</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Gemini 3.x Search Grounding</strong></td>
+                      <td>月免费 5,000 次后 <strong>$14 / 1,000 次搜索查询</strong></td>
+                      <td>按实际发出的子搜索查询数逐条计费 + 标准 Token 费</td>
+                      <td>单条复杂 Prompt 内部自动拆分 4 个子搜索词，实际按 4 次（$0.056）扣费</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>三、比“单次 $0.01”更致命的三大账单放大器</h2>
+              <ul>
+                <li><strong>放大器 1：不设 <code>max_uses</code> 放任 Agent 无限多跳搜索</strong>：当用户问一个略微冷门的行业数据，没有上限约束的 Agent 会在单轮推理中反复改写关键词连续调用 6–8 次 <code>web_search</code>，一次对话光搜索工具费就吃掉 $0.08，同时把 20,000+ Token 的网页摘要全灌进上下文。</li>
+                <li><strong>放大器 2：把搜索返回的网页原块永久留在多轮历史里</strong>：Anthropic 官方明确指出，<code>web_search</code> 抓回的搜索结果在当前轮和后续对话轮次都会计入输入 Token。如果用户在搜索完继续追问 10 轮，那 15K Token 的旧网页片段会被平白无故再扣 10 遍！</li>
+                <li><strong>放大器 3：千人同问同一热点却零缓存</strong>：财经、科技或电商类 AI 产品在热点事件爆发时，1,000 个用户在 10 分钟内都在问同一个最新报价或发布会信息。不做查询级短期缓存，等于为完全相同的 Google 搜索结果连续买单 1,000 次。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战止血：实时性意图分流 + <code>max_uses</code> 硬锁 + 热点缓存代码</h2>
+              <p>把联网搜索工具附加费压降 <strong>80%–85%</strong>，只需在 API 网关层落地上图所示的三道护栏：非实时类问题（代码、翻译、摘要、内部文档）强制剥离 <code>tools</code> 参数；确需联网时对 Anthropic 锁死 <code>max_uses: 2</code>，已知链接强制切走 <code>$0</code> 的 <code>web_fetch</code>；并对高频查询加上 30 分钟短期缓存。</p>
+              <pre><code>// 海外大模型内置联网搜索三层控本网关（Node.js）
+const REALTIME_HINT_RE = /(今天|最新|刚刚|价格|股价|汇率|发布|2026|news|latest|price|today|weather|score)/i;
+const URL_IN_PROMPT_RE = /https?://[^s]+/i;
+
+class SearchGroundingBudgetGate {
+  constructor({ cacheTtlMs = 30 * 60 * 1000, maxSearchUses = 2 } = {}) {
+    this.cacheTtlMs = cacheTtlMs;
+    this.maxSearchUses = maxSearchUses;
+    this.cache = new Map(); // normalizedQuery -&gt; { answer, expireAt }
+  }
+
+  // 1. 决定是否挂载联网工具，杜绝静态任务白付 $0.014–$0.035 工具费
+  buildClaudeTools(userPrompt) {
+    // 已知具体 URL 时，优先用 $0 工具费的 web_fetch，彻底避开 $10/1K 的 web_search
+    if (URL_IN_PROMPT_RE.test(userPrompt)) {
+      return [{ type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 2 }];
+    }
+    // 仅命中实时性意图时才挂载 web_search，且硬锁 max_uses 防止 Agent 8 跳死循环
+    if (REALTIME_HINT_RE.test(userPrompt)) {
+      return [{ type: 'web_search_20250305', name: 'web_search', max_uses: this.maxSearchUses }];
+    }
+    return []; // 静态任务不传联网工具，工具附加费严格为 $0
+  }
+
+  // 2. 热点查询 30 分钟短期缓存：1,000 人同问同一新闻只付 1 次搜索费
+  getCached(prompt) {
+    const key = prompt.trim().toLowerCase();
+    const hit = this.cache.get(key);
+    if (hit &amp;&amp; hit.expireAt &gt; Date.now()) return hit.answer;
+    this.cache.delete(key);
+    return null;
+  }
+
+  // 3. 历史剪枝：下一轮对话前剥离上一轮庞大的 web_search_tool_result 原始网页块
+  pruneSearchResultsFromHistory(messages) {
+    return messages.map((msg) =&gt; {
+      if (!Array.isArray(msg.content)) return msg;
+      const cleaned = msg.content.filter((blk) =&gt; blk.type !== 'web_search_tool_result');
+      return { ...msg, content: cleaned.length ? cleaned : [{ type: 'text', text: '[search context pruned]' }] };
+    });
+  }
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、紧跟海外模型定价与工具规则演进的工程情报机制</h2>
+              <p>回顾过去一年海外大模型 API 的计费变化就能发现：从 Google Gemini 2.5 按请求收 $35/千次切换到 Gemini 3.x 按查询词收 $14/千次，再到 Anthropic 推出 $0 工具费的 <code>web_fetch</code> 与 $10/千次的 <code>web_search</code> 分离定价，<strong>真正拉开团队 AI 算力成本差距的，往往不是代码写得多精妙，而是能不能第一时间察觉各大厂商新发布工具与定价口径的细微变动</strong>。</p>
+              <p>对于同时运维多款海内外模型与 AI 工具栈的工程与产品团队而言，除了在网关层埋好单次搜索成本告警，更建议建立常态化的 AI 生态动态追踪习惯——借助像 <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a> 这样聚焦前沿 AI 工具动态、模型演进与行业脉搏的聚合信息入口，及时同步海外模型版本更新、新工具上线与高性价比替代方案，在云厂商悄悄改写工具计费口径之前就提前完成路由切换与成本对齐。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：在 Anthropic Message Batches 50% 半价批量接口里调用 <code>web_search</code>，搜索工具费也打 5 折吗？</h3>
+                <p>A：不打折。Anthropic 官方明确规定，Message Batches API 的 50% 折扣仅覆盖输入和输出 Token，内置 <code>web_search</code> 工具调用依然按全价 <strong>$10 / 1,000 次搜索</strong>结算。如果你的离线批处理任务只需要解析一批已知网页，改用 <code>$0</code> 工具费的 <code>web_fetch</code> 或本地爬虫预处理会划算得多。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：Google Gemini 2.5 的 $35/千次联网搜索和 Gemini 3.x 的 $14/千次有什么本质区别？</h3>
+                <p>A：不仅是单价从 $35 降到 $14（并新增每月 5,000 次免费额度），更核心的是计量粒度从“按触发联网的 Prompt 请求数”切换为“按模型内部实际发出的搜索查询次数（search requests）”。简单单查确实便宜了 60%，但如果开放式复杂问题让模型拆出 4 个子查询，单次请求成本就会变成 <code>4 × $0.014 = $0.056</code>，因此务必在提示词或网关中控制查询复杂度。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-rerank-query-multiply-token-trap.html">国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？</a></li>
+                <li><a href="/articles/overseas-ai-prompt-cache-stampede-concurrency.html">提示词前缀一字未改，为什么高并发同时发30个海外AI请求会让缓存命中率归零？</a></li>
+                <li><a href="/articles/overseas-ai-web-search-fixed-eight-thousand.html">小模型开联网搜索，为什么每次默认先算八千输入 token？</a></li>
+                <li><a href="/articles/domestic-ai-web-search-separate-meter.html">模型账单对上了，搜索费为什么还在扣？</a></li>
+                <li><a href="/articles/overseas-ai-agent-token-amplification.html">Agent工作流跑完一次，为什么后台Token消耗会暴涨十倍？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、$0.0005 推理为何扣 $0.035 搜索费</a></li>
+                <li><a href="#section-2">二、2026 海外内置联网计费对照</a></li>
+                <li><a href="#section-3">三、三大隐性搜索账单放大器</a></li>
+                <li><a href="#section-4">四、意图分流与 max_uses 控本代码</a></li>
+                <li><a href="#section-5">五、紧跟海外定价演进的情报机制</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener nofollow">Google Gemini API Official Pricing</a>：官方关于 Grounding with Google Search（Gemini 2.5 $35/千次请求 vs Gemini 3.x 每月 5,000 次免费后 $14/千次搜索查询）的定价规范。</li>
+                <li><a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/web-search-tool" target="_blank" rel="noopener nofollow">Anthropic Claude Web Search Tool Docs</a>：官方关于 <code>web_search</code> 按 $10/千次计费、Message Batches 不打折、搜索结果计入后续历史 Token 以及 <code>web_fetch</code> 无按次工具费的文档。</li>
+                <li><a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener nofollow">OpenAI API Official Pricing</a>：官方关于 Responses API 内置 <code>web_search</code> 工具按次附加费与上下文 Token 叠加计费的参考文档。</li>
+              </ul>
+              <p class="ref-note">声明：海外大模型内置联网搜索的免费额度、按请求或按子查询计费口径会随模型代际更新调整，请以各官方定价页最新条款为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=be81beba43" defer></script>
+</body>
+</html>

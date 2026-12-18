@@ -6,6 +6,24 @@
     <lastmod>2026-12-05T19:06:27+08:00</lastmod>
   </url>
                 <url>
+    <loc>https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
+  </url>
+  <url>
+    <loc>https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html"/>
+  </url>
+  <url>
     <loc>https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

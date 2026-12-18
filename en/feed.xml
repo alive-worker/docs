@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Fri, 18 Dec 2026 10:59:11 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 12:24:10 +0800</lastBuildDate>
+    <item>
+      <title>Why LLM Web Search Tool Fees Cost 30x More Than Tokens</title>
+      <link>https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html</link>
+      <guid>https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:24:10 +0800</pubDate>
+      <description>Gemini Search Grounding ($14-$35/1K) and Claude web_search ($10/1K) cost 30x more than cheap LLM tokens, plus multi-hop loops. Gate searches to cut 80%.</description>
+    </item>
     <item>
       <title>Why Rerank APIs Multiply Your Query Tokens by Every Document</title>
       <link>https://ponr.org/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html</link>

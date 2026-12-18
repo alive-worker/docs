@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Fri, 18 Dec 2026 10:59:11 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 12:24:10 +0800</lastBuildDate>
+    <item>
+      <title>海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？</title>
+      <link>https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html</link>
+      <guid>https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:24:10 +0800</pubDate>
+      <description>调用Google Gemini联网搜索或Anthropic Claude内置web_search时，为何轻量模型单次推理仅几厘美元，账单却飙涨30倍？因为联网按次另收$10到$35每千次工具费，且多跳搜索与历史回传双重叠加。本文深度拆解联网计费规则并附意图分流、max_uses锁限与缓存控本代码，助你立省八成。</description>
+    </item>
     <item>
       <title>国产重排模型Rerank单价极低，为什么把对话历史塞进Query会让Token直接翻5倍？</title>
       <link>https://ponr.org/articles/domestic-ai-rerank-query-multiply-token-trap.html</link>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140b12"/>
+      <stop offset="55%" stop-color="#1b1220"/>
+      <stop offset="100%" stop-color="#0f1524"/>
+    </linearGradient>
+    <linearGradient id="coralBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="orangeBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="saveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#wbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="224" height="32" rx="16" fill="#4c0519" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="176" y="59" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">内置联网搜索工具费拆解</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">模型推理只花 $0.0005，联网工具费却扣 $0.035（70×）</text>
+
+  <!-- LEFT PANEL: Bar Chart -->
+  <rect x="64" y="142" width="600" height="410" rx="18" fill="#1a1526" stroke="#475569" stroke-width="1.4"/>
+  <text x="90" y="178" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">1. 轻量模型单次请求成本解剖（Flash / Haiku 档）</text>
+
+  <!-- Baseline -->
+  <line x1="90" y1="446" x2="638" y2="446" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Bar 1: Token Cost $0.0005 (tiny sliver!) -->
+  <rect x="116" y="438" width="90" height="8" rx="3" fill="#38bdf8"/>
+  <text x="161" y="426" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800">$0.0005</text>
+  <text x="161" y="472" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700">模型推理 Token</text>
+
+  <!-- Bar 2: Gemini 2.5 Grounding $0.035 -->
+  <rect x="246" y="294" width="90" height="152" rx="8" fill="url(#orangeBar)"/>
+  <text x="291" y="282" text-anchor="middle" fill="#fdba74" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">$0.035</text>
+  <text x="291" y="376" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="900">70×</text>
+  <text x="291" y="472" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700">Gemini 2.5 联网</text>
+
+  <!-- Bar 3: Claude 5-Hop $0.050 -->
+  <rect x="376" y="238" width="90" height="208" rx="8" fill="url(#coralBar)"/>
+  <text x="421" y="226" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">$0.050</text>
+  <text x="421" y="346" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="900">100×</text>
+  <text x="421" y="472" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700">Claude 5 跳搜索</text>
+
+  <!-- Bar 4: Gemini 3.x x4 queries $0.056 -->
+  <rect x="506" y="214" width="90" height="232" rx="8" fill="url(#coralBar)"/>
+  <text x="551" y="202" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">$0.056</text>
+  <text x="551" y="336" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="900">112×</text>
+  <text x="551" y="472" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700">Gemini 3.x ×4 词</text>
+
+  <!-- Bottom warning strip -->
+  <rect x="90" y="494" width="548" height="38" rx="10" fill="#2d121d" stroke="#e11d48" stroke-width="1"/>
+  <text x="364" y="518" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">注意：Batch 批量接口仅 Token 半价，$10/千次搜索费不打折！</text>
+
+  <!-- RIGHT PANEL: 3-Layer Gate -->
+  <rect x="688" y="142" width="448" height="410" rx="18" fill="#0d2320" stroke="#10b981" stroke-width="1.6"/>
+  <text x="714" y="178" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">2. 三层联网搜索控本护栏</text>
+
+  <rect x="714" y="198" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="226" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">01 · 实时性意图分流网关</text>
+  <text x="734" y="252" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">翻译/代码/总结静默关联网（$0）</text>
+
+  <rect x="714" y="280" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="308" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">02 · 锁死 max_uses: 2 + 优先 $0 web_fetch</text>
+  <text x="734" y="334" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">拦截 8 跳死循环 + 清理历史网页块</text>
+
+  <rect x="714" y="362" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="390" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">03 · 热门检索 30 分钟共享缓存</text>
+  <text x="734" y="416" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">千人同问热点只付 1 次搜索费</text>
+
+  <rect x="714" y="446" width="396" height="84" rx="14" fill="url(#saveGrad)"/>
+  <text x="912" y="492" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="38" font-weight="900">-85%</text>
+  <text x="912" y="518" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">联网工具附加费直降</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Google Gemini Search Grounding &amp; Anthropic web_search Billing</text>
+</svg>

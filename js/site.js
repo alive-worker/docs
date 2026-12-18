@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/overseas-ai-web-search-grounding-per-call-fee.html': '2026-12-18 12:24:10',
+    '/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html': '2026-12-18 12:24:10',
     '/articles/domestic-ai-rerank-query-multiply-token-trap.html': '2026-12-18 10:59:11',
     '/en/articles/rerank-api-query-multiplied-by-docs-token-trap.html': '2026-12-18 10:59:11',
     '/articles/overseas-ai-prompt-cache-stampede-concurrency.html': '2026-12-17 10:11:28',
