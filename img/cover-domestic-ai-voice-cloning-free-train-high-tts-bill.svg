@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="vcbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140e08"/>
+      <stop offset="55%" stop-color="#1c1510"/>
+      <stop offset="100%" stop-color="#0f1520"/>
+    </linearGradient>
+    <linearGradient id="ambBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="redBar2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="grnBox" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#vcbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="224" height="32" rx="16" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="176" y="59" text-anchor="middle" fill="#fde68a" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">国产声音复刻 API 计费拆解</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">音色创建 ¥0，百万字符合成价差却达 8×（¥150 vs ¥1,200）</text>
+
+  <!-- LEFT PANEL: Horizontal Bar Spread -->
+  <rect x="64" y="142" width="600" height="410" rx="18" fill="#1b1815" stroke="#57534e" stroke-width="1.4"/>
+  <text x="90" y="178" fill="#fde68a" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">1. 主流国产声音复刻百万字符合成单价对照</text>
+
+  <!-- Row 1: ¥150 (width=62px) -->
+  <text x="90" y="218" fill="#e2e8f0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">百炼 CosyVoice-v3.5-plus</text>
+  <rect x="90" y="228" width="68" height="28" rx="6" fill="#10b981"/>
+  <text x="170" y="247" fill="#6ee7b7" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">¥150 / 1M (1.0×)</text>
+
+  <!-- Row 2: ¥200 (width=90px) -->
+  <text x="90" y="286" fill="#e2e8f0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">百炼 CosyVoice-v3-plus / v2</text>
+  <rect x="90" y="296" width="90" height="28" rx="6" fill="url(#ambBar)"/>
+  <text x="192" y="315" fill="#fde68a" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">¥200 / 1M (1.3×)</text>
+
+  <!-- Row 3: ¥800 (width=340px) -->
+  <text x="90" y="354" fill="#e2e8f0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">豆包声音复刻 2.0（参考低档）</text>
+  <rect x="90" y="364" width="340" height="28" rx="6" fill="url(#redBar2)"/>
+  <text x="442" y="383" fill="#fdba74" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="800">¥800 / 1M (5.3×)</text>
+
+  <!-- Row 4: ¥1,200 (width=470px) -->
+  <text x="90" y="422" fill="#e2e8f0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">豆包声音复刻 2.0（参考高档）</text>
+  <rect x="90" y="432" width="465" height="28" rx="6" fill="url(#redBar2)"/>
+  <text x="546" y="451" text-anchor="end" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="900">¥1,200 / 1M (8.0×)</text>
+
+  <!-- Warning Strip -->
+  <rect x="90" y="492" width="548" height="40" rx="10" fill="#2d1418" stroke="#f43f5e" stroke-width="1"/>
+  <text x="364" y="517" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="700">隐性坑：1 个月字符包过期作废 + Markdown 符号照常计字 + 闲置音色占配额</text>
+
+  <!-- RIGHT PANEL: 3-Step Shield -->
+  <rect x="688" y="142" width="448" height="410" rx="18" fill="#0d2320" stroke="#10b981" stroke-width="1.6"/>
+  <text x="714" y="178" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">2. 语音合成降本三步护栏</text>
+
+  <rect x="714" y="198" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="226" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">01 · SHA-256 文本音频缓存（OSS/CDN）</text>
+  <text x="734" y="252" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">高频欢迎语与 FAQ 零重复合成（省 50%+）</text>
+
+  <rect x="714" y="280" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="308" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">02 · 合成前强洗 Markdown / URL / 换行</text>
+  <text x="734" y="334" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">剔除无效符号，字符账单直接瘦身 20%</text>
+
+  <rect x="714" y="362" width="396" height="70" rx="12" fill="#12342e" stroke="#34d399" stroke-width="1.1"/>
+  <text x="734" y="390" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">03 · 分层音色路由 + 30 天闲置音色清理</text>
+  <text x="734" y="416" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13">核心开场走高保真 · 长文播报走 v3.5-plus</text>
+
+  <rect x="714" y="446" width="396" height="84" rx="14" fill="url(#grnBox)"/>
+  <text x="912" y="492" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="38" font-weight="900">-80%</text>
+  <text x="912" y="518" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">声音复刻综合月账单直降</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Alibaba Cloud CosyVoice &amp; Volcengine Doubao Voice Cloning 2.0</text>
+</svg>

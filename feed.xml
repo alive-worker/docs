@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Fri, 18 Dec 2026 12:24:10 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 10:27:21 +0800</lastBuildDate>
+    <item>
+      <title>国产AI声音复刻API创建音色免费，为什么正式合成语音时账单反比大模型贵5倍？</title>
+      <link>https://ponr.org/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html</guid>
+      <pubDate>Mon, 21 Dec 2026 10:27:21 +0800</pubDate>
+      <description>接入阿里云百炼CosyVoice或火山引擎豆包声音复刻2.0时，为何上传10秒音频创建音色免费，批量合成后账单却比文本大模型贵出5倍？因为不同平台百万字符单价相差高达8倍，且存在重复合成、Markdown符号计费与资源包过期陷阱。本文深度拆解单价并附SHA-256音频缓存与清洗实操代码，助你立省八成以上。</description>
+    </item>
     <item>
       <title>海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？</title>
       <link>https://ponr.org/articles/overseas-ai-web-search-grounding-per-call-fee.html</link>

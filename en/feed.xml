@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Fri, 18 Dec 2026 12:24:10 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 10:27:21 +0800</lastBuildDate>
+    <item>
+      <title>Why Free AI Voice Cloning APIs Bill 5x More on Synthesis</title>
+      <link>https://ponr.org/en/articles/domestic-ai-voice-cloning-api-character-cost-trap.html</link>
+      <guid>https://ponr.org/en/articles/domestic-ai-voice-cloning-api-character-cost-trap.html</guid>
+      <pubDate>Mon, 21 Dec 2026 10:27:21 +0800</pubDate>
+      <description>Domestic voice cloning APIs like CosyVoice and Doubao 2.0 clone voices cheaply, yet synthesis ranges from ¥150 to ¥1,200/1M chars. Cache audio to cut 80%.</description>
+    </item>
     <item>
       <title>Why LLM Web Search Tool Fees Cost 30x More Than Tokens</title>
       <link>https://ponr.org/en/articles/llm-web-search-grounding-tool-fee-cost-trap.html</link>
