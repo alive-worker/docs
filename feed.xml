@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Mon, 21 Dec 2026 10:27:21 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 13:58:50 +0800</lastBuildDate>
+    <item>
+      <title>海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</title>
+      <link>https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html</link>
+      <guid>https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html</guid>
+      <pubDate>Mon, 21 Dec 2026 13:58:50 +0800</pubDate>
+      <description>调用OpenAI、Gemini或Claude推理模型时，为何把reasoning_effort全局设为high或放开thinking_budget，简单JSON抽取和分类的输出账单却暴涨8倍、还频繁触发空回复截断？本文深度拆解三大平台思考档位账单与共享上限坑，附按任务动态分档路由实操代码，助你立省七成以上。</description>
+    </item>
     <item>
       <title>国产AI声音复刻API创建音色免费，为什么正式合成语音时账单反比大模型贵5倍？</title>
       <link>https://ponr.org/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html</link>

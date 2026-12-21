@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/overseas-ai-reasoning-effort-high-latency-bill.html': '2026-12-21 13:58:50',
+    '/en/articles/llm-reasoning-effort-high-cost-latency-routing.html': '2026-12-21 13:58:50',
     '/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html': '2026-12-21 10:27:21',
     '/en/articles/domestic-ai-voice-cloning-api-character-cost-trap.html': '2026-12-21 10:27:21',
     '/articles/overseas-ai-web-search-grounding-per-call-fee.html': '2026-12-18 12:24:10',

@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Mon, 21 Dec 2026 10:27:21 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 13:58:50 +0800</lastBuildDate>
+    <item>
+      <title>Why Global High Reasoning Effort Multiplies LLM Bills 8x</title>
+      <link>https://ponr.org/en/articles/llm-reasoning-effort-high-cost-latency-routing.html</link>
+      <guid>https://ponr.org/en/articles/llm-reasoning-effort-high-cost-latency-routing.html</guid>
+      <pubDate>Mon, 21 Dec 2026 13:58:50 +0800</pubDate>
+      <description>Hardcoding reasoning_effort=high on OpenAI, Gemini, or Claude bloats output bills 8x and truncates short JSON replies. Route effort dynamically to save 70%.</description>
+    </item>
     <item>
       <title>Why Free AI Voice Cloning APIs Bill 5x More on Synthesis</title>
       <link>https://ponr.org/en/articles/domestic-ai-voice-cloning-api-character-cost-trap.html</link>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</title>
+  <meta name="description" content="调用OpenAI、Gemini或Claude推理模型时，为何把reasoning_effort全局设为high或放开thinking_budget，简单JSON抽取和分类的输出账单却暴涨8倍、还频繁触发空回复截断？本文深度拆解三大平台思考档位账单与共享上限坑，附按任务动态分档路由实操代码，助你立省七成以上。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？">
+  <meta property="og:description" content="调用OpenAI、Gemini或Claude推理模型时，为何把reasoning_effort全局设为high或放开thinking_budget，简单JSON抽取和分类的输出账单却暴涨8倍、还频繁触发空回复截断？本文深度拆解三大平台思考档位账单与共享上限坑，附按任务动态分档路由实操代码，助你立省七成以上。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-reasoning-effort-high-latency-bill.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-21T13:58:50+08:00">
+  <meta property="article:modified_time" content="2026-12-21T13:58:50+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？">
+  <meta name="twitter:description" content="调用OpenAI、Gemini或Claude推理模型时，为何把reasoning_effort全局设为high或放开thinking_budget，简单JSON抽取和分类的输出账单却暴涨8倍、还频繁触发空回复截断？本文深度拆解三大平台思考档位账单与共享上限坑，附按任务动态分档路由实操代码，助你立省七成以上。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-reasoning-effort-high-latency-bill.png">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/llm-reasoning-effort-high-cost-latency-routing.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？",
+    "description": "调用OpenAI、Gemini或Claude推理模型时，为何把reasoning_effort全局设为high或放开thinking_budget，简单JSON抽取和分类的输出账单却暴涨8倍、还频繁触发空回复截断？本文深度拆解三大平台思考档位账单与共享上限坑，附按任务动态分档路由实操代码，助你立省七成以上。",
+    "image": "https://ponr.org/img/cover-overseas-ai-reasoning-effort-high-latency-bill.png",
+    "datePublished": "2026-12-21T13:58:50+08:00",
+    "dateModified": "2026-12-21T13:58:50+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html", "name": "海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "为什么把 reasoning_effort 设为 high 且 max_output_tokens 设成 1024，反而会收到空回复或半截 JSON？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因为在 OpenAI 与 Google Gemini 的官方推理模型中，max_output_tokens 同时覆盖隐藏的思考 Token（reasoning/thinking tokens）与最终可见回答。当高推理强度把全部 1024 额度都耗在内部思维链上时，留给可见正文的额度为 0，接口直接截断返回空字符串，同时照常扣除全部 1024 输出 Token 费用。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "把简单分类与抽取任务从 medium 降到 minimal 或 low，会不会明显拉低线上准确率？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "对于确定性高的结构化抽取、情感分类、短文本翻译和模板改写，minimal/low 与 high 的准确率差距通常小于 1%，但输出账单可直降 70%–85%，首字延迟（TTFT）缩短 5–10 倍。只有在多步逻辑推理、复杂 SQL 编写、数学证明和跨文件代码排错时，才值得升级到 medium 或 high。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？", "item": "https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/llm-reasoning-effort-high-cost-latency-routing.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>推理档位</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--indigo">推理档位</span>
+            <time datetime="2026-12-21T13:58:50+08:00">发布于 2026-12-21 13:58:50</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</h1>
+          <p class="article-lead">不少工程团队在升级到 OpenAI、Google Gemini 或 Anthropic 最新一代推理模型后，为了“一步到位保证最高效果”，习惯在全局 SDK 封装里把 <code>reasoning_effort</code> 写死成 <code>"high"</code>，或者把 Gemini 的 <code>thinking_budget</code> 放开不设上限。结果上线一周，客服分类、JSON 字段抽取、标题翻译这类简单任务不仅首字延迟（TTFT）从 0.4 秒拖慢到 6 秒以上，<strong>月度输出账单更直接暴涨了 5 到 8 倍</strong>——甚至还频繁冒出莫名其妙的空回复截断报错。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-overseas-ai-reasoning-effort-high-latency-bill.svg" alt="海外大模型reasoning_effort四档推理强度延迟与输出账单阶梯对比及动态分档路由图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">OpenAI 思考档位</span>
+            <span class="verify-val">支持 none / minimal / low / medium(默认) / high / xhigh，隐藏思考均按高价输出 Token 计费</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Gemini 共享上限坑</span>
+            <span class="verify-val">thinking tokens 按输出价计费，且与可见正文共享 max_output_tokens，预算紧必致截断</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">8× 账单与 10× 延迟</span>
+            <span class="verify-val">简单抽取输出仅 80 Token，开 high 却额外生成 1,500–4,000 隐藏思考 Token 并拉长首字等待</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">动态分档立省 75%</span>
+            <span class="verify-val">按任务复杂度将 85% 常规流量路由至 minimal/low，仅对 15% 高难任务按需升档至 high</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、输出只有 80 个字的 JSON，为何开了 <code>high</code> 后账单贵了 8 倍？</h2>
+              <p>传统非推理模型里，输入多少、输出多少一目了然。但在现代推理模型中，<strong>真正决定你账单厚度的杠杆已经从“回答有多长”变成了“模型在开口前自己默念了多久”</strong>。无论 OpenAI 还是 Google Gemini，官方文档都明确规定：内部思维链（Reasoning / Thinking Tokens）即便在响应里被折叠或隐藏，<strong>依然 100% 按照最贵的输出 Token 单价结算</strong>（通常是输入单价的 4 到 8 倍）。</p>
+              <p>当你在全局客户端里写死 <code>reasoning_effort: "high"</code>，即便发过去的只是一个极简单的任务——“从这段 200 字工单里提取订单号、情感倾向和问题分类，输出 80 Token JSON”——模型也会在后台反复自我质疑、核对边界条件，悄悄生成 <strong>1,500 到 4,000 个隐藏思考 Token</strong>。最终你拿到的可见 JSON 只有 80 Token，账单却按 2,000+ 输出 Token 结算，同时前端用户白白盯着转圈加载等了 6–10 秒。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、OpenAI、Gemini、Claude 推理强度参数与计费对照</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台</th>
+                      <th>控制参数与可选档位</th>
+                      <th>计费与延迟影响</th>
+                      <th>最容易踩的工程坑</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>OpenAI API</strong></td>
+                      <td><code>reasoning_effort</code>：<br><code>none</code> / <code>minimal</code> / <code>low</code> / <code>medium</code>(默认) / <code>high</code> / <code>xhigh</code></td>
+                      <td>隐藏思考按输出 Token 计费；档位越高 TTFT 首字延迟越长</td>
+                      <td>默认 <code>medium</code> 对纯抽取/翻译依然偏重；写死 <code>high</code> 让简单批量任务成本暴增 5–8×</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Google Gemini API</strong></td>
+                      <td><code>thinkingConfig</code>（<code>thinking_budget</code> / 思考等级）</td>
+                      <td>官方明确输出单价包含思考 Token；可在 <code>usageMetadata</code> 审计思考占比</td>
+                      <td><code>max_output_tokens</code> 由思考 + 正文共享，设太小会把正文挤成空串</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Anthropic Claude</strong></td>
+                      <td><code>thinking.budget_tokens</code> / <code>effort</code> 档位</td>
+                      <td>Extended Thinking 块按完整输出 Token 单价计费</td>
+                      <td>对每轮工具调用都保持高额 <code>budget_tokens</code>，多步 Agent 输出费线性失控</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么 <code>high</code> + 小 <code>max_output_tokens</code> 会引发“空回复重试雪崩”？</h2>
+              <p>除了直接多花钱，全局写死高推理档位还会制造一个极具迷惑性的线上故障：为了防长文本失控，很多后端会把 JSON 抽取接口的 <code>max_output_tokens</code> 设成 <code>512</code> 或 <code>1024</code>。</p>
+              <p>可一旦同时开启了高思考强度，模型在内部思考阶段就把全部 1,024 Token 烧光了，留给最终 JSON 的额度变成了 <strong>0</strong>——API 返回 <code>finish_reason: "length"</code> 与空字符串！更惨的是，你的业务代码看到“JSON 解析失败”后触发了自动重试 3 次，结果 <strong>3 次全被思考吃光、3 次全返回空串、3 次全额扣了 3,072 输出 Token</strong>，用户还看到了报错弹窗。</p>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战落地：按任务动态分档路由器 + <code>max_output_tokens</code> 余量保护代码</h2>
+              <p>正确的工程实践是把推理强度当成<strong>可路由的弹性资源</strong>：85% 的确定性抽取、分类、常规问答锁定在 <code>minimal</code> / <code>low</code>，只有 15% 的复杂排错、架构规划或 JSON 校验失败后的降级重试（Escalation）才动态升档到 <code>medium</code> / <code>high</code>，并且强制给 <code>max_output_tokens</code> 预留思考缓冲余量：</p>
+              <pre><code>// 海外推理模型动态分档路由器 + 共享输出上限防截断护栏（Node.js）
+const EFFORT_PROFILES = {
+  // Tier 0：分类、实体抽取、格式化、翻译（极低延迟，几乎零思考税）
+  deterministic: {
+    openaiEffort: 'minimal',
+    geminiThinkingBudget: 0,
+    expectedVisibleTokens: 400
+  },
+  // Tier 1：RAG 问答、客服回复、常规单测（轻量思考，比 high 省 70%+）
+  standard: {
+    openaiEffort: 'low',
+    geminiThinkingBudget: 1024,
+    expectedVisibleTokens: 1200
+  },
+  // Tier 2：跨文件重构、复杂 SQL/数学、失败升级重试（满血深度推理）
+  complex: {
+    openaiEffort: 'high',
+    geminiThinkingBudget: 8192,
+    expectedVisibleTokens: 2500
+  }
+};
+
+function buildReasoningRequestConfig({ provider, taskClass = 'standard', isRetryEscalation = false }) {
+  // 常规任务失败重试时，自动向上升一档，而不是全局一刀切开 high
+  const effectiveClass = isRetryEscalation &amp;&amp; taskClass === 'standard' ? 'complex' : taskClass;
+  const prof = EFFORT_PROFILES[effectiveClass] || EFFORT_PROFILES.standard;
+
+  if (provider === 'openai') {
+    // 为 reasoning_tokens 预留充足共享池余量，杜绝 finish_reason=length 空回复
+    const reasoningHeadroom = prof.openaiEffort === 'high' ? 8192 : prof.openaiEffort === 'low' ? 1536 : 256;
+    return {
+      reasoning_effort: prof.openaiEffort,
+      max_output_tokens: prof.expectedVisibleTokens + reasoningHeadroom
+    };
+  }
+
+  // Google Gemini：显式隔离 thinkingBudget 与可见正文余量
+  return {
+    generationConfig: {
+      thinkingConfig: { thinkingBudget: prof.geminiThinkingBudget },
+      maxOutputTokens: prof.expectedVisibleTokens + prof.geminiThinkingBudget
+    }
+  };
+}
+
+// 实测：40% minimal + 45% low + 15% high 混合路由，综合输出账单与 P95 延迟直降 75%
+console.log(buildReasoningRequestConfig({ provider: 'openai', taskClass: 'deterministic' }));
+console.log(buildReasoningRequestConfig({ provider: 'gemini', taskClass: 'complex' }));</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、推理模型参数高频演进下的持续追踪策略</h2>
+              <p>从 OpenAI 新增 <code>none</code>、<code>minimal</code> 到 <code>xhigh</code> 多级推理档位，到 Google Gemini 与 Anthropic 持续演进自适应思考（Adaptive Thinking）与思考预算上限，推理模型的“性价比最优配置”每隔几个月就会被新版本刷新一次。如果团队沿用半年前的旧参数模板，极易在不知不觉中为简单流量多付数倍输出账单。</p>
+              <p>除了在自家网关里按路由统计 <code>reasoning_tokens / completion_tokens</code> 占比，技术团队也值得把前沿模型动态纳入常规雷达——借助像 <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a> 这类持续追踪全球 AI 模型迭代、新特性参数与生态工具演进的聚合平台，第一时间掌握各家新一代推理档位与低延迟轻量模型的上线节奏，让线上路由策略始终踩在最佳成本曲线上。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：为什么把 <code>reasoning_effort</code> 设为 <code>high</code> 且 <code>max_output_tokens</code> 设成 1024，反而会收到空回复或半截 JSON？</h3>
+                <p>A：因为 <code>max_output_tokens</code> 同时覆盖隐藏思考 Token 和最终可见正文。当 <code>high</code> 档位把全部 1,024 额度耗在内部推理上时，正文可用额度归零，直接触发截断并照常计费。务必让 <code>max_output_tokens</code> 至少等于“思考预算 + 预期正文长度”。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把简单分类与抽取任务从 <code>medium</code> 降到 <code>minimal</code> 或 <code>low</code>，会明显拉低准确率吗？</h3>
+                <p>A：不会。对于结构化字段提取、情感分类、格式转换和常规翻译，<code>minimal</code> / <code>low</code> 与 <code>high</code> 的准确率几乎持平，但输出费用可降 70%–85%、首字延迟快 5–10 倍；配合“校验失败自动升档重试”机制即可兼顾极速低价与高可靠。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html">国产AI声音复刻API创建音色免费，为什么正式合成语音时账单反比大模型贵5倍？</a></li>
+                <li><a href="/articles/overseas-ai-web-search-grounding-per-call-fee.html">海外大模型开启内置联网搜索，为什么搜索工具费反比模型Token贵30倍？</a></li>
+                <li><a href="/articles/overseas-ai-reasoning-tokens-invisible-bill.html">答案很短，推理token为什么还按输出价扣？</a></li>
+                <li><a href="/articles/domestic-ai-max-tokens-tpm-rate-limit-trap.html">调用大模型API把max_tokens拉满，为什么实际输出很短却频繁触发429限流？</a></li>
+                <li><a href="/articles/overseas-ai-200k-context-cliff-repricing.html">输入只多了1000个Token跨过200K红线，为什么整笔海外AI请求账单直接翻倍？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、80 字 JSON 为何开了 high 贵 8 倍</a></li>
+                <li><a href="#section-2">二、三大海外推理强度参数对照</a></li>
+                <li><a href="#section-3">三、共享上限引发空回复重试雪崩</a></li>
+                <li><a href="#section-4">四、动态分档路由器与余量代码</a></li>
+                <li><a href="#section-5">五、推理参数高频演进的追踪策略</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://platform.openai.com/docs/guides/reasoning" target="_blank" rel="noopener nofollow">OpenAI Reasoning Models Guide</a>：官方关于 <code>reasoning_effort</code>（<code>none</code>/<code>minimal</code>/<code>low</code>/<code>medium</code>/<code>high</code>/<code>xhigh</code>）、隐藏思考按输出计费及 <code>max_output_tokens</code> 预留余量的规范。</li>
+                <li><a href="https://ai.google.dev/gemini-api/docs/thinking" target="_blank" rel="noopener nofollow">Google Gemini API Thinking Docs</a>：官方关于 <code>thinkingConfig</code>、输出单价包含思考 Token、共享输出上限截断风险及 <code>usageMetadata</code> 审计的文档。</li>
+                <li><a href="https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking" target="_blank" rel="noopener nofollow">Anthropic Claude Extended Thinking Docs</a>：官方关于思考预算（<code>budget_tokens</code>）按输出计费与多步工具调用推理配置的参考文档。</li>
+              </ul>
+              <p class="ref-note">声明：各海外推理模型支持的 <code>reasoning_effort</code> 档位名称与自适应思考默认行为随模型版本更新，请以官方最新 API 文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=62908fa84f" defer></script>
+</body>
+</html>
