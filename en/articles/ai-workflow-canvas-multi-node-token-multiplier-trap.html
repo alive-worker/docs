@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Free AI Workflow Canvases Burn 8x More Tokens Per Run</title>
+  <meta name="description" content="Coze and Bailian workflow canvases charge zero platform fees, yet chaining 6 LLM nodes replays 10K RAG context every hop. Offload glue to Code Nodes.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Why Free AI Workflow Canvases Burn 8x More Tokens Per Run">
+  <meta property="og:description" content="Coze and Bailian workflow canvases charge zero platform fees, yet chaining 6 LLM nodes replays 10K RAG context every hop. Offload glue to Code Nodes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:site_name" content="AI Service Guide">
+  <meta property="article:published_time" content="2026-12-22T11:35:17+08:00">
+  <meta property="article:modified_time" content="2026-12-22T11:35:17+08:00">
+  <meta property="article:section" content="Billing &amp; Accounts">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Free AI Workflow Canvases Burn 8x More Tokens Per Run">
+  <meta name="twitter:description" content="Coze and Bailian workflow canvases charge zero platform fees, yet chaining 6 LLM nodes replays 10K RAG context every hop. Offload glue to Code Nodes.">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier-en.png">
+  <link rel="canonical" href="https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI Service Guide RSS" href="/en/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why Free AI Workflow Canvases Burn 8x More Tokens Per Run",
+    "description": "Coze and Bailian workflow canvases charge zero platform fees, yet chaining 6 LLM nodes replays 10K RAG context every hop. Offload glue to Code Nodes.",
+    "image": "https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier-en.png",
+    "datePublished": "2026-12-22T11:35:17+08:00",
+    "dateModified": "2026-12-22T11:35:17+08:00",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/" },
+    "publisher": { "@type": "Organization", "name": "AI Service Guide", "url": "https://ponr.org/en/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html", "name": "Why Free AI Workflow Canvases Burn 8x More Tokens Per Run" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do Coze and Alibaba Cloud Bailian charge a platform fee for workflow canvases?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The workflow canvas itself is free, but every LLM node executes an independent billed call. Replaying 10K RAG context across 4 downstream LLM nodes, nesting flagship models inside Loop nodes, paid third-party plugins, and hourly knowledge-base storage fees quickly multiply per-run spend 6x to 10x."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does replacing intent-routing and JSON-formatting LLM nodes with Code Nodes hurt quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No—for deterministic routing, deduplication, truncation, and JSON formatting, Code Nodes consume 0 tokens, run in ~5ms instead of 1+ second, and never hallucinate, cutting total workflow token spend by over 70%."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ponr.org/en/" },
+      { "@type": "ListItem", "position": 2, "name": "Billing & Accounts", "item": "https://ponr.org/en/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "Why Free AI Workflow Canvases Burn 8x More Tokens Per Run", "item": "https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Service Guide</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/articles.html" aria-current="page">All Articles</a>
+        <a href="/en/tools/price-hike-calculator.html">Price Calculator</a>
+        <a href="/en/methodology.html">Methodology</a>
+        <a href="/en/about.html">About</a>
+        <a class="lang-switch" href="/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html" aria-label="切换到中文" title="中文"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span>/</span>
+        <a href="/en/topics/billing-account/">Billing &amp; Accounts</a>
+        <span>/</span>
+        <span>Workflow Cost</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--teal">Workflow Cost</span>
+            <time datetime="2026-12-22T11:35:17+08:00">Published 2026-12-22 11:35:17</time>
+            <span>7 min read</span>
+          </div>
+          <h1>Why Free AI Workflow Canvases Burn 8x More Tokens Per Run</h1>
+          <p class="article-lead">Visual agent builders like Coze and Alibaba Cloud Bailian Agent Studio advertise <strong>zero platform fee</strong> for workflow canvases—yet teams routinely burn 6x to 8x more tokens per click than a standard chat call. The culprit is architectural: <strong>chaining 6 LLM nodes that each re-ingest the same 10K RAG context</strong>, compounded by silent Loop-node fan-outs and hourly knowledge-base storage charges.</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier-en.svg" alt="AI Workflow 6-LLM-Node Context Replay vs Consolidated 2-LLM + Code-Node DAG Cost Comparison" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="Key verified billing facts">
+          <div class="verify-item">
+            <span class="verify-label">No Free Hops</span>
+            <span class="verify-val">Canvases charge ¥0 orchestration fee, but 6 chained LLM nodes = 6 independent billed calls</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">4x RAG Replay</span>
+            <span class="verify-val">Wiring 10K retrieved chunks to QA, audit, polish &amp; JSON nodes bills the same text 4x per click</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">Loop &amp; Storage</span>
+            <span class="verify-val">20-item Loops fan out 20x; Coze bills commercial plugins &amp; GB/day KB, Bailian bills hourly KB</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">77% Token Cut</span>
+            <span class="verify-val">Offload routing, dedup &amp; JSON formatting to 0-token Code Nodes—dropping 62K down to 14K</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>1. How One User Question Burns 62,000 Tokens Inside a 6-Node Canvas</h2>
+              <p>Visual builders encourage splitting tasks into clean boxes: <code>Intent LLM → Rewrite LLM → RAG → Answer LLM → Audit LLM → Polish LLM → JSON LLM</code>. Because builders wire <code>{{rag.chunks}}</code> (10K tokens) into four downstream boxes to "keep context intact," a single click replays the same 10K chunks four times—burning <strong>62,000 tokens</strong> in five seconds.</p>
+            </section>
+
+            <section id="section-2">
+              <h2>2. Coze vs. Alibaba Cloud Bailian Workflow Metering Breakdown</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Canvas Fee</th>
+                      <th>Primary Cost Driver</th>
+                      <th>Overlooked Companion Charges</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Coze (China)</strong></td>
+                      <td>Free (unified <strong>Resource Points</strong>)</td>
+                      <td>Input + output tokens across every LLM node (reasoning models carry higher point weights)</td>
+                      <td>500 free pts/day expire nightly; commercial plugins bill per call; excess KB bills per <strong>GB/day</strong></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Alibaba Cloud Bailian</strong></td>
+                      <td>Free (PAYG + resource packs)</td>
+                      <td>Per-node LLM tokens (tiered pricing jumps on long single-call inputs)</td>
+                      <td>Knowledge base tiers bill <strong>hourly</strong> until deleted; One-Key MCP auto-activates on first call</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>3. Three Expensive Visual-Canvas Habits to Break Immediately</h2>
+              <ul>
+                <li><strong>Flagship LLMs inside Loop nodes</strong>: Looping over 20 search hits with a reasoning model silently triggers 20x flagship calls from one click.</li>
+                <li><strong>Using LLM nodes for regex work</strong>: Keyword routing, deduplication, and JSON reshaping take 5ms and 0 tokens in a Code Node.</li>
+                <li><strong>Leaving test knowledge bases running</strong>: Bailian's Flagship/Enterprise knowledge bases bill hourly 24/7 even when the workflow is idle.</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>4. Production Defense: Zero-Token Code Node Router &amp; Context Compactor</h2>
+              <pre><code>// Coze / Bailian Code Node: 0-Token Router + Context Compactor + Loop Cap
+function main({ user_query, rag_chunks = [], max_chunks = 5, max_chars_per_chunk = 500 }) {
+  const q = String(user_query || '').trim();
+
+  let route = 'general_qa';
+  if (/(order|refund|invoice|shipping)/i.test(q)) route = 'order_support';
+  else if (/(price|pricing|plan|tier)/i.test(q)) route = 'pricing_faq';
+
+  const seen = new Set();
+  const compactChunks = [];
+  for (const raw of rag_chunks) {
+    const clean = String(raw || '').replace(/s+/g, ' ').trim();
+    const fp = clean.slice(0, 80);
+    if (!clean || seen.has(fp)) continue;
+    seen.add(fp);
+    compactChunks.push(clean.slice(0, max_chars_per_chunk));
+    if (compactChunks.length &gt;= max_chunks) break;
+  }
+
+  return {
+    route,
+    compact_context: compactChunks.join('
+---
+'),
+    kept_chunks: compactChunks.length,
+    safe_loop_cap: Math.min(compactChunks.length, 5)
+  };
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>5. Tracking Leaner Models, Free Plugins &amp; MCP Ecosystems</h2>
+              <p>Workflow unit costs shift fast as platforms roll out cheaper flash models, zero-fee native plugins, and new MCP integrations. Alongside auditing node graphs with Code Nodes, builders can track newly released AI tools and ecosystem updates through curated hubs like <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a>—swapping expensive legacy nodes for leaner alternatives before resource points silently drain.</p>
+            </section>
+
+            <section id="section-6">
+              <h2>6. Frequently Asked Questions (FAQ)</h2>
+              <div class="faq-item">
+                <h3>Q1: Are Coze and Bailian workflow canvases really free?</h3>
+                <p>A: The canvas itself carries ¥0 orchestration fee, but every LLM node, commercial plugin, and hourly knowledge base inside it bills independently—so 6 chained LLM nodes with replayed RAG context multiply costs 6x–8x.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2: Does replacing glue LLM nodes with Code Nodes hurt workflow accuracy?</h3>
+                <p>A: No—Code Nodes are deterministic, 0-token, ~5ms fast, and immune to formatting hallucinations, cutting total workflow token burn by 70%+.</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>Related Articles</h2>
+              <ul>
+                <li><a href="/en/articles/llm-reasoning-effort-high-cost-latency-routing.html">Why Global High Reasoning Effort Multiplies LLM Bills 8x</a></li>
+                <li><a href="/en/articles/domestic-ai-voice-cloning-api-character-cost-trap.html">Why Free AI Voice Cloning APIs Bill 5x More on Synthesis</a></li>
+                <li><a href="/en/articles/rag-knowledge-base-still-bills.html">Why Idle Cloud Knowledge Bases Still Bill Hourly After Chat Stops</a></li>
+                <li><a href="/en/articles/agent-workflows-multiply-tokens.html">Why One AI Agent Run Multiplies Backend Token Spend 10x</a></li>
+                <li><a href="/en/articles/mcp-server-tool-bloat-token-tax.html">Why Connecting Multiple MCP Servers Burns 50K Tokens on Hello</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/en/articles.html">← Back to All Articles</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="Table of Contents">
+              <h2>Contents</h2>
+              <ol>
+                <li><a href="#section-1">1. Why 1 Click Burns 62K Tokens</a></li>
+                <li><a href="#section-2">2. Coze vs. Bailian Metering</a></li>
+                <li><a href="#section-3">3. Three Expensive Canvas Habits</a></li>
+                <li><a href="#section-4">4. Zero-Token Code Node Pattern</a></li>
+                <li><a href="#section-5">5. Tracking Leaner AI Tools</a></li>
+                <li><a href="#section-6">6. Frequently Asked Questions</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="Sources &amp; Further Reading">
+              <h2>Sources &amp; Further Reading</h2>
+              <ul>
+                <li><a href="https://www.coze.cn/" target="_blank" rel="noopener nofollow">Coze (China) Platform &amp; Resource Points Docs</a>: Official overview of resource points, 500 daily free points, workflow node consumption, commercial plugins, and KB storage.</li>
+                <li><a href="https://help.aliyun.com/document_detail/2587494.html" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio Agent &amp; Workflow Docs</a>: Official documentation on workflow nodes, hourly knowledge-base tiers, and One-Key MCP authentication.</li>
+                <li><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener nofollow">Alibaba Cloud Model Studio Console</a>: Official console for inspecting per-node workflow token usage and active knowledge bases.</li>
+              </ul>
+              <p class="ref-note">Note: Free daily point allowances, plugin fees, and knowledge-base hourly rates vary by plan and evolve regularly. Always check your provider console.</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI Service Guide</p>
+        <p class="site-foot-desc">Field-tested guides on AI API billing rules, subscription channels, virtual cards, and stablecoin payments—every claim checked against official docs.</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>Topics</h2>
+        <ul>
+          <li><a href="/en/topics/billing-account/">Billing &amp; Accounts</a></li>
+          <li><a href="/en/topics/virtual-card/">Virtual Cards</a></li>
+          <li><a href="/en/topics/stablecoin/">Stablecoin &amp; On-Chain</a></li>
+          <li><a href="/en/topics/basics/">Basics &amp; Selection</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Tools &amp; About</h2>
+        <ul>
+          <li><a href="/en/tools/price-hike-calculator.html">Price Hike Calculator</a></li>
+          <li><a href="/en/methodology.html">Methodology</a></li>
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>Partner Links</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">deskbyai</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">AllSwap</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">RDVCC</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">chdh.me</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">ibve · AI Notes</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">Understanding AI</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">IE9 · AI News</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI Service Guide · for reference only</p>
+      <p>This site shares information for reference only; always confirm pricing, regional availability, and policy with official AI platform sources.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=8040daa2a2" defer></script>
+</body>
+</html>

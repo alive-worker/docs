@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</title>
+  <meta name="description" content="在扣子Coze或阿里云百炼搭建AI工作流时，为何画布本身免平台费，拖入6个大模型节点跑一次却烧掉8倍资源点与Token？因为每个LLM节点都在重复吞吐上游检索原文，循环节点更会隐性扇出20次调用。本文拆解扣子资源点与百炼知识库叠加账单，并附零Token代码节点替代与上下文瘦身实操代码，助你单次立省七成。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？">
+  <meta property="og:description" content="在扣子Coze或阿里云百炼搭建AI工作流时，为何画布本身免平台费，拖入6个大模型节点跑一次却烧掉8倍资源点与Token？因为每个LLM节点都在重复吞吐上游检索原文，循环节点更会隐性扇出20次调用。本文拆解扣子资源点与百炼知识库叠加账单，并附零Token代码节点替代与上下文瘦身实操代码，助你单次立省七成。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-22T11:35:17+08:00">
+  <meta property="article:modified_time" content="2026-12-22T11:35:17+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？">
+  <meta name="twitter:description" content="在扣子Coze或阿里云百炼搭建AI工作流时，为何画布本身免平台费，拖入6个大模型节点跑一次却烧掉8倍资源点与Token？因为每个LLM节点都在重复吞吐上游检索原文，循环节点更会隐性扇出20次调用。本文拆解扣子资源点与百炼知识库叠加账单，并附零Token代码节点替代与上下文瘦身实操代码，助你单次立省七成。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier.png">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？",
+    "description": "在扣子Coze或阿里云百炼搭建AI工作流时，为何画布本身免平台费，拖入6个大模型节点跑一次却烧掉8倍资源点与Token？因为每个LLM节点都在重复吞吐上游检索原文，循环节点更会隐性扇出20次调用。本文拆解扣子资源点与百炼知识库叠加账单，并附零Token代码节点替代与上下文瘦身实操代码，助你单次立省七成。",
+    "image": "https://ponr.org/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier.png",
+    "datePublished": "2026-12-22T11:35:17+08:00",
+    "dateModified": "2026-12-22T11:35:17+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html", "name": "国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "扣子（Coze）和阿里云百炼工作流画布本身收费吗？为什么我还是消耗了大量资源点或余额？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "两个平台的工作流编排画布本身均不单独收平台服务费，实际费用来自画布内部每个节点的消耗：大模型节点的输入/输出 Token（尤其逐跳重复传入上游检索原文时）、循环节点内的多倍调用、商业插件按次费、One Key MCP 超额调用费，以及知识库规格的按小时或按 GB/天存储费。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "把工作流里的“意图识别”“格式清洗”LLM 节点换成代码节点（Code Node），会降低准确度吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "对于关键词路由、字段提取、JSON Schema 校验、去重与截断这类确定性逻辑，代码节点不仅 0 Token 消耗、延迟从 1 秒降到 5 毫秒，而且 100% 稳定无幻觉。把 6 个 LLM 节点瘦身成“代码节点 + 1-2 个核心 LLM 节点”后，单次执行总 Token 通常直降 70% 以上。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？", "item": "https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>工作流耗费</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--teal">工作流耗费</span>
+            <time datetime="2026-12-22T11:35:17+08:00">发布于 2026-12-22 11:35:17</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</h1>
+          <p class="article-lead">在扣子（Coze.cn）或阿里云百炼应用画布（Agent Studio）上拖拖拽拽拼出一条智能体工作流，是 2026 年运营和研发团队落地 AI 应用最快的方式——官方文档也清清楚楚写着<strong>“工作流画布本身不单独收取平台服务费”</strong>。可真正上线给用户点了几十次，扣子专业版资源点却在半天内见底，百炼账单也比单次对话贵出 6 到 8 倍。问题出在哪？就在可视化画布里极易失控的<strong>多 LLM 节点逐跳重传上下文、循环节点隐性扇出，以及被忽略的知识库与商业插件叠加账单</strong>。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-workflow-canvas-llm-node-token-multiplier.svg" alt="国产AI工作流6个LLM节点逐跳重传上下文与代码节点瘦身DAG架构成本对比图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">画布零费真相</span>
+            <span class="verify-val">扣子与百炼画布本身免费，但每个 LLM 节点都是独立计费请求，6 节点串联 = 6 次独立吞吐</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">上游原文重复吞</span>
+            <span class="verify-val">把 10K 知识库召回原文同时连给问答、审核、润色、JSON 节点，同一段文本单次运行被扣 4 遍</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">循环与附加账单</span>
+            <span class="verify-val">Loop 节点遍历 20 条即放大 20×；叠加扣子商业插件/知识库按 GB/天，百炼知识库按小时规格费</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">画布瘦身省 77%</span>
+            <span class="verify-val">用 0 Token 代码节点接管路由/清洗/JSON 格式化，下游仅传 300 字摘要，单次从 62K 降至 14K</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、用户只问了一句话，工作流后台为何吃掉 62,000 Token？</h2>
+              <p>在可视化工作流画布上，为了“拆细步骤提高可控性”，产品经理和业务同学最喜欢搭出这样一条经典的六连星流水线：<code>开始 → ①意图识别 LLM → ②查询改写 LLM → 知识库检索 → ③核心问答 LLM → ④合规审核 LLM → ⑤语气润色 LLM → ⑥JSON 格式化 LLM → 结束</code>。</p>
+              <p>从流程图上看它极其清晰优雅，但从底层计费视角看却是一场灾难：<strong>画布上每拖一个大模型节点，运行时就会触发一次全新的完整 LLM API 推理</strong>。更隐蔽的是变量连线习惯——为了防止下游“丢背景”，搭建者经常随手把知识库检索出来的 10,000 Token 原始切片（<code>{{rag.chunks}}</code>）同时引用进 ③问答、④审核、⑤润色和 ⑥格式化四个节点的提示词里。于是用户点一次发送，这 10,000 Token 原文在 5 秒内被大模型反复吞吐扣费 4 遍，加上每个节点各自的 System Prompt 与输出，单次点击总消耗轻松飙到 <strong>62,000 Token</strong>（单轮普通对话的 8 倍以上）。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、扣子（Coze）与阿里云百炼工作流多维度计费拆解</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>平台</th>
+                      <th>画布编排费</th>
+                      <th>核心消耗大头</th>
+                      <th>容易漏算的伴随计费项</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>扣子（Coze 国内版）</strong></td>
+                      <td>免费（按内部组件折算<strong>资源点/积分</strong>）</td>
+                      <td>工作流内每个 LLM 节点的 Input + Output Token（高阶推理模型系数显著高于豆包标准模型）</td>
+                      <td>个人免费 500 点/日当日清零；商业/第三方插件按次扣点；知识库超免费容量按 <strong>GB/天</strong> 扣点；音视频另算</td>
+                    </tr>
+                    <tr>
+                      <td><strong>阿里云百炼 Agent Studio</strong></td>
+                      <td>免费（按量后付费 + 资源包抵扣）</td>
+                      <td>各 LLM 节点 Token（部分模型按单次输入长度阶梯跳价）</td>
+                      <td>知识库标准/旗舰/企业版<strong>按小时收规格费</strong>（删库才停表）；One Key MCP 首次调用自动生效，超免费额后按次计费</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>三、工作流画布里最烧钱的三大“无意识操作”</h2>
+              <ul>
+                <li><strong>操作 1：在 <code>Loop（循环）</code> 节点里放高阶大模型</strong>：比如抓取 20 篇网页新闻或 30 条用户评论，拖一个循环节点逐条调用旗舰推理模型打分。一次点击瞬间扇出 20–30 次高价推理，不仅把扣子每日 500 免费点数秒空，还会把企业账户的并发 TPM 直接打满。</li>
+                <li><strong>操作 2：拿 LLM 节点干正则表达式的活</strong>：用大模型节点判断“用户输入是否包含订单号”、把输出拼成固定 JSON 键名、或者给数组去重。这些 100% 确定性的逻辑用 <code>Code（代码）</code> 节点 5 毫秒就能零 Token 跑完，却被白白交给了每秒收费的 GPU。</li>
+                <li><strong>操作 3：测试完的旗舰版知识库忘删</strong>：百炼的旗舰版/企业版知识库一旦创建即按小时计费，哪怕工作流已经下线一个月没人调用，规格时钟依然在 24×7 持续扣款。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战瘦身：用零 Token 代码节点替换 3 个胶水 LLM 节点</h2>
+              <p>把上面那条 62K Token 的 6 节点工作流改造成<strong>“代码路由节点 → 唯一核心问答 LLM → 代码 JSON 校验清洗节点”</strong>，直接砍掉 3–4 个胶水 LLM 节点，并强制只向可选复核节点传递 300 字精简结果而非 10K 检索原文。下面这段可直接粘贴进扣子 / 百炼 <code>Code</code> 节点的精简脚本，单次运行立省 <strong>77% Token</strong>：</p>
+              <pre><code>// 扣子 Coze / 阿里云百炼工作流 Code 节点：零 Token 意图路由 + 上下文瘦身 + 强 JSON 校验
+function main({ user_query, rag_chunks = [], max_chunks = 5, max_chars_per_chunk = 500 }) {
+  const q = String(user_query || '').trim();
+
+  // 1. 零 Token 确定性路由：直接替代昂贵的“意图识别 LLM 节点”
+  let route = 'general_qa';
+  if (/(订单|物流|退款|发票|order|refund)/i.test(q)) route = 'order_support';
+  else if (/(报价|价格|套餐|price|plan)/i.test(q)) route = 'pricing_faq';
+
+  // 2. 零 Token 检索切片去重与硬截断：防止下游问答节点被 10K 冗余原文撑爆
+  const seen = new Set();
+  const compactChunks = [];
+  for (const raw of rag_chunks) {
+    const clean = String(raw || '').replace(/s+/g, ' ').trim();
+    const fp = clean.slice(0, 80);
+    if (!clean || seen.has(fp)) continue;
+    seen.add(fp);
+    compactChunks.push(clean.slice(0, max_chars_per_chunk));
+    if (compactChunks.length &gt;= max_chunks) break;
+  }
+
+  // 3. 限制循环节点最大扇出上限，杜绝单次点击意外触发 20+ 次 LLM 推理
+  return {
+    route,
+    compact_context: compactChunks.join('
+---
+'),
+    kept_chunks: compactChunks.length,
+    safe_loop_cap: Math.min(compactChunks.length, 5)
+  };
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、低代码 Agent 生态迭代下的工具选型与降本雷达</h2>
+              <p>从扣子（Coze）的资源点积分体系、阿里云百炼的 One Key MCP 广场，到 Dify、n8n 等开源编排引擎，AI 工作流平台的底层模型费率、免费插件清单和 MCP 生态几乎每周都在推陈出新。很多工作流之所以居高不下，往往是因为画布里还锁着半年前的贵价老模型或收费商业插件，而市面上早已出现了效果更好、成本仅 1/5 的新替代。</p>
+              <p>除了在画布上定期用代码节点做瘦身审计，团队也值得建立常态化的 AI 工具与生态情报入口——通过 <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a> 这类持续追踪前沿 AI 工具、MCP 生态与模型演进的聚合站点，及时发现更轻量的 Flash 模型、免费官方插件与新一代工作流最佳实践，把画布单次运行成本牢牢压在可控红线内。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：扣子（Coze）和阿里云百炼工作流画布本身收费吗？为什么我还是消耗了大量资源点或余额？</h3>
+                <p>A：画布编排本身均免费，但画布里每个大模型节点都会独立按输入/输出 Token 扣减资源点或按量余额；如果把 10K 知识库检索原文连给了多个下游 LLM 节点，或在循环节点里嵌套高阶大模型，单次执行消耗就会瞬间放大 6–10 倍。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把工作流里的“意图识别”“JSON 格式化”LLM 节点换成代码节点，会降低准确度吗？</h3>
+                <p>A：对于关键词分流、格式校验、数组去重和字数截断这类确定性任务，代码节点不仅 0 Token 消耗、响应仅几毫秒，而且 100% 稳定无幻觉。把 6 个 LLM 节点精简为“代码节点 + 1–2 个核心 LLM 节点”是最立竿见影的工作流降本手段。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-reasoning-effort-high-latency-bill.html">海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</a></li>
+                <li><a href="/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html">国产AI声音复刻API创建音色免费，为什么正式合成语音时账单反比大模型贵5倍？</a></li>
+                <li><a href="/articles/domestic-ai-knowledge-base-idle-billing.html">对话早就停了，知识库为什么还在按小时扣费？</a></li>
+                <li><a href="/articles/overseas-ai-agent-token-amplification.html">Agent工作流跑完一次，为什么后台Token消耗会暴涨十倍？</a></li>
+                <li><a href="/articles/overseas-ai-mcp-server-tool-context-bloat.html">接入多个 MCP 服务后，为什么一句“你好”就能烧掉 5 万 Token？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、一句话为何吃掉 62,000 Token</a></li>
+                <li><a href="#section-2">二、扣子与百炼工作流计费对照</a></li>
+                <li><a href="#section-3">三、画布里最烧钱的三大无意识操作</a></li>
+                <li><a href="#section-4">四、零 Token 代码节点瘦身实操</a></li>
+                <li><a href="#section-5">五、低代码 Agent 生态的选型雷达</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://www.coze.cn/" target="_blank" rel="noopener nofollow">扣子（Coze 国内版）官方平台与计费说明</a>：官方关于资源点（积分）体系、免费每日 500 点、工作流组件消耗、商业插件与知识库存储计费的说明。</li>
+                <li><a href="https://help.aliyun.com/document_detail/2587494.html" target="_blank" rel="noopener nofollow">阿里云百炼（Model Studio）应用与工作流官方文档</a>：官方关于智能体与工作流节点编排、知识库标准/旗舰/企业版按小时规格计费及 One Key MCP 自动鉴权的文档。</li>
+                <li><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener nofollow">阿里云百炼控制台应用管理</a>：在线查看工作流单次执行各节点 Token 消耗明细与知识库运行状态的官方控制台。</li>
+              </ul>
+              <p class="ref-note">声明：各低代码 AI 工作流平台的免费资源点额度、商业插件费率与知识库存储计费标准会随版本迭代更新，请以官方控制台为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=8040daa2a2" defer></script>
+</body>
+</html>

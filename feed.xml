@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Mon, 21 Dec 2026 13:58:50 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 11:35:17 +0800</lastBuildDate>
+    <item>
+      <title>国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</title>
+      <link>https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html</guid>
+      <pubDate>Tue, 22 Dec 2026 11:35:17 +0800</pubDate>
+      <description>在扣子Coze或阿里云百炼搭建AI工作流时，为何画布本身免平台费，拖入6个大模型节点跑一次却烧掉8倍资源点与Token？因为每个LLM节点都在重复吞吐上游检索原文，循环节点更会隐性扇出20次调用。本文拆解扣子资源点与百炼知识库叠加账单，并附零Token代码节点替代与上下文瘦身实操代码，助你单次立省七成。</description>
+    </item>
     <item>
       <title>海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</title>
       <link>https://ponr.org/articles/overseas-ai-reasoning-effort-high-latency-bill.html</link>

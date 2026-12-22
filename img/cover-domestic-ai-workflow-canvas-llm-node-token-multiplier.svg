@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="wfbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06141a"/>
+      <stop offset="55%" stop-color="#0b1f26"/>
+      <stop offset="100%" stop-color="#07131c"/>
+    </linearGradient>
+    <linearGradient id="wfBad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="wfGood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#wfbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="224" height="32" rx="16" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="176" y="59" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">AI 工作流节点耗费拆解</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">画布免平台费却烧 8×：6 节点逐跳重传 vs 代码节点瘦身</text>
+
+  <!-- TOP DAG: 6 LLM Nodes -->
+  <text x="64" y="152" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">A. 堆叠画布 · 6 个大模型节点逐跳重复吞吐 10K 上游检索原文（循环再翻倍）</text>
+  <rect x="64" y="166" width="846" height="168" rx="16" fill="#1e1320" stroke="#f43f5e" stroke-width="1.5"/>
+
+  <rect x="84" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="141" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">意图 LLM</text>
+  <text x="141" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">2K</text>
+  <text x="141" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  <path d="M198 248 L216 248" stroke="#fb7185" stroke-width="2.5"/>
+  <rect x="220" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="277" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">改写 LLM</text>
+  <text x="277" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">4K</text>
+  <text x="277" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  <path d="M334 248 L352 248" stroke="#fb7185" stroke-width="2.5"/>
+  <rect x="356" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="413" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">问答 LLM</text>
+  <text x="413" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">12K</text>
+  <text x="413" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  <path d="M470 248 L488 248" stroke="#fb7185" stroke-width="2.5"/>
+  <rect x="492" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="549" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">审核 LLM</text>
+  <text x="549" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">14K</text>
+  <text x="549" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  <path d="M606 248 L624 248" stroke="#fb7185" stroke-width="2.5"/>
+  <rect x="628" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="685" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">润色 LLM</text>
+  <text x="685" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">15K</text>
+  <text x="685" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  <path d="M742 248 L760 248" stroke="#fb7185" stroke-width="2.5"/>
+  <rect x="764" y="200" width="114" height="96" rx="10" fill="#2c1524" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="821" y="236" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">JSON LLM</text>
+  <text x="821" y="264" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="800">15K</text>
+  <text x="821" y="284" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="10">+RAG replay</text>
+  
+
+  <rect x="928" y="166" width="208" height="168" rx="16" fill="url(#wfBad)"/>
+  <text x="1032" y="248" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="46" font-weight="900">62K</text>
+  <text x="1032" y="284" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">单次点击消耗 Token</text>
+
+  <!-- BOTTOM DAG: Code Nodes + 2 LLM Nodes -->
+  <text x="64" y="378" fill="#5eead4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">B. 瘦身画布 · 用零 Token 代码节点替代路由/清洗/格式化，仅留 2 个核心 LLM 节点</text>
+  <rect x="64" y="392" width="846" height="160" rx="16" fill="#0c2328" stroke="#14b8a6" stroke-width="1.5"/>
+
+  <rect x="84" y="422" width="184" height="100" rx="12" fill="#0d3632" stroke="#2dd4bf" stroke-width="1.3"/>
+  <text x="176" y="460" text-anchor="middle" fill="#f0fdfa" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">代码路由节点</text>
+  <text x="176" y="492" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">0 Token · 正则分流</text>
+  <path d="M268 472 L286 472" stroke="#2dd4bf" stroke-width="2.5"/>
+  <rect x="290" y="422" width="184" height="100" rx="12" fill="#112a3d" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="382" y="460" text-anchor="middle" fill="#f0fdfa" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">唯一核心问答 LLM</text>
+  <text x="382" y="492" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">仅吞 1 次 10K 检索</text>
+  <path d="M474 472 L492 472" stroke="#2dd4bf" stroke-width="2.5"/>
+  <rect x="496" y="422" width="184" height="100" rx="12" fill="#0d3632" stroke="#2dd4bf" stroke-width="1.3"/>
+  <text x="588" y="460" text-anchor="middle" fill="#f0fdfa" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">代码清洗格式化</text>
+  <text x="588" y="492" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">0 Token · 强校验</text>
+  <path d="M680 472 L698 472" stroke="#2dd4bf" stroke-width="2.5"/>
+  <rect x="702" y="422" width="184" height="100" rx="12" fill="#112a3d" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="794" y="460" text-anchor="middle" fill="#f0fdfa" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">轻量复核（可选）</text>
+  <text x="794" y="492" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">仅传 300 字摘要</text>
+  
+
+  <rect x="928" y="392" width="208" height="160" rx="16" fill="url(#wfGood)"/>
+  <text x="1032" y="470" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="46" font-weight="900">14K</text>
+  <text x="1032" y="506" text-anchor="middle" fill="#ccfbf1" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">单次运行直省 77%</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Coze &amp; Alibaba Cloud Bailian Workflow Node Token Optimization</text>
+</svg>

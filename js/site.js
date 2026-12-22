@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html': '2026-12-22 11:35:17',
+    '/en/articles/ai-workflow-canvas-multi-node-token-multiplier-trap.html': '2026-12-22 11:35:17',
     '/articles/overseas-ai-reasoning-effort-high-latency-bill.html': '2026-12-21 13:58:50',
     '/en/articles/llm-reasoning-effort-high-cost-latency-routing.html': '2026-12-21 13:58:50',
     '/articles/domestic-ai-voice-cloning-free-train-high-tts-bill.html': '2026-12-21 10:27:21',
