@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？</title>
+  <meta name="description" content="接入OpenRouter等海外AI聚合网关时，为何标称0% Token加价，月底实付却比官方直连贵出20%？因为叠加了5.5%到8%充值手续费、BYOK超2.5万美元收5%过路费，以及多供应商自动漂移击穿Prompt Caching。本文深度拆解三层隐性费用，并附粘性供应商锁定与$25K分流实操代码助你省费。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？">
+  <meta property="og:description" content="接入OpenRouter等海外AI聚合网关时，为何标称0% Token加价，月底实付却比官方直连贵出20%？因为叠加了5.5%到8%充值手续费、BYOK超2.5万美元收5%过路费，以及多供应商自动漂移击穿Prompt Caching。本文深度拆解三层隐性费用，并附粘性供应商锁定与$25K分流实操代码助你省费。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-overseas-ai-openrouter-zero-markup-fee-cache-trap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-23T10:36:33+08:00">
+  <meta property="article:modified_time" content="2026-12-23T10:36:33+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？">
+  <meta name="twitter:description" content="接入OpenRouter等海外AI聚合网关时，为何标称0% Token加价，月底实付却比官方直连贵出20%？因为叠加了5.5%到8%充值手续费、BYOK超2.5万美元收5%过路费，以及多供应商自动漂移击穿Prompt Caching。本文深度拆解三层隐性费用，并附粘性供应商锁定与$25K分流实操代码助你省费。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-overseas-ai-openrouter-zero-markup-fee-cache-trap.png">
+  <link rel="canonical" href="https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/openrouter-zero-markup-byok-fee-provider-cache-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？",
+    "description": "接入OpenRouter等海外AI聚合网关时，为何标称0% Token加价，月底实付却比官方直连贵出20%？因为叠加了5.5%到8%充值手续费、BYOK超2.5万美元收5%过路费，以及多供应商自动漂移击穿Prompt Caching。本文深度拆解三层隐性费用，并附粘性供应商锁定与$25K分流实操代码助你省费。",
+    "image": "https://ponr.org/img/cover-overseas-ai-openrouter-zero-markup-fee-cache-trap.png",
+    "datePublished": "2026-12-23T10:36:33+08:00",
+    "dateModified": "2026-12-23T10:36:33+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html", "name": "海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "OpenRouter 的 BYOK 免费额度还是原来的每月 100 万次请求吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不是。OpenRouter 已将 BYOK 免费门槛从旧版的“100 万次请求/月”调整为按官方挂牌价折算的每月 $25,000 推理消耗额度（0% 平台费）；超过 $25,000/月 的部分按 5% 收取过路费，并直接从你的 OpenRouter 充值余额中扣减。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么在 OpenRouter 上调用 Claude，同样加了 cache_control 命中率却比直连低很多？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因为 Claude 在 OpenRouter 背后同时接入了 Anthropic 直连、AWS Bedrock 和 Google Vertex AI 等多个上游通道，而各云厂商的 KV 缓存完全隔离。如果未在请求中通过 provider.order 锁定单一上游，自动负载均衡把第 2 轮请求漂移到另一家供应商就会导致缓存彻底失效、被迫反复支付 1.25× 缓存写入费。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？", "item": "https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/openrouter-zero-markup-byok-fee-provider-cache-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>聚合网关</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--cobalt">聚合网关</span>
+            <time datetime="2026-12-23T10:36:33+08:00">发布于 2026-12-23 10:36:33</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？</h1>
+          <p class="article-lead">对于需要同时调用 Claude、GPT、Gemini 与开源权重模型的团队，OpenRouter 几乎是“一把 Key 走天下”的默认首选——官网也明确标榜<strong>“0% 模型 Token 加价（Zero Markup）”</strong>。但不少把生产流量迁过去跑满一个月的团队，拿财务对账单和官方直连一比，却发现实际支出反倒高出了 <strong>15% 到 35%</strong>。真正吃掉预算的，是藏在“0% Token 加价”背后的三层隐性成本：<strong>5.5%–8% 的充值手续费、BYOK 超额 5% 过路费，以及最容易被忽视的多供应商漂移击穿 Prompt Caching</strong>。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-overseas-ai-openrouter-zero-markup-fee-cache-trap.svg" alt="OpenRouter海外AI聚合网关充值手续费、BYOK超额过路费与多供应商漂移击穿缓存对比图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">充值手续费阶梯</span>
+            <span class="verify-val">标准版信用卡充值收 5.5%（最低 $0.80）、加密货币 5%；企业版（Business）充值费达 8%</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">BYOK 新门槛规则</span>
+            <span class="verify-val">已由旧版 100 万次改为按月 $25,000 原价推理免手续费，超出部分统一扣 5% 过路费</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">漂移击穿缓存</span>
+            <span class="verify-val">同一模型跨 Anthropic/Bedrock/Vertex 自动漂移会彻底丢失 90% 缓存命中，额外多付 15%–30%</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">最优混合策略</span>
+            <span class="verify-val">会话级锁定 provider.order + 吃满 $25K 0% BYOK + 禁用共享池回退 + 超额稳态流量直连</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、明明“0% 模型加价”，钱究竟多花在了哪三处？</h2>
+              <p>OpenRouter 确实没有在单条请求的 Token 单价上加价——Anthropic 挂牌价多少，OpenRouter 就按多少扣减你的 Credit。但聚合平台的商业模式把费用前置到了<strong>充值入口与超额路由层</strong>，并在多供应商调度中引入了<strong>缓存碎片化损耗</strong>：</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>计费/损耗维度</th>
+                      <th>OpenRouter 官方现行口径</th>
+                      <th>真实财务影响</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>充值手续费（Credit Fee）</strong></td>
+                      <td>标准版刷卡 <strong>5.5%</strong>（单笔最低 $0.80），USDC 等加密支付 <strong>5%</strong>；企业版 <strong>8%</strong></td>
+                      <td>月消耗 $10,000 仅刷卡手续费即多付 $550–$800；频繁小额充 $5 甚至触发 16% 实际费率</td>
+                    </tr>
+                    <tr>
+                      <td><strong>BYOK（自带密钥）过路费</strong></td>
+                      <td>每月前 <strong>$25,000</strong> 等值官方推理免费（0%），超出部分按原价收 <strong>5%</strong></td>
+                      <td>月消耗 $65,000 的中大型团队，超出 $40,000 部分每月白交 $2,000 网关过路费</td>
+                    </tr>
+                    <tr>
+                      <td><strong>多供应商漂移击穿缓存</strong></td>
+                      <td>默认负载均衡可能在 Anthropic / AWS Bedrock / Vertex AI 间动态切换</td>
+                      <td>上游 KV 缓存完全隔离，每漂移一次就丢失 90% 折扣并重付 1.25× 写入费，<strong>实测拉高总账单 15%–30%</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-2">
+              <h2>二、最容易踩雷的两个默认开关：“共享池回退”与“不锁供应商”</h2>
+              <p>很多研发团队为了既省 5.5% 充值费又保留统一接口，会把自己的 OpenAI / Anthropic 官方 Key 配进 OpenRouter BYOK，却忽略了后台两个极其昂贵的默认行为：</p>
+              <ul>
+                <li><strong>默认开启“Shared Capacity Fallback（共享池回退）”</strong>：当你自带的官方 Key 偶发触发 429 限流或超时时，OpenRouter 默认会把流量静默切往平台共享池——直接扣除你提前充值的（含 5.5%–8% 手续费的）OpenRouter Credits，还可能打破企业数据驻留合规边界。必须手动在 Key 设置中勾选 <strong>“Never use shared capacity”</strong> 才能彻底锁死。</li>
+                <li><strong>长上下文 Agent 没传 <code>provider.order</code></strong>：在 50K Token 的代码助手或多轮文档对话里，如果第 1 轮命中了 Anthropic 直连并付了 1.25× 缓存写入费，第 2 轮 OpenRouter 因为瞬时吞吐波动把请求路由到了 AWS Bedrock，Bedrock 根本没有 Anthropic 的 KV 缓存，于是第 2 轮不仅没拿到 0.1× 读取价，还得再付一遍 1.25× 写入费！</li>
+              </ul>
+            </section>
+
+            <section id="section-3">
+              <h2>三、什么时候该用 OpenRouter，什么时候必须切回官方直连？</h2>
+              <p>从成本与工程 ROI 来看，最理性的架构不是“全用聚合网关”或“全手写多套 SDK”，而是按月消耗规模划出清晰分界线：</p>
+              <ul>
+                <li><strong>月消耗 ≤ $25,000（中小团队 / 多模型评测 / 敏捷探索）</strong>：强烈推荐 <strong>OpenRouter BYOK 模式</strong>——既享受统一 OpenAI 兼容接口、自动降级容灾与模型热切换，又把平台手续费压到严格的 <strong>0%</strong>（同时在代码里锁死单一缓存供应商）。</li>
+                <li><strong>月消耗 &gt; $25,000（高并发稳态生产主力模型）</strong>：把占比 80% 的主力模型（例如固定调用 Claude Sonnet 或 GPT 主力）剥离出来直连官方 SDK 或自建轻量 LiteLLM 网关，彻底免掉 5% BYOK 超额费（每多跑 $10,000 立省 $500）；仅把剩余 20% 长尾模型、新发小众模型与灾备兜底留在 OpenRouter 的 $25K 免费额度内。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、实战落地：粘性供应商锁定 + BYOK $25K 免费额度分流代码</h2>
+              <p>在向 OpenRouter 发起任何带 <code>cache_control</code> 或超长上下文的多轮请求时，务必显式传入 <code>provider</code> 粘性锁，防止缓存跨云漂移；同时对月累计消耗做门槛监控，超 $25K 时自动将主力流量切往直连端点：</p>
+              <pre><code>// OpenRouter 粘性缓存锁定 + BYOK $25K 免费额度分流器（Node.js）
+function buildStickyOpenRouterRequest({
+  model,
+  messages,
+  preferredProvider = 'Anthropic', // 锁定单一上游，杜绝跨 Bedrock/Vertex 击穿 90% 缓存
+  allowFallbacks = false           // 缓存密集型长会话严禁静默漂移
+}) {
+  return {
+    model,
+    messages,
+    provider: {
+      order: [preferredProvider],
+      allow_fallbacks: allowFallbacks,
+      require_parameters: true     // 确保路由到的上游原生支持 cache_control 等关键参数
+    }
+  };
+}
+
+function selectGatewayEndpoint({ monthlyByokSpendUsd, isLongTailModel }) {
+  // 月消耗在 $25,000 BYOK 免费额度内，或调用长尾新模型：走 OpenRouter（0% 过路费）
+  if (isLongTailModel || monthlyByokSpendUsd &lt; 24000) {
+    return {
+      gateway: 'openrouter-byok',
+      baseUrl: 'https://openrouter.ai/api/v1',
+      note: '0% platform fee (ensure "Never use shared capacity" is enabled in dashboard)'
+    };
+  }
+  // 超过 $25K/月 门槛后，主力稳态流量直连官方 API，免交 5% BYOK 超额过路费
+  return {
+    gateway: 'direct-official',
+    baseUrl: 'https://api.anthropic.com/v1',
+    note: 'Direct routing avoids 5% BYOK overage fee ($500 saved per $10K)'
+  };
+}</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、聚合生态高速迭代下的模型性价比与平台政策追踪</h2>
+              <p>从 OpenRouter 将 BYOK 免费额度从“100 万次请求”改版为“$25,000/月 推理价值”，到各家云托管商（Bedrock、Vertex AI、Fireworks、Together）轮番调整缓存支持与吞吐价格，海外聚合网关的套利空间和避坑规则几乎每个季度都在重写。</p>
+              <p>除了在自家网关层埋好粘性锁与 $25K 预算分流，工程与产品负责人也值得借助像 <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a> 这类持续追踪全球 AI 模型生态、聚合平台政策变动与高性价比新模型发布的聚合信息站，第一时间掌握新晋低价推理通道与官方规则调整，不再为信息滞后白付 20% 隐性通道税。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：OpenRouter 的 BYOK 免费额度还是原来的每月 100 万次请求吗？</h3>
+                <p>A：不是。OpenRouter 已更新计费口径，目前标准版与企业版的 BYOK 免费额度为每月 <strong>$25,000 等值官方挂牌推理费用</strong>（0% 平台费）；超出部分按 5% 收取过路费并从充值余额中扣除。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：为什么在 OpenRouter 上调用 Claude，同样加了 <code>cache_control</code> 命中率却比直连低很多？</h3>
+                <p>A：因为未锁定上游供应商时，请求可能在 Anthropic 直连、AWS Bedrock 和 Vertex AI 之间漂移，而三家云厂商的 KV 缓存互相隔离。在请求体中加上 <code>provider: { order: ["Anthropic"], allow_fallbacks: false }</code> 即可恢复与官方直连一致的 90% 缓存命中率。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</a></li>
+                <li><a href="/articles/overseas-ai-reasoning-effort-high-latency-bill.html">海外大模型把reasoning_effort全局写死high，为什么简单任务输出账单暴涨8倍？</a></li>
+                <li><a href="/articles/overseas-ai-prompt-cache-stampede-concurrency.html">提示词前缀一字未改，为什么高并发同时发30个海外AI请求会让缓存命中率归零？</a></li>
+                <li><a href="/articles/overseas-ai-gateway-fallback-billing-spike.html">AI 网关配了自动容灾（Fallback），为什么一次 429 限流能让账单暴涨 20 倍？</a></li>
+                <li><a href="/articles/overseas-ai-regional-data-residency-premium.html">海外AI接口开启区域数据驻留，为什么同一模型单价多收10%且更容易撞限流？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、0% 加价为何多花在三处</a></li>
+                <li><a href="#section-2">二、共享池回退与供应商漂移坑</a></li>
+                <li><a href="#section-3">三、何时用 OpenRouter 何时直连</a></li>
+                <li><a href="#section-4">四、粘性锁定与 $25K 分流代码</a></li>
+                <li><a href="#section-5">五、聚合生态与政策变动追踪</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://openrouter.ai/docs/faq" target="_blank" rel="noopener nofollow">OpenRouter Official FAQ &amp; Pricing</a>：官方关于 0% Token 加价、5.5% 刷卡充值费（最低 $0.80）、5% 加密充值费及企业版 8% 充值费的说明。</li>
+                <li><a href="https://openrouter.ai/docs/use-cases/byok" target="_blank" rel="noopener nofollow">OpenRouter BYOK (Bring Your Own Key) Docs</a>：官方关于每月 $25,000 免费 BYOK 额度、超额 5% 费用及“Never use shared capacity”严格回退开关的文档。</li>
+                <li><a href="https://openrouter.ai/docs/features/provider-routing" target="_blank" rel="noopener nofollow">OpenRouter Provider Routing &amp; Caching Docs</a>：官方关于 <code>provider.order</code>、<code>allow_fallbacks</code> 与上游原生 Prompt Caching 透传机制的技术文档。</li>
+              </ul>
+              <p class="ref-note">声明：聚合网关的充值手续费率、BYOK 免费额度门槛与上游缓存支持策略会随平台版本调整，请以官方最新文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=97d0c290c2" defer></script>
+</body>
+</html>

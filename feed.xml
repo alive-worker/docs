@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Tue, 22 Dec 2026 11:35:17 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 10:36:33 +0800</lastBuildDate>
+    <item>
+      <title>海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？</title>
+      <link>https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html</link>
+      <guid>https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html</guid>
+      <pubDate>Wed, 23 Dec 2026 10:36:33 +0800</pubDate>
+      <description>接入OpenRouter等海外AI聚合网关时，为何标称0% Token加价，月底实付却比官方直连贵出20%？因为叠加了5.5%到8%充值手续费、BYOK超2.5万美元收5%过路费，以及多供应商自动漂移击穿Prompt Caching。本文深度拆解三层隐性费用，并附粘性供应商锁定与$25K分流实操代码助你省费。</description>
+    </item>
     <item>
       <title>国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</title>
       <link>https://ponr.org/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html</link>

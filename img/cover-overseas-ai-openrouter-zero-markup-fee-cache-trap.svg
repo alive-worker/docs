@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070f21"/>
+      <stop offset="55%" stop-color="#0e1a36"/>
+      <stop offset="100%" stop-color="#0a1326"/>
+    </linearGradient>
+    <linearGradient id="orBad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="orGood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#orbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="224" height="32" rx="16" fill="#172554" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="176" y="59" text-anchor="middle" fill="#bfdbfe" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">海外聚合网关隐性成本拆解</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">标称 0% 模型加价，为何实付仍多出 20%+ 隐性成本？</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="64" y="142" width="584" height="410" rx="18" fill="#15172b" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="90" y="178" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">1. “0% 模型加价”背后的三层隐性附加成本</text>
+
+  <rect x="90" y="198" width="532" height="58" rx="10" fill="#261423" stroke="#fb7185" stroke-width="1"/>
+  <text x="110" y="232" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">01 · 充值手续费：刷卡 5.5%（最低 $0.8）· 加密 5% · 企业版 8%</text>
+
+  <rect x="90" y="268" width="532" height="58" rx="10" fill="#261423" stroke="#fb7185" stroke-width="1"/>
+  <text x="110" y="302" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">02 · BYOK 过路费：月 $25K 内免费，超出部分按官方原价收 5%</text>
+
+  <rect x="90" y="338" width="532" height="92" rx="10" fill="#2d1322" stroke="#e11d48" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="110" y="368" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="800">03 · 多供应商自动漂移击穿 90% 提示词缓存（最隐蔽！）</text>
+  <text x="110" y="400" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="12">第1轮 Anthropic → 第2轮 Bedrock → 第3轮 Vertex（3次冷写入）</text>
+
+  <rect x="90" y="446" width="532" height="84" rx="14" fill="url(#orBad)"/>
+  <text x="356" y="492" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="36" font-weight="900">+20%~35%</text>
+  <text x="356" y="518" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">对比直连粘性缓存的真实溢价</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="672" y="142" width="464" height="410" rx="18" fill="#0e1c36" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="698" y="178" fill="#93c5fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">2. 零过路费粘性路由架构</text>
+
+  <rect x="698" y="198" width="412" height="70" rx="12" fill="#13294b" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="718" y="226" fill="#93c5fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">01 · 会话级锁定单一上游供应商</text>
+  <text x="718" y="252" fill="#dbeafe" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12">保住 90% Prompt Cache 命中率不漂移</text>
+
+  <rect x="698" y="280" width="412" height="70" rx="12" fill="#13294b" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="718" y="308" fill="#93c5fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">02 · 吃满每月 $25K 零手续费 BYOK 额度</text>
+  <text x="718" y="334" fill="#dbeafe" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12">开启“禁用共享池回退”防悄悄扣充值金</text>
+
+  <rect x="698" y="362" width="412" height="70" rx="12" fill="#13294b" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="718" y="390" fill="#93c5fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">03 · 超 $25K/月稳态流量切回官方直连</text>
+  <text x="718" y="416" fill="#dbeafe" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12">免交 5% 过路费并直享官方原生配额</text>
+
+  <rect x="698" y="446" width="412" height="84" rx="14" fill="url(#orGood)"/>
+  <text x="904" y="492" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="36" font-weight="900">0% Fee</text>
+  <text x="904" y="518" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">零手续费 + 守住 90% 缓存命中</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · OpenRouter Credit Fees, BYOK $25K Allowance &amp; Provider Pinning</text>
+</svg>
