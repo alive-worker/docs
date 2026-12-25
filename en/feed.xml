@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/en/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical, first-hand guides on subscribing to ChatGPT, Claude, Gemini and more from abroad — payment channels, virtual cards, stablecoins, account security, and team fund management.</description>
   <language>en-us</language>
-        <lastBuildDate>Wed, 23 Dec 2026 10:36:33 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 10:36:37 +0800</lastBuildDate>
+    <item>
+      <title>Why Idle Cloud Code Sandboxes Multiply AI Agent Bills 10x</title>
+      <link>https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html</link>
+      <guid>https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html</guid>
+      <pubDate>Fri, 25 Dec 2026 10:36:37 +0800</pubDate>
+      <description>Per-second AI code sandboxes look cheap, yet 30-min default keep-alive TTLs and orphan retries multiply bills 10x. Cut spend 90% with explicit teardown.</description>
+    </item>
     <item>
       <title>Why Zero-Markup OpenRouter Still Costs 20% More Than Direct</title>
       <link>https://ponr.org/en/articles/openrouter-zero-markup-byok-fee-provider-cache-trap.html</link>

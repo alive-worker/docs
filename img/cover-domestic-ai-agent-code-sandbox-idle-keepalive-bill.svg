@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="sbbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111d"/>
+      <stop offset="55%" stop-color="#0d1b2a"/>
+      <stop offset="100%" stop-color="#07131c"/>
+    </linearGradient>
+    <linearGradient id="sbBad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="sbGood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="sbIdle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sbbg)"/>
+
+  <!-- Header -->
+  <rect x="64" y="38" width="236" height="32" rx="16" fill="#0f3d3e" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="182" y="59" text-anchor="middle" fill="#99f6e4" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700">AI Agent 云端沙箱计费拆解</text>
+  <text x="64" y="108" fill="#f8fafc" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="33" font-weight="800">代码只跑 3 秒却按 30 分钟扣费：沙箱保活空转 vs 显式销毁</text>
+
+  <!-- TOP PANEL: Default Keep-Alive Idle Trap -->
+  <text x="64" y="152" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">A. 默认保活陷阱 · 执行 3 秒 Python 后不销毁容器，每个会话空转 30 分钟照扣整机 vCPU</text>
+  <rect x="64" y="166" width="846" height="168" rx="16" fill="#1e1320" stroke="#f43f5e" stroke-width="1.5"/>
+
+  <!-- Timeline bar top -->
+  <rect x="88" y="206" width="54" height="72" rx="10" fill="#22c55e" stroke="#86efac" stroke-width="1.2"/>
+  <text x="115" y="238" text-anchor="middle" fill="#052e16" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="900">3s</text>
+  <text x="115" y="258" text-anchor="middle" fill="#052e16" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="11" font-weight="700">运行</text>
+
+  <rect x="148" y="206" width="738" height="72" rx="10" fill="url(#sbIdle)" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <text x="517" y="238" text-anchor="middle" fill="#fecdd3" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="17" font-weight="800">1,797 秒会话保活空转（用户已关页面，MicroVM 仍在计费）</text>
+  <text x="517" y="262" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="600">5,000 sessions/day × 30 min TTL = 2,500 container-hours/day · 99.8% idle waste</text>
+
+  <text x="88" y="310" fill="#fda4af" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="600">叠加风险：工具超时重试未回收 → 孤儿沙箱并发堆积，直至触达最大 TTL 才强制释放</text>
+
+  <!-- Right KPI Bad -->
+  <rect x="928" y="166" width="208" height="168" rx="16" fill="url(#sbBad)"/>
+  <text x="1032" y="248" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">600×</text>
+  <text x="1032" y="284" text-anchor="middle" fill="#ffe4e6" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">空转保活计费放大</text>
+
+  <!-- BOTTOM PANEL: Explicit Lifecycle & Short TTL -->
+  <text x="64" y="378" fill="#6ee7b7" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="700">B. 生产级治理 · 无状态任务执行完 finally 立即 destroy，长会话按 SSE 心跳自动回收</text>
+  <rect x="64" y="392" width="846" height="160" rx="16" fill="#0b2220" stroke="#10b981" stroke-width="1.5"/>
+
+  <rect x="88" y="424" width="180" height="96" rx="12" fill="#0d3632" stroke="#34d399" stroke-width="1.3"/>
+  <text x="178" y="460" text-anchor="middle" fill="#ecfdf5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">1. 任务分流</text>
+  <text x="178" y="490" text-anchor="middle" fill="#a7f3d0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">纯计算走 60s 短 TTL</text>
+  <path d="M268 472 L292 472" stroke="#34d399" stroke-width="2.5"/>
+
+  <rect x="296" y="424" width="188" height="96" rx="12" fill="#112a3d" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="390" y="460" text-anchor="middle" fill="#f0f9ff" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">2. finally 显式销毁</text>
+  <text x="390" y="490" text-anchor="middle" fill="#bae6fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">输出落盘后立刻释放</text>
+  <path d="M484 472 L508 472" stroke="#34d399" stroke-width="2.5"/>
+
+  <rect x="512" y="424" width="184" height="96" rx="12" fill="#0d3632" stroke="#34d399" stroke-width="1.3"/>
+  <text x="604" y="460" text-anchor="middle" fill="#ecfdf5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">3. 断连心跳巡检</text>
+  <text x="604" y="490" text-anchor="middle" fill="#a7f3d0" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">SSE 断开 90s 内清理</text>
+  <path d="M696 472 L720 472" stroke="#34d399" stroke-width="2.5"/>
+
+  <rect x="724" y="424" width="162" height="96" rx="12" fill="#112a3d" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="805" y="460" text-anchor="middle" fill="#f0f9ff" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="15" font-weight="800">4. 租户并发熔断</text>
+  <text x="805" y="490" text-anchor="middle" fill="#bae6fd" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="12" font-weight="600">杜绝孤儿容器泄露</text>
+
+  <!-- Right KPI Good -->
+  <rect x="928" y="392" width="208" height="160" rx="16" fill="url(#sbGood)"/>
+  <text x="1032" y="470" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="44" font-weight="900">-90%</text>
+  <text x="1032" y="506" text-anchor="middle" fill="#d1fae5" font-family="system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">月度沙箱账单直降</text>
+
+  <!-- Footer -->
+  <text x="64" y="596" fill="#64748b" font-family="ui-monospace,Consolas,monospace" font-size="14">ponr.org · AI Service Guide · Cloud Code Sandbox Keep-Alive &amp; Lifecycle Cost Control</text>
+</svg>

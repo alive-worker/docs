@@ -6,7 +6,14 @@
   <atom:link href="https://ponr.org/feed.xml" rel="self" type="application/rss+xml"/>
   <description>围绕海外 AI 服务订阅开通、支付通道、虚拟卡、稳定币支付、账号安全与团队资金管理的原创实用长文，中文更新。</description>
   <language>zh-cn</language>
-        <lastBuildDate>Wed, 23 Dec 2026 10:36:33 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 10:36:37 +0800</lastBuildDate>
+    <item>
+      <title>国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？</title>
+      <link>https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html</link>
+      <guid>https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html</guid>
+      <pubDate>Fri, 25 Dec 2026 10:36:37 +0800</pubDate>
+      <description>给国产AI Agent开启云端代码解释器与沙箱按秒计费看似极便宜，为何月底账单反比大模型Token贵出10倍？根源在于跑完3秒Python后默认保活30分钟照扣整机vCPU、最小计费步长向上取整与超时重试泄露孤儿容器。本文深度拆解云端沙箱保活计费模型并附显式销毁与SSE心跳回收代码，助你直降九成沙箱开支。</description>
+    </item>
     <item>
       <title>海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？</title>
       <link>https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html</link>

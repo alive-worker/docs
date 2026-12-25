@@ -215,6 +215,8 @@
 
   // Publish dates keyed by article URL — single source for the sidebar time labels.
   var DATES = {
+    '/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html': '2026-12-25 10:36:37',
+    '/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html': '2026-12-25 10:36:37',
     '/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html': '2026-12-23 10:36:33',
     '/en/articles/openrouter-zero-markup-byok-fee-provider-cache-trap.html': '2026-12-23 10:36:33',
     '/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html': '2026-12-22 11:35:17',

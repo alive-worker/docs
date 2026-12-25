@@ -5,7 +5,21 @@
     <loc>https://ponr.org/en/articles/embedding-reindex-dimension-storage-cost.html</loc>
     <lastmod>2026-12-05T19:06:27+08:00</lastmod>
   </url>
-                <url>
+                  <url>
+    <loc>https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html"/>
+  </url>
+  <url>
+    <loc>https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html"/>
+  </url>
+  <url>
     <loc>https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html"/>

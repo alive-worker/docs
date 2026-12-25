@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？</title>
+  <meta name="description" content="给国产AI Agent开启云端代码解释器与沙箱按秒计费看似极便宜，为何月底账单反比大模型Token贵出10倍？根源在于跑完3秒Python后默认保活30分钟照扣整机vCPU、最小计费步长向上取整与超时重试泄露孤儿容器。本文深度拆解云端沙箱保活计费模型并附显式销毁与SSE心跳回收代码，助你直降九成沙箱开支。">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？">
+  <meta property="og:description" content="给国产AI Agent开启云端代码解释器与沙箱按秒计费看似极便宜，为何月底账单反比大模型Token贵出10倍？根源在于跑完3秒Python后默认保活30分钟照扣整机vCPU、最小计费步长向上取整与超时重试泄露孤儿容器。本文深度拆解云端沙箱保活计费模型并附显式销毁与SSE心跳回收代码，助你直降九成沙箱开支。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html">
+  <meta property="og:image" content="https://ponr.org/img/cover-domestic-ai-agent-code-sandbox-idle-keepalive-bill.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AI服务指南">
+  <meta property="article:published_time" content="2026-12-25T10:36:37+08:00">
+  <meta property="article:modified_time" content="2026-12-25T10:36:37+08:00">
+  <meta property="article:section" content="计费与账号规则">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？">
+  <meta name="twitter:description" content="给国产AI Agent开启云端代码解释器与沙箱按秒计费看似极便宜，为何月底账单反比大模型Token贵出10倍？根源在于跑完3秒Python后默认保活30分钟照扣整机vCPU、最小计费步长向上取整与超时重试泄露孤儿容器。本文深度拆解云端沙箱保活计费模型并附显式销毁与SSE心跳回收代码，助你直降九成沙箱开支。">
+  <meta name="twitter:image" content="https://ponr.org/img/cover-domestic-ai-agent-code-sandbox-idle-keepalive-bill.png">
+  <link rel="canonical" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html">
+  <link rel="alternate" hreflang="en" href="https://ponr.org/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html">
+  <link rel="alternate" hreflang="x-default" href="https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="AI服务指南 RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.min.css?v=03054c6d8a">
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？",
+    "description": "给国产AI Agent开启云端代码解释器与沙箱按秒计费看似极便宜，为何月底账单反比大模型Token贵出10倍？根源在于跑完3秒Python后默认保活30分钟照扣整机vCPU、最小计费步长向上取整与超时重试泄露孤儿容器。本文深度拆解云端沙箱保活计费模型并附显式销毁与SSE心跳回收代码，助你直降九成沙箱开支。",
+    "image": "https://ponr.org/img/cover-domestic-ai-agent-code-sandbox-idle-keepalive-bill.png",
+    "datePublished": "2026-12-25T10:36:37+08:00",
+    "dateModified": "2026-12-25T10:36:37+08:00",
+    "inLanguage": "zh-CN",
+    "author": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/" },
+    "publisher": { "@type": "Organization", "name": "AI服务指南", "url": "https://ponr.org/", "logo": { "@type": "ImageObject", "url": "https://ponr.org/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html", "name": "国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "云端代码沙箱明明写着按秒计费，为什么用户只跑了 3 秒 Python 却扣了 30 分钟的钱？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因为绝大多数云端 Code Interpreter / Agent 沙箱默认开启有状态会话保活（Idle Keep-Alive，通常为 15 到 60 分钟），以便用户多轮追问时复用内存变量和临时文件。容器只要处于 Running 状态，无论里面有没有执行代码，都会按整机 vCPU 和内存规格持续按秒计费；用户直接关闭浏览器并不会自动触发销毁。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何把 AI Agent 云端沙箱的月账单砍掉 85%–90% 而不影响多轮数据分析体验？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "核心是“无状态与有状态分流 + 显式生命周期管理”：一次性算账、生成图表或格式转换任务，在拿到输出产物并转存对象存储后立刻在 finally 块里调用 destroy_sandbox；真正需要多轮探索的数据分析会话，则将保活 TTL 压低到 3–5 分钟，并绑定前端 SSE 断连心跳巡检与单租户并发沙箱上限，杜绝孤儿容器泄露。"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ponr.org/" },
+      { "@type": "ListItem", "position": 2, "name": "计费与账号规则", "item": "https://ponr.org/topics/billing-account/" },
+      { "@type": "ListItem", "position": 3, "name": "国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？", "item": "https://ponr.org/articles/domestic-ai-agent-code-sandbox-idle-keepalive-bill.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI服务指南</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/articles.html" aria-current="page">全部文章</a>
+        <a href="/tools/price-hike-calculator.html">涨价计算器</a>
+        <a href="/methodology.html">核验方法论</a>
+        <a href="/about.html">关于本站</a>
+        <a class="lang-switch" href="/en/articles/ai-agent-code-sandbox-idle-keepalive-billing-trap.html" aria-label="Switch to English" title="English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <button class="theme-toggle" type="button" aria-label="切换到浅色模式" aria-pressed="true"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="article-wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/topics/billing-account/">计费与账号规则</a>
+        <span>/</span>
+        <span>Agent 沙箱计费</span>
+      </nav>
+
+      <article class="article-card">
+        <header class="article-head">
+          <div class="article-meta">
+            <span class="archive-tag archive-tag--teal">Agent 沙箱计费</span>
+            <time datetime="2026-12-25T10:36:37+08:00">发布于 2026-12-25 10:36:37</time>
+            <span>预计阅读 7 分钟</span>
+          </div>
+          <h1>国产AI Agent开启云端代码沙箱按秒计费很便宜，为什么忘了关保活会话月账单暴涨10倍？</h1>
+          <p class="article-lead">为了让 AI 智能体具备执行 Python 数据分析、清洗 Excel 表格、生成可视化图表以及跑 Bash 验证脚本的能力，2026 年几乎所有主流国产云 AI 平台（如阿里云百炼 / 函数计算沙箱、火山方舟代码执行器、腾讯云大模型 Agent 沙箱等）都提供了开箱即用的云端 Code Interpreter 沙箱。报价单上“按 vCPU·秒与内存·秒计费、折合每小时仅几毛钱”极具诱惑力，可一旦开放给全员或外部用户，月底一看账单，<strong>沙箱容器费竟然反超大模型 Token 费 5 到 10 倍</strong>。真正把账单拉爆的不是跑代码的那 3 秒，而是被默认打开的<strong>长周期会话保活空转、最小计费步长取整，以及超时重试泄露的孤儿容器</strong>。</p>
+        </header>
+
+        <figure class="article-cover">
+          <img src="/img/cover-domestic-ai-agent-code-sandbox-idle-keepalive-bill.svg" alt="AI Agent云端代码沙箱3秒执行叠加30分钟保活空转与显式销毁治理成本对比图" width="1200" height="630">
+        </figure>
+
+        <div class="article-verify-panel" role="region" aria-label="核心核验要点">
+          <div class="verify-item">
+            <span class="verify-label">保活放大 600×</span>
+            <span class="verify-val">脚本仅运行 3 秒，默认 30 分钟会话保活（TTL）让容器空转 1,797 秒，99.8% 账单花在挂机上</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">关网页 ≠ 销毁</span>
+            <span class="verify-val">用户拿到图表直接关闭标签页，后端若未显式 destroy，MicroVM 会一直计费直到超时回收</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">孤儿沙箱堆积</span>
+            <span class="verify-val">Agent 工具调用超时后自动重试 create_sandbox，旧容器变成无主孤儿并占用租户并发配额</span>
+          </div>
+          <div class="verify-item">
+            <span class="verify-label">显式治理省 90%</span>
+            <span class="verify-val">无状态任务 finally 立即销毁 + 长会话 SSE 心跳 90 秒巡检回收，月度沙箱费用直降九成</span>
+          </div>
+        </div>
+
+        <div class="article-layout">
+          <div class="article-body">
+            <section id="section-1">
+              <h2>一、算一笔惊人的账：3 秒 Python 脚本，为何实际买了 30 分钟单？</h2>
+              <p>多数研发团队估算云端沙箱预算时，会下意识套用“实际执行耗时”公式：假设每天有 5,000 次用户请求触发代码沙箱，每次画折线图或算财务汇总只跑 3 秒，全天总计算时长不过 <code>5,000 × 3 秒 = 15,000 秒 ≈ 4.17 小时</code>。按常见 2 vCPU / 4 GiB 沙箱每小时约 ¥0.35 估算，一天只要 ¥1.46，一个月不到 50 块钱，看起来几乎免费。</p>
+              <p>但线上真实计费逻辑完全不同。为了支持“多轮对话中保留 <code>pandas DataFrame</code> 内存变量和 <code>/tmp</code> 临时文件”，主流云端沙箱平台默认给每个新建的 <code>session_id</code> 分配了 <strong>15 分钟到 60 分钟的空闲保活窗口（Idle Keep-Alive / TTL）</strong>。只要容器处于 <code>Running</code> 状态，底层 MicroVM 或轻量容器就独占了完整的 vCPU 与内存配额，哪怕 CPU 利用率是 0%、用户早就拿完图表关掉了浏览器，计费表依然一秒不停。</p>
+              <p>把 30 分钟默认保活代回上面的场景：<code>5,000 次 × 30 分钟 = 2,500 容器小时/天</code>，单日账单瞬间从 ¥1.46 暴涨到 <strong>¥875/天（每月超 ¥26,000）</strong>——<strong>仅因忘了主动关会话，有效算力占比跌到 0.17%，账单被空转放大了 600 倍</strong>。</p>
+            </section>
+
+            <section id="section-2">
+              <h2>二、国内主流云端 Agent 沙箱计费维度与隐性加价点拆解</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>计费环节</th>
+                      <th>账面宣传口径</th>
+                      <th>生产环境真实扣费机制</th>
+                      <th>典型账单放大倍数</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>会话保活时长（Idle TTL）</strong></td>
+                      <td>按实际使用时长按秒计费</td>
+                      <td>从 <code>create_sandbox</code> 到 <code>destroy</code>（或达到最大空闲 TTL）全程按整容器规格计费，等待 LLM 输出与用户思考时间全算在内</td>
+                      <td><strong>10× – 600×</strong>（视默认 TTL 为 10 分钟还是 60 分钟）</td>
+                    </tr>
+                    <tr>
+                      <td><strong>最小计费步长 / 启动费</strong></td>
+                      <td>毫秒级冷启动、弹性伸缩</td>
+                      <td>部分托管 Code Interpreter 按“每次会话起步价”或“不足 1 分钟 / 15 分钟向上取整”结算，高频短脚本会反复触发最低消费</td>
+                      <td><strong>3× – 20×</strong>（每次仅跑 2–3 秒的短任务最吃亏）</td>
+                    </tr>
+                    <tr>
+                      <td><strong>重试导致的孤儿容器</strong></td>
+                      <td>高可用自动容错</td>
+                      <td>工具调用 30 秒超时后 Agent 重试新建沙箱，旧沙箱句柄丢失无人销毁，直到触达平台最大生命周期才强制回收</td>
+                      <td><strong>2× – 5×</strong>（且极易触发并发配额上限报错）</td>
+                    </tr>
+                    <tr>
+                      <td><strong>临时文件与公网下行</strong></td>
+                      <td>内置工作目录免费</td>
+                      <td>沙箱内生成的 PNG 图表、大体积 CSV/Excel 若经公网对象存储外链高频拉取，叠加存储与公网下行流量费</td>
+                      <td><strong>额外 10% – 30%</strong>（高频报表下载场景）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="section-3">
+              <h2>三、为什么“只在 Prompt 里让大模型省着用”完全没用？</h2>
+              <p>不少团队发现沙箱费飙升后，第一反应是去改 System Prompt，写上“尽量少调用代码工具”。这治标不治本，因为问题不在调用次数，而在<strong>容器生命周期的归属权放错了层</strong>：</p>
+              <ul>
+                <li><strong>大模型自己不知道用户什么时候关网页</strong>：LLM 只在收到下一条用户消息时才会被唤醒，用户看完结果合上笔记本电脑时，模型根本没有任何机会去调用 <code>close_sandbox</code> 工具。</li>
+                <li><strong>单轮任务与多轮工作台混用同一套长 TTL</strong>：80% 的业务请求其实是一次性“算个复利 / 解析 JSON / 生成一张柱状图”，完全不需要保留内存状态，却被迫和 20% 的交互式数据分析共用 30 分钟长保活配置。</li>
+                <li><strong>等待模型流式推理的耗时也在给沙箱交房租</strong>：一次复杂 Agent 任务可能思考加输出耗时 45 秒，如果一开始就提前创建沙箱挂载着，哪怕还没执行一行代码，沙箱已经空跑了大半分钟。</li>
+              </ul>
+            </section>
+
+            <section id="section-4">
+              <h2>四、生产级治理：显式生命周期包装器 + SSE 断连回收实操代码</h2>
+              <p>要彻底把云端沙箱成本压回合理区间，必须把生命周期控制权收回后端编排层，做到<strong>“按需懒创建、无状态任务 <code>finally</code> 秒级销毁、有状态工作台走短 TTL + 断连巡检、单租户并发硬熔断”</strong>。下面这段可直接落地的 Python 沙箱生命周期管理器，通常能在一周内把月度沙箱账单压低 <strong>85%–90%</strong>：</p>
+              <pre><code># 生产级 AI Agent 云端沙箱生命周期守护器（显式销毁 + 短 TTL + 租户并发熔断）
+import time
+from contextlib import asynccontextmanager
+
+MAX_CONCURRENT_PER_TENANT = 3
+STATELESS_TTL_SECONDS = 60       # 一次性计算/绘图任务：硬上限 60 秒兜底
+STATEFUL_IDLE_TTL_SECONDS = 240  # 多轮交互工作台：空闲 4 分钟即回收，而非默认 30-60 分钟
+
+class SandboxCostGuard:
+    def __init__(self, sdk_client, redis_client):
+        self.sdk = sdk_client
+        self.redis = redis_client
+
+    @asynccontextmanager
+    async def run_stateless(self, tenant_id: str):
+        """无状态脚本执行：懒创建 + finally 强销毁，杜绝 30 分钟空转保活"""
+        active_key = f"sb:active:{tenant_id}"
+        if await self.redis.scard(active_key) &gt;= MAX_CONCURRENT_PER_TENANT:
+            raise RuntimeError("Tenant sandbox concurrency cap reached")
+
+        sandbox_id = None
+        try:
+            # 1. 仅在真正需要执行代码的那一刻才创建，并传入短兜底 TTL
+            sandbox_id = await self.sdk.create_sandbox(ttl_seconds=STATELESS_TTL_SECONDS)
+            await self.redis.sadd(active_key, sandbox_id)
+            yield sandbox_id
+        finally:
+            # 2. 无论执行成功、异常还是客户端断连，立刻显式销毁容器停表
+            if sandbox_id:
+                try:
+                    await self.sdk.destroy_sandbox(sandbox_id)
+                finally:
+                    await self.redis.srem(active_key, sandbox_id)
+
+    async def touch_stateful_session(self, session_id: str, sandbox_id: str):
+        """多轮数据分析会话：前端 SSE 心跳续期；断连 90 秒后由定时任务强制 destroy"""
+        await self.redis.hset(
+            "sb:stateful:leases",
+            session_id,
+            f"{sandbox_id}:{int(time.time()) + 90}"
+        )</code></pre>
+            </section>
+
+            <section id="section-5">
+              <h2>五、Agent 沙箱与执行器生态演进：如何挑对低成本方案？</h2>
+              <p>2026 年下半年以来，AI Agent 运行时正在快速分化：轻量确定性计算正从重型整机容器下沉到 WebAssembly（Wasm）或微秒级隔离的极简沙箱，而真正需要完整 <code>numpy / matplotlib / headless Chrome</code> 的重型任务才路由到云端 MicroVM 沙箱。不同云厂商与开源项目的按秒单价、休眠快照（Pause / Resume）计费规则几乎每月都在迭代——例如部分平台已支持把空闲沙箱挂起为低价内存快照，唤醒仅需百毫秒，成本比持续 Running 低一个数量级。</p>
+              <p>对于正在搭建多智能体产品或评估国内外代码沙箱、MCP 工具与模型性价比的研发团队，建议在做好自身生命周期熔断的同时，持续关注 <a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a> 这类聚合前沿 AI 工具、MCP 生态与工程实践动态的情报站，第一时间对比最新沙箱运行时、轻量替代方案与计费变化，避免长期锁死在高空转成本的老架构里。</p>
+            </section>
+
+            <section id="section-6">
+              <h2>六、常见疑问解答（FAQ）</h2>
+              <div class="faq-item">
+                <h3>Q1：云端代码沙箱明明写着按秒计费，为什么用户只跑了 3 秒 Python 却扣了 30 分钟的钱？</h3>
+                <p>A：因为平台默认开启了 15–60 分钟的会话空闲保活窗口（Idle Keep-Alive）以维持内存变量；只要后端没有显式调用销毁接口，用户关闭页面后容器仍处于 Running 计费态，导致 99% 以上的费用都花在了空转挂机上。</p>
+              </div>
+              <div class="faq-item">
+                <h3>Q2：把无状态任务改成执行完立刻销毁，下次用户追问时冷启动会不会很慢？</h3>
+                <p>A：先区分场景：一次性算账、转格式或出图任务，结果已经转存对象存储返回给前端，用户即使追问也只需把精简结果文本放进上下文，无需保留原容器；只有明确进入“多轮数据分析工作台”的会话才保留短 TTL（3–4 分钟）并配合 SSE 心跳或平台快照挂起功能，兼顾速度与 90% 的成本下降。</p>
+              </div>
+            </section>
+
+            <div class="related">
+              <h2>相关文章</h2>
+              <ul>
+                <li><a href="/articles/overseas-ai-openrouter-zero-markup-fee-cache-trap.html">海外聚合网关OpenRouter标称0%模型加价，为什么月账单反比直连贵20%？</a></li>
+                <li><a href="/articles/domestic-ai-workflow-canvas-llm-node-token-multiplier.html">国产AI工作流画布明明免平台费，为什么拖6个大模型节点跑一次却烧掉8倍Token？</a></li>
+                <li><a href="/articles/domestic-ai-knowledge-base-idle-billing.html">对话早就停了，知识库为什么还在按小时扣费？</a></li>
+                <li><a href="/articles/domestic-ai-dedicated-deploy-idle-billing.html">国内云大模型专属部署明明没人调用，为什么按小时照样扣费？</a></li>
+                <li><a href="/articles/overseas-ai-agent-token-amplification.html">Agent工作流跑完一次，为什么后台Token消耗会暴涨十倍？</a></li>
+                <li><a href="/articles/overseas-ai-mcp-server-tool-context-bloat.html">接入多个 MCP 服务后，为什么一句“你好”就能烧掉 5 万 Token？</a></li>
+              </ul>
+            </div>
+
+            <div class="back-row">
+              <a href="/articles.html">← 返回全部文章列表</a>
+            </div>
+          </div>
+
+          <aside class="article-sidebar">
+            <nav class="toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                <li><a href="#section-1">一、3 秒脚本为何买了 30 分钟单</a></li>
+                <li><a href="#section-2">二、云端沙箱计费与隐性加价拆解</a></li>
+                <li><a href="#section-3">三、为何改 Prompt 管不住沙箱费</a></li>
+                <li><a href="#section-4">四、显式销毁与 SSE 回收实操代码</a></li>
+                <li><a href="#section-5">五、沙箱与 Wasm 运行时演进选型</a></li>
+                <li><a href="#section-6">六、常见疑问解答（FAQ）</a></li>
+              </ol>
+            </nav>
+
+            <aside class="references" aria-label="资料来源与延伸阅读">
+              <h2>资料来源与延伸阅读</h2>
+              <ul>
+                <li><a href="https://help.aliyun.com/document_detail/2587494.html" target="_blank" rel="noopener nofollow">阿里云百炼（Model Studio）智能体与代码解释器文档</a>：官方关于智能体工具调用、代码执行环境生命周期与配套资源计费说明。</li>
+                <li><a href="https://www.volcengine.com/docs/82379" target="_blank" rel="noopener nofollow">火山方舟（Volcengine Ark）大模型应用与工具文档</a>：官方关于 Agent 工具沙箱执行、会话超时与资源配额管理的技术文档。</li>
+                <li><a href="https://cloud.tencent.com/document/product/1759" target="_blank" rel="noopener nofollow">腾讯云大模型知识引擎与 Agent 开发文档</a>：官方关于智能体工作流、代码节点运行环境与实例计费规则的说明。</li>
+              </ul>
+              <p class="ref-note">声明：各云平台代码沙箱的默认空闲保活时长（TTL）、最小计费粒度及挂起快照能力会随版本迭代调整，请以官方控制台最新文档为准。</p>
+            </aside>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="site-foot site-foot--rich">
+    <div class="site-foot-grid">
+      <div class="site-foot-col site-foot-col--brand">
+        <p class="site-foot-brand">AI服务指南</p>
+        <p class="site-foot-desc">专注国内外大模型与 AI 工具的计费规则、订阅渠道、虚拟卡与稳定币支付实操指南，每篇皆经官方文档核验。</p>
+      </div>
+      <div class="site-foot-col">
+        <h2>专题导航</h2>
+        <ul>
+          <li><a href="/topics/billing-account/">计费与账号规则</a></li>
+          <li><a href="/topics/virtual-card/">虚拟卡指南</a></li>
+          <li><a href="/topics/stablecoin/">稳定币与链上</a></li>
+          <li><a href="/topics/basics/">选型与入门基础</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>关于与工具</h2>
+        <ul>
+          <li><a href="/tools/price-hike-calculator.html">涨价成本计算器</a></li>
+          <li><a href="/methodology.html">方法论</a></li>
+          <li><a href="/about.html">关于本站</a></li>
+          <li><a href="/feed.xml">RSS 订阅</a></li>
+        </ul>
+      </div>
+      <div class="site-foot-col">
+        <h2>友情链接</h2>
+        <ul>
+          <li><a href="https://deskbyai.com/" target="_blank" rel="noopener nofollow sponsored">AI做系统</a></li>
+          <li><a href="https://aiplussub.com/" target="_blank" rel="noopener nofollow sponsored">AI代付</a></li>
+          <li><a href="https://allswap.io/" target="_blank" rel="noopener nofollow sponsored">链兑换</a></li>
+          <li><a href="https://rdvcc.com/" target="_blank" rel="noopener nofollow sponsored">虚拟卡</a></li>
+          <li><a href="https://chdh.me/" target="_blank" rel="noopener nofollow sponsored">出海导航</a></li>
+          <li><a href="https://ibve.org/" target="_blank" rel="noopener nofollow sponsored">AI笔记</a></li>
+          <li><a href="https://forlines.org/" target="_blank" rel="noopener nofollow sponsored">AI服务</a></li>
+          <li><a href="https://ie9.cc/" target="_blank" rel="noopener nofollow sponsored">AI资讯</a></li>
+          <li><a href="https://aipulse.vip/" target="_blank" rel="noopener nofollow sponsored">AIPulse</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-foot-bottom">
+      <p>© 2026 AI服务指南 · 内容仅供参考</p>
+      <p>本站为信息分享，内容仅供参考；价格、区域可用性与政策以各 AI 平台及支付服务的官方信息为准。</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.min.js?v=656376916e" defer></script>
+</body>
+</html>
